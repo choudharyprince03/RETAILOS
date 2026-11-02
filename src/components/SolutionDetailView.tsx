@@ -51,18 +51,17 @@ export default function SolutionDetailView({
         </button>
 
         {s.priorityShowcase && (
-          <span className="glass-well inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--accent-cyan)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Priority Showcase Solution</span>
+          <span className="dpd-eyebrow">
+            Priority Showcase Solution
           </span>
         )}
       </div>
 
-      {/* Hero Header — Borderless Shadow Glass */}
+      {/* Hero Header */}
       <ScrollReveal scaleFrom={0.93} parallaxY={18} className="mt-6 sm:mt-8">
-        <div className="apple-glass rounded-[28px] p-5 sm:rounded-[36px] sm:p-12">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-            <span className="uppercase tracking-wider text-[var(--accent-cyan)]">
+        <div className="apple-glass rounded-[26px] p-5 sm:rounded-[30px] sm:p-11">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span className="dpd-eyebrow">
               {DOMAINS[s.domain]}
             </span>
             <span className={`bdg ${s.badge}`}>{BADGES[s.badge]}</span>
@@ -73,10 +72,10 @@ export default function SolutionDetailView({
             {s.poweredBy && <span className="powered">Powered by {s.poweredBy}</span>}
           </div>
 
-          <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+          <h1 className="mt-5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[46px]">
             {s.head}
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--sub)] sm:text-xl">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--sub)] sm:text-lg">
             <strong className="font-semibold text-[var(--ink)]">{s.name}.</strong> {s.capability}
           </p>
 
@@ -233,53 +232,57 @@ export default function SolutionDetailView({
 
       {/* Next Step Engagement Panel */}
       <ScrollReveal delayMs={160} scaleFrom={0.93} parallaxY={20}>
-        <div className="apple-glass mt-10 grid grid-cols-1 gap-6 rounded-[28px] p-5 sm:gap-8 sm:rounded-[36px] sm:p-12 lg:grid-cols-12 lg:items-center">
+        <div className="moar-hero-stage mt-10 grid grid-cols-1 gap-6 rounded-[26px] border border-white/10 p-6 text-white sm:gap-8 sm:rounded-[30px] sm:p-11 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-cyan)]">
-              Next step
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
-              {dp.label} on {s.name}
+            <span className="moar-kicker-light">Next Step</span>
+            <h2 className="mt-4 font-display text-2xl font-semibold leading-tight text-white sm:text-[38px]">
+              {dp.label} on{' '}
+              <span className="serif-italic font-normal text-[#ffc502]">
+                {s.name}
+              </span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--sub)] sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/82 sm:text-base">
               {EXP_NOTE[s.exp]}
             </p>
             <div className="mt-7 flex flex-wrap gap-3.5">
               <button
                 onClick={() => onOpenRequest(s.id, dp.act)}
-                className="btn btn-pri"
+                className="btn-moar-gold"
               >
-                <span>{dp.label} →</span>
+                <span>{dp.label}</span>
+                <span className="btn-moar-gold-disc">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </button>
               <button
                 onClick={() => onOpenRequest(s.id, 'general')}
-                className="btn btn-gho"
+                className="inline-flex h-[46px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 text-[13.5px] font-medium text-white backdrop-blur-xs transition hover:bg-white/20"
               >
                 <span>Talk to our team</span>
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 lg:col-span-5">
-            <div className="glass-well flex items-start gap-3.5 rounded-2xl p-4">
-              <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+          <div className="grid grid-cols-1 gap-3 lg:col-span-5">
+            <div className="flex items-start gap-3.5 rounded-2xl bg-white p-4 text-[#121B36] shadow-md">
+              <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#1756d7]" />
               <div>
-                <div className="text-xs font-semibold text-[var(--ink)]">Maturity</div>
-                <div className="text-xs text-[var(--sub)]">{BADGES[s.badge]}</div>
+                <div className="text-xs font-semibold text-[#121B36]">Maturity</div>
+                <div className="text-xs text-[#535F7C]">{BADGES[s.badge]}</div>
               </div>
             </div>
-            <div className="glass-well flex items-start gap-3.5 rounded-2xl p-4">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+            <div className="flex items-start gap-3.5 rounded-2xl bg-white p-4 text-[#121B36] shadow-md">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1756d7]" />
               <div>
-                <div className="text-xs font-semibold text-[var(--ink)]">Experience today</div>
-                <div className="text-xs text-[var(--sub)]">{s.exp}</div>
+                <div className="text-xs font-semibold text-[#121B36]">Experience today</div>
+                <div className="text-xs text-[#535F7C]">{s.exp}</div>
               </div>
             </div>
-            <div className="glass-well flex items-start gap-3.5 rounded-2xl p-4">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+            <div className="flex items-start gap-3.5 rounded-2xl bg-white p-4 text-[#121B36] shadow-md">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1756d7]" />
               <div>
-                <div className="text-xs font-semibold text-[var(--ink)]">Delivery</div>
-                <div className="text-xs text-[var(--sub)]">
+                <div className="text-xs font-semibold text-[#121B36]">Delivery</div>
+                <div className="text-xs text-[#535F7C]">
                   {BUILD_LABEL(s)}
                   {s.poweredBy ? ` with ${s.poweredBy}` : ''} · Typical timeline: {s.time}
                 </div>

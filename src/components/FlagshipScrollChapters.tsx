@@ -1,768 +1,830 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import {
-  Sparkles,
+  ArrowRight,
   ArrowUpRight,
-  Image as ImageIcon,
+  Sparkles,
+  Database,
+  Cpu,
+  Users,
+  CheckCircle2,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface FlagshipScrollChaptersProps {
   onOpenSolution: (id: string) => void;
-  onOpenRequest: (capId: string, type: string) => void;
+  onOpenRequest: (capId: string | null, type: string) => void;
 }
+
+const GEO_ZONES = [
+  {
+    id: 'A1',
+    name: 'North Transit Hub',
+    score: 78,
+    affluence: 72,
+    footfall: 88,
+    whitespace: 74,
+    payback: '22 mos',
+    verdict: 'Viable Site',
+  },
+  {
+    id: 'A2',
+    name: 'Old Industrial Belt',
+    score: 54,
+    affluence: 48,
+    footfall: 52,
+    whitespace: 62,
+    payback: '36+ mos',
+    verdict: 'Hold / Skip',
+  },
+  {
+    id: 'A3',
+    name: 'University Quarter',
+    score: 86,
+    affluence: 79,
+    footfall: 94,
+    whitespace: 84,
+    payback: '19 mos',
+    verdict: 'Strong Fit',
+  },
+  {
+    id: 'B1',
+    name: 'West Mall Corridor',
+    score: 71,
+    affluence: 81,
+    footfall: 76,
+    whitespace: 56,
+    payback: '25 mos',
+    verdict: 'Cannibalizes #14',
+  },
+  {
+    id: 'B2',
+    name: 'East High-Street Core',
+    score: 94,
+    affluence: 96,
+    footfall: 92,
+    whitespace: 95,
+    payback: '16 mos',
+    verdict: 'Prime Flagship',
+  },
+  {
+    id: 'B3',
+    name: 'Tech Park Promenade',
+    score: 89,
+    affluence: 91,
+    footfall: 87,
+    whitespace: 88,
+    payback: '18 mos',
+    verdict: 'Priority #2',
+  },
+];
 
 export default function FlagshipScrollChapters({
   onOpenSolution,
   onOpenRequest,
 }: FlagshipScrollChaptersProps) {
-  const [activeChapter, setActiveChapter] = useState<number>(0);
-
-  // Interactive states for the 4 priority studios (triggered on hover OR click)
-  const [imageryMode, setImageryMode] = useState<'before' | 'after'>('after');
   const [imageryRatio, setImageryRatio] = useState<'1:1' | '4:5' | '9:16' | '16:9'>('4:5');
+  const [imageryMode, setImageryMode] = useState<'before' | 'after'>('after');
   const [catalogMode, setCatalogMode] = useState<'before' | 'after'>('after');
   const [planoMode, setPlanoMode] = useState<'before' | 'after'>('after');
-  const [selectedGeoCell, setSelectedGeoCell] = useState<number>(4);
+  const [selectedGeoIdx, setSelectedGeoIdx] = useState<number>(4);
 
-  const geoCells = [
-    { id: 'A1', name: 'North Transit Hub', score: 81, footfall: '+24%', comp: 'Low (1)', status: 'High Fit' },
-    { id: 'A2', name: 'Old Industrial Belt', score: 54, footfall: '-8%', comp: 'None (0)', status: 'Hold' },
-    { id: 'A3', name: 'University Quarter', score: 87, footfall: '+39%', comp: 'Med (2)', status: 'High Fit' },
-    { id: 'B1', name: 'West Tech Park', score: 79, footfall: '+19%', comp: 'Med (3)', status: 'Viable' },
-    { id: 'B2', name: 'Central Commuter Core', score: 94, footfall: '+52%', comp: 'Low (1)', status: 'Prime Target' },
-    { id: 'B3', name: 'East Residential', score: 72, footfall: '+11%', comp: 'High (4)', status: 'Moderate' },
-  ];
-
-  useEffect(() => {
-    const ids = ['chap-0', 'chap-1', 'chap-2', 'chap-3'];
-    let rafId = 0;
-    const updateActive = () => {
-      const vhCenter = window.innerHeight * 0.45;
-      let closestIdx = 0;
-      let minDist = Infinity;
-      ids.forEach((id, idx) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const dist = Math.abs(center - vhCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
-        }
-      });
-      setActiveChapter(closestIdx);
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateActive);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
-
-  const scrollToChapter = (idx: number) => {
-    const el = document.getElementById(`chap-${idx}`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
+  const activeZone = GEO_ZONES[selectedGeoIdx];
 
   return (
-    <section id="flagshipSec" className="relative z-10 mx-auto max-w-[1220px] px-5 py-24 sm:px-7">
-      {/* Section Header */}
-      <ScrollReveal scaleFrom={0.95} parallaxY={16}>
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="glass-well inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--accent-cyan)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>4 Priority Transformations</span>
-          </span>
-          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
-            Designed to flow across your retail bottlenecks.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[var(--sub)] sm:text-lg">
-            Scroll through our four flagship capabilities. Hover over <strong className="text-[var(--ink)]">Before</strong> and <strong className="text-[var(--ink)]">After</strong> on any stage to compare the business impact.
+    <section
+      id="flagshipSec"
+      className="relative mx-auto max-w-[1240px] px-4 py-18 sm:px-8 sm:py-24"
+    >
+      {/* Split Architectural Section Header */}
+      <ScrollReveal>
+        <div className="flex flex-col justify-between gap-5 border-b border-[var(--line-2)] pb-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="moar-kicker">01 // Flagship Workbench</span>
+            <h2 className="mt-3.5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[44px]">
+              Four Interactive Studios.{' '}
+              <span className="serif-italic font-normal text-[var(--accent-cyan)]">
+                One Retail Core.
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[var(--sub)] sm:text-[15px]">
+            Compare legacy manual retail workflows against MOAR RetailOS right
+            inside each card, or launch any studio&apos;s full executive briefing.
           </p>
         </div>
       </ScrollReveal>
 
-      {/* Sticky Meta-Style Floating Chapter Bar with Synchronized Pill */}
-      <div className="sticky top-[64px] z-30 mt-10 flex justify-center pointer-events-none sm:top-[70px]">
-        <div className="apple-nav-pill pointer-events-auto relative grid w-full max-w-[540px] grid-cols-4 items-center rounded-full p-1 sm:w-auto sm:p-1.5">
-          {/* Sliding Active Background Pill */}
-          <div
-            aria-hidden="true"
-            style={{
-              transform: `translate3d(${activeChapter * 100}%, 0, 0)`,
-              transition: 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-            className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/4)] rounded-full bg-[var(--accent-blue)] shadow-md sm:inset-y-1.5 sm:left-1.5 sm:w-[calc((100%-12px)/4)]"
-          />
-          {[
-            { full: '01 · AI Imagery', short: '01 Imagery' },
-            { full: '02 · Catalog Intel', short: '02 Catalog' },
-            { full: '03 · Planograms', short: '03 Space' },
-            { full: '04 · Geo-Intel', short: '04 Geo' },
-          ].map((item, idx) => (
-            <button
-              key={item.full}
-              onClick={() => scrollToChapter(idx)}
-              className={`relative z-10 min-w-0 truncate rounded-full px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs ${
-                activeChapter === idx
-                  ? 'bg-[var(--accent-blue)] text-white shadow-sm'
-                  : 'text-[var(--sub)] hover:text-[var(--ink)]'
-              }`}
+      {/* ASYMMETRIC 12-COLUMN MOSAIC */}
+      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* ================================================================
+            ROW 1 · LEFT (7 COLS): AI PRODUCT IMAGERY LIGHT-TABLE
+            ================================================================ */}
+        <div className="lg:col-span-7">
+          <ScrollReveal>
+            <div
+              id="chap-0"
+              className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
             >
-              <span className="sm:hidden">{item.short}</span>
-              <span className="hidden sm:inline">{item.full}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-28">
-        {/* ============================================================
-            CHAPTER 01: LEFT NARRATIVE -> RIGHT FLOATING STUDIO
-            ============================================================ */}
-        <div id="chap-0">
-          <ScrollReveal>
-            <div className="apple-glass overflow-hidden rounded-[28px] p-5 sm:rounded-[36px] sm:p-10 lg:p-14">
-              <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
-                {/* Left Narrative */}
-                <div className="lg:col-span-5">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                    <span className="font-mono text-[var(--accent-cyan)]">01 / 04</span>
-                    <span className="text-[var(--sub)]">Stage 05 · Catalog</span>
-                    <span className="bdg available">Available</span>
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
+                      STUDIO 01
+                    </span>
+                    <span className="bdg available">Available Now</span>
                   </div>
-
-                  <h3 className="mt-4 font-display text-2xl font-bold leading-[1.08] text-[var(--ink)] sm:text-4xl">
-                    One studio packshot in. <span className="ac">Full campaign out.</span>
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--sub)] sm:text-base">
-                    Traditional photo shoots take weeks and cost $185+ per SKU. <strong className="text-[var(--ink)]">Catalog AI Studio &amp; AI Product Imagery</strong> turn one flat-lay photo into on-model imagery, lifestyle scenes, and channel-ready crops in 48 hours.
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:gap-3">
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--accent-cyan)] sm:text-2xl">
-                        ~90%
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Lower photo cost</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        48 hrs
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Turnaround</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        4×
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Channel crops</div>
-                    </div>
-                  </div>
-
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => onOpenSolution('catalog_ai')}
-                      className="btn btn-pri btn-sm"
-                    >
-                      <span>Open walkthrough</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => onOpenRequest('catalog_ai', 'pilot')}
-                      className="btn btn-gho btn-sm"
-                    >
-                      Explore a pilot
-                    </button>
-                  </div>
+                  <span className="font-mono text-[11px] text-[var(--mut)]">
+                    STAGE 05 · CATALOG &amp; CONTENT
+                  </span>
                 </div>
 
-                {/* Right Floating Interactive Studio */}
-                <div className="lg:col-span-7">
-                  <div className="glass-well rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="grid w-full grid-cols-2 rounded-full bg-[var(--bg-void)]/40 p-1 text-[11px] font-semibold shadow-inner sm:inline-flex sm:w-auto sm:p-1.5 sm:text-xs">
-                        <button
-                          onMouseEnter={() => setImageryMode('before')}
-                          onClick={() => setImageryMode('before')}
-                          className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                            imageryMode === 'before'
-                              ? 'bg-rose-500 text-white shadow-md'
-                              : 'text-[var(--sub)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          <span className="sm:hidden">Before: Raw Shot</span>
-                          <span className="hidden sm:inline">Before: Raw Packshot</span>
-                        </button>
-                        <button
-                          onMouseEnter={() => setImageryMode('after')}
-                          onClick={() => setImageryMode('after')}
-                          className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                            imageryMode === 'after'
-                              ? 'bg-[var(--accent-blue)] text-white shadow-md'
-                              : 'text-[var(--sub)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          <span className="sm:hidden">After: AI Studio</span>
-                          <span className="hidden sm:inline">After: MOAR AI Studio</span>
-                        </button>
-                      </div>
-                      <span className="text-[11px] font-medium text-[var(--mut)]">
-                        Hover to switch · Illustrative Concept
-                      </span>
-                    </div>
-
-                    {imageryMode === 'before' ? (
-                      <div
-                        key="img-before"
-                        className="stage-content-transition mt-6 flex flex-col items-center justify-center rounded-2xl bg-rose-500/10 p-8 text-center shadow-lg"
-                      >
-                        <div className="glass-well flex h-32 w-32 flex-col items-center justify-center rounded-2xl">
-                          <ImageIcon className="h-9 w-9 text-[var(--mut)]" />
-                          <span className="mt-2 font-mono text-[10px] text-[var(--mut)]">
-                            FLAT_PACKSHOT.JPG
-                          </span>
-                        </div>
-                        <div className="mt-4 font-display text-base font-bold text-[var(--ink)]">
-                          Single Unstyled Vendor Photo
-                        </div>
-                        <p className="mt-1 max-w-md text-xs text-[var(--sub)]">
-                          Waiting 3–4 weeks for physical studio booking, talent casting, and retouching.
-                        </p>
-                        <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-rose-300">
-                          <span className="rounded-full bg-rose-500/20 px-3 py-1">$185 / SKU</span>
-                          <span className="rounded-full bg-rose-500/20 px-3 py-1">21 Days Wait</span>
-                          <span className="rounded-full bg-rose-500/20 px-3 py-1">1 Ratio Only</span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div key="img-after" className="stage-content-transition mt-6 space-y-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-[var(--sub)]">
-                            Generated from 1 input photo · Hover aspect ratio:
-                          </span>
-                          <div className="flex gap-1.5">
-                            {(['1:1', '4:5', '9:16', '16:9'] as const).map((r) => (
-                              <button
-                                key={r}
-                                onMouseEnter={() => setImageryRatio(r)}
-                                onClick={() => setImageryRatio(r)}
-                                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-300 ${
-                                  imageryRatio === r
-                                    ? 'bg-[var(--accent-cyan)]/20 text-[var(--accent-cyan)] shadow-sm scale-105'
-                                    : 'bg-[var(--surface-1)] text-[var(--mut)] hover:text-[var(--ink)]'
-                                }`}
-                              >
-                                {r}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                          <div className="apple-glass rounded-2xl p-4">
-                            <span className="rounded-full bg-[var(--accent-cyan)]/15 px-2.5 py-1 text-[10px] font-semibold text-[var(--accent-cyan)]">
-                              On-Model · {imageryRatio}
-                            </span>
-                            <div className="mt-3 font-display text-sm font-bold text-[var(--ink)]">
-                              Editorial Studio Pose
-                            </div>
-                            <p className="mt-1 text-xs text-[var(--sub)]">
-                              Garment weave, collar geometry, and drape locked.
-                            </p>
-                          </div>
-
-                          <div className="apple-glass rounded-2xl p-4">
-                            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
-                              Lifestyle · {imageryRatio}
-                            </span>
-                            <div className="mt-3 font-display text-sm font-bold text-[var(--ink)]">
-                              Architectural Daylight
-                            </div>
-                            <p className="mt-1 text-xs text-[var(--sub)]">
-                              Natural contact shadows and soft depth-of-field.
-                            </p>
-                          </div>
-
-                          <div className="apple-glass rounded-2xl p-4">
-                            <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-semibold text-amber-400">
-                              SEO Copy + QA
-                            </span>
-                            <div className="mt-3 font-display text-sm font-bold text-[var(--ink)]">
-                              96 / 100 Brand QA
-                            </div>
-                            <p className="mt-1 text-xs text-[var(--sub)]">
-                              Bundled with SEO title, bullets, and human review.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* ============================================================
-            CHAPTER 02: LAYOUT SHIFT -> STUDIO ON LEFT, NARRATIVE ON RIGHT
-            ============================================================ */}
-        <div id="chap-1">
-          <ScrollReveal>
-            <div className="apple-glass overflow-hidden rounded-[28px] p-5 sm:rounded-[36px] sm:p-10 lg:p-14">
-              <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
-                {/* Left Floating Studio */}
-                <div className="order-2 lg:order-1 lg:col-span-7">
-                  <div className="glass-well rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="grid w-full grid-cols-2 rounded-full bg-[var(--bg-void)]/40 p-1 text-[11px] font-semibold shadow-inner sm:inline-flex sm:w-auto sm:p-1.5 sm:text-xs">
-                        <button
-                          onMouseEnter={() => setCatalogMode('before')}
-                          onClick={() => setCatalogMode('before')}
-                          className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                            catalogMode === 'before'
-                              ? 'bg-rose-500 text-white shadow-md'
-                              : 'text-[var(--sub)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          <span className="sm:hidden">Before: Raw CSV</span>
-                          <span className="hidden sm:inline">Before: Raw Vendor CSV</span>
-                        </button>
-                        <button
-                          onMouseEnter={() => setCatalogMode('after')}
-                          onClick={() => setCatalogMode('after')}
-                          className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                            catalogMode === 'after'
-                              ? 'bg-[var(--accent-blue)] text-white shadow-md'
-                              : 'text-[var(--sub)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          <span className="sm:hidden">After: Enriched PDP</span>
-                          <span className="hidden sm:inline">After: Enriched PDP Record</span>
-                        </button>
-                      </div>
-                      <span className="font-mono text-[11px] text-[var(--mut)]">
-                        Hover to compare · SKU #M-JKT-409
-                      </span>
-                    </div>
-
-                    {catalogMode === 'before' ? (
-                      <div
-                        key="cat-before"
-                        className="stage-content-transition mt-6 space-y-3 rounded-2xl bg-rose-500/10 p-6 font-mono text-xs shadow-lg"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-rose-300">
-                            QA Score: 34 / 100 (Blocked from publish)
-                          </span>
-                          <span className="text-[var(--mut)]">3 / 18 Attributes</span>
-                        </div>
-                        <div className="apple-glass rounded-xl p-4 text-[var(--sub)]">
-                          <div>TITLE: &quot;MENS BLU JKT L LINEN BLEND&quot;</div>
-                          <div className="mt-1">DESC: &quot;Blue jacket for men size large.&quot;</div>
-                          <div className="mt-2.5 text-rose-400">
-                            MISSING: Neckline, Fit Type, Sleeve Style, Care Instructions, Occasion, GSM, Country of Origin
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        key="cat-after"
-                        className="stage-content-transition mt-6 space-y-4 rounded-2xl bg-emerald-500/10 p-6 shadow-lg"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="font-display text-base font-bold text-[var(--ink)]">
-                            Men&apos;s Tailored Mandarin-Collar Linen Blend Overshirt — Navy
-                          </div>
-                          <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
-                            QA 94 / 100 · Ready
-                          </span>
-                        </div>
-
-                        <p className="text-xs leading-relaxed text-[var(--sub)]">
-                          Breathable 55% linen / 45% organic cotton overshirt featuring a structured Mandarin collar, mother-of-pearl buttons, and tailored resort fit.
-                        </p>
-
-                        <div className="flex flex-wrap gap-2">
-                          {[
-                            'Collar: Mandarin (99%)',
-                            'Fabric: Linen-Cotton',
-                            'Fit: Regular Tailored',
-                            'Sleeve: Long Roll-Tab',
-                            'Occasion: Smart Casual',
-                            'Care: Machine Wash Cold',
-                            'Amazon & Shopify Mapped',
-                          ].map((attr) => (
-                            <span
-                              key={attr}
-                              className="apple-glass rounded-full px-3 py-1 text-[11px] font-medium text-[var(--accent-cyan)]"
-                            >
-                              ✓ {attr}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Narrative */}
-                <div className="order-1 lg:order-2 lg:col-span-5">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                    <span className="font-mono text-[var(--accent-cyan)]">02 / 04</span>
-                    <span className="text-[var(--sub)]">Stage 05 &amp; 06 · Catalog &amp; Marketplace</span>
-                    <span className="bdg available">Available</span>
-                  </div>
-
-                  <h3 className="mt-4 font-display text-2xl font-bold leading-[1.08] text-[var(--ink)] sm:text-4xl">
-                    Raw supplier sheets. <span className="ac">Ranked product pages.</span>
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--sub)] sm:text-base">
-                    Thin product pages neither rank in search nor convert shoppers. <strong className="text-[var(--ink)]">AI Catalog Intelligence &amp; PDP Enrichment</strong> inspect product images and raw vendor rows to extract 20+ attributes, map taxonomy, and score readiness in seconds.
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:gap-3">
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--accent-cyan)] sm:text-2xl">
-                        98%
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Attribute fill</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        10×
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Faster setup</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        94/100
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Avg. QA score</div>
-                    </div>
-                  </div>
-
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => onOpenSolution('ai_catalog_intel')}
-                      className="btn btn-pri btn-sm"
-                    >
-                      <span>Open walkthrough</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => onOpenRequest('ai_catalog_intel', 'pilot')}
-                      className="btn btn-gho btn-sm"
-                    >
-                      Explore a pilot
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* ============================================================
-            CHAPTER 03: PANORAMIC CENTERED STAGE LAYOUT SHIFT
-            ============================================================ */}
-        <div id="chap-2">
-          <ScrollReveal>
-            <div className="apple-glass overflow-hidden rounded-[28px] p-5 sm:rounded-[36px] sm:p-10 lg:p-14">
-              <div className="mx-auto max-w-3xl text-center">
-                <div className="inline-flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
-                  <span className="font-mono text-[var(--accent-cyan)]">03 / 04</span>
-                  <span className="text-[var(--sub)]">Stage 02 &amp; 04 · Plan &amp; Merchandise</span>
-                  <span className="bdg pilot">Client Pilot</span>
-                </div>
-
-                <h3 className="mt-4 font-display text-2xl font-bold leading-[1.08] text-[var(--ink)] sm:text-5xl">
-                  Every shelf optimized for <span className="ac">local store demand.</span>
+                <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                  AI Product Imagery Studio
                 </h3>
-
-                <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--sub)] sm:text-base">
-                  Pushing one static planogram to 450 stores wastes prime eye-level space on slow movers while local favourites stock out. <strong className="text-[var(--ink)]">Space Planning &amp; Planograms</strong> tailors facings by store cluster velocity and gross margin return on space (GMROS).
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--sub)]">
+                  Turn a single supplier packshot into studio-grade on-model,
+                  editorial lifestyle, and channel-cropped creative packs at ~90%
+                  lower production cost.
                 </p>
-              </div>
 
-              <div className="mt-8 sm:mt-10">
-                <div className="glass-well mx-auto max-w-4xl rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="grid w-full grid-cols-2 rounded-full bg-[var(--bg-void)]/40 p-1 text-[11px] font-semibold shadow-inner sm:inline-flex sm:w-auto sm:p-1.5 sm:text-xs">
+                {/* Interactive Creative Light-Table */}
+                <div className="bento-aura-blue mt-5 rounded-2xl border border-[var(--line)] p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex rounded-full bg-[var(--surface-solid)] p-1 shadow-xs border border-[var(--line)]">
                       <button
-                        onMouseEnter={() => setPlanoMode('before')}
-                        onClick={() => setPlanoMode('before')}
-                        className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                          planoMode === 'before'
-                            ? 'bg-rose-500 text-white shadow-md'
+                        type="button"
+                        onClick={() => setImageryMode('before')}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                          imageryMode === 'before'
+                            ? 'bg-[#1a2953] text-white'
                             : 'text-[var(--sub)] hover:text-[var(--ink)]'
                         }`}
                       >
-                        <span className="sm:hidden">Before: Static Bay</span>
-                        <span className="hidden sm:inline">Before: Static National Bay</span>
+                        Baseline Shoot
                       </button>
                       <button
-                        onMouseEnter={() => setPlanoMode('after')}
-                        onClick={() => setPlanoMode('after')}
-                        className={`truncate rounded-full px-2.5 py-1.5 transition-all duration-300 sm:px-4 ${
-                          planoMode === 'after'
-                            ? 'bg-[var(--accent-blue)] text-white shadow-md'
+                        type="button"
+                        onClick={() => setImageryMode('after')}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                          imageryMode === 'after'
+                            ? 'bg-[#1756d7] text-white'
                             : 'text-[var(--sub)] hover:text-[var(--ink)]'
                         }`}
                       >
-                        <span className="sm:hidden">After: Cluster Bay</span>
-                        <span className="hidden sm:inline">After: Cluster-Optimized Bay</span>
+                        RetailOS AI Studio
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs font-semibold">
-                      <span className="text-[var(--accent-cyan)]">+11% Sales / Linear Ft</span>
-                      <span className="text-emerald-400">94% Photo Compliance</span>
+                    <div className="flex items-center gap-1">
+                      {(['1:1', '4:5', '9:16', '16:9'] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          onClick={() => {
+                            setImageryRatio(r);
+                            setImageryMode('after');
+                          }}
+                          className={`rounded-md px-2 py-1 font-mono text-[11px] font-semibold transition ${
+                            imageryRatio === r
+                              ? 'bg-[#ffc502] text-[#121B36]'
+                              : 'bg-[var(--surface-solid)] text-[var(--sub)] hover:text-[var(--ink)]'
+                          }`}
+                        >
+                          {r}
+                        </button>
+                      ))}
                     </div>
                   </div>
 
-                  <div key={planoMode} className="stage-content-transition mt-6 space-y-3.5">
-                    {planoMode === 'before' ? (
-                      <>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-[var(--mut)]">
-                            Eye Level
-                          </span>
-                          <div className="flex-1 rounded-xl bg-amber-500/15 px-4 py-2.5 text-xs font-medium text-amber-300">
-                            Slow Premium SKU · 4 Facings (Over-spaced for urban commuter cluster)
-                          </div>
-                          <div className="flex-1 rounded-xl bg-[var(--surface-2)] px-4 py-2.5 text-xs text-[var(--sub)]">
-                            Standard Variant · 4 Facings
-                          </div>
-                        </div>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-[var(--mut)]">
-                            Touch Level
-                          </span>
-                          <div className="flex-1 rounded-xl bg-[var(--surface-2)] px-4 py-2.5 text-xs text-[var(--sub)]">
-                            Duplicate Price Tier · 6 Facings (Cannibalizes adjacent SKU)
+                  {imageryMode === 'before' ? (
+                    <div className="mt-4 rounded-xl border border-dashed border-rose-400/50 bg-[var(--surface-solid)] p-5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-rose-600">
+                          <AlertTriangle className="h-3.5 w-3.5" />
+                          Traditional Studio Bottleneck
+                        </span>
+                        <span className="font-mono text-[11px] text-[var(--mut)]">
+                          3–5 WEEKS LEAD TIME
+                        </span>
+                      </div>
+                      <div className="mt-3 grid grid-cols-3 gap-2.5 text-xs">
+                        <div className="rounded-lg bg-[var(--surface-1)] p-2.5">
+                          <div className="text-[10.5px] text-[var(--mut)]">Input</div>
+                          <div className="mt-0.5 font-semibold text-[var(--ink)]">
+                            1 Flat Cutout
                           </div>
                         </div>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl bg-rose-500/10 p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-rose-300">
-                            Bottom Shelf
-                          </span>
-                          <div className="flex-1 rounded-xl bg-rose-500/20 px-4 py-2.5 text-xs font-semibold text-rose-200">
-                            ✕ Local Bestseller · Only 2 Facings · Chronic stockouts by 2:00 PM daily
+                        <div className="rounded-lg bg-[var(--surface-1)] p-2.5">
+                          <div className="text-[10.5px] text-[var(--mut)]">Cost / SKU</div>
+                          <div className="mt-0.5 font-semibold text-rose-600">
+                            $180 – $450
                           </div>
                         </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-emerald-400">
-                            Eye Level
-                          </span>
-                          <div className="flex-1 rounded-xl bg-emerald-500/20 px-4 py-2.5 text-xs font-semibold text-emerald-200">
-                            ✓ Local Bestseller · 6 Facings (+18% GMROS · Zero Mid-Shift Stockouts)
-                          </div>
-                          <div className="flex-1 rounded-xl bg-cyan-500/20 px-4 py-2.5 text-xs font-medium text-cyan-200">
-                            ✓ Regimen Cross-Sell · 4 Facings
+                        <div className="rounded-lg bg-[var(--surface-1)] p-2.5">
+                          <div className="text-[10.5px] text-[var(--mut)]">Channels</div>
+                          <div className="mt-0.5 font-semibold text-[var(--ink)]">
+                            Manual re-crop
                           </div>
                         </div>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-[var(--accent-cyan)]">
-                            Touch Level
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      {[
+                        {
+                          frame: `ON-MODEL · ${imageryRatio}`,
+                          title: 'Studio Drape & Pose',
+                          meta: 'Identity & garment weave locked',
+                          accent: 'border-[#1756d7]/30',
+                          tagBg: 'bg-[#1756d7]/12 text-[var(--accent-cyan)]',
+                        },
+                        {
+                          frame: `LIFESTYLE · ${imageryRatio}`,
+                          title: 'Contextual Scene',
+                          meta: 'Daylight architectural shadows',
+                          accent: 'border-emerald-500/30',
+                          tagBg: 'bg-emerald-500/12 text-emerald-600',
+                        },
+                        {
+                          frame: 'CHANNEL PACK + QA',
+                          title: '96 / 100 Brand QA',
+                          meta: 'Amazon, Shopify & Meta ready',
+                          accent: 'border-[#ffc502]/50',
+                          tagBg: 'bg-[#ffc502]/25 text-amber-700',
+                        },
+                      ].map((card) => (
+                        <div
+                          key={card.title}
+                          className={`relative rounded-xl border ${card.accent} bg-[var(--surface-solid)] p-3.5 shadow-xs`}
+                        >
+                          {/* Corner Crop Marks */}
+                          <span className="
+                            pointer-events-none absolute top-2 right-2 font-mono text-[10px] text-[var(--mut)]
+                          ">
+                            ⌜⌝
                           </span>
-                          <div className="flex-1 rounded-xl bg-blue-500/20 px-4 py-2.5 text-xs font-medium text-blue-200">
-                            Core Multipacks · 5 Facings (Matched to local commuter basket size)
+                          <span
+                            className={`inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${card.tagBg}`}
+                          >
+                            {card.frame}
+                          </span>
+                          <div className="mt-3 font-display text-sm font-semibold text-[var(--ink)]">
+                            {card.title}
                           </div>
-                          <div className="rounded-xl bg-[var(--surface-2)] px-4 py-2.5 text-xs text-[var(--sub)]">
-                            Selective Prestige · 2 Facings
+                          <div className="mt-1 text-xs leading-relaxed text-[var(--sub)]">
+                            {card.meta}
                           </div>
                         </div>
-                        <div className="apple-glass flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
-                          <span className="w-24 text-xs font-semibold text-[var(--mut)]">
-                            Bottom Shelf
-                          </span>
-                          <div className="flex-1 rounded-xl bg-[var(--surface-2)] px-4 py-2.5 text-xs text-[var(--sub)]">
-                            High-Capacity Case Reserve · Mobile Photo Audit Verified (94%)
-                          </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="ticket-perf mt-5 flex flex-wrap items-center justify-between gap-3 pt-4">
+                <div className="flex items-center gap-5 text-xs">
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      ~90%
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Lower content cost</span>
+                  </span>
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      48 hrs
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Batch SLA</span>
+                  </span>
+                </div>
+                <button
+                  onClick={() => onOpenSolution('catalog_ai')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-0.5"
+                >
+                  <span>Launch Studio Briefing</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* ================================================================
+            ROW 1 · RIGHT (5 COLS): AI CATALOG SKU SPECIFICATION TICKET
+            ================================================================ */}
+        <div className="lg:col-span-5">
+          <ScrollReveal delayMs={60}>
+            <div
+              id="chap-1"
+              className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
+            >
+              <div>
+                {/* Retail Hang-Tag Header with Barcode Motif */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
+                      STUDIO 02
+                    </span>
+                    <span className="bdg available">Available Now</span>
+                  </div>
+                  {/* Minimal Retail Barcode Graphic */}
+                  <div
+                    aria-hidden="true"
+                    className="flex h-4 items-center gap-[2px] opacity-40"
+                  >
+                    {[2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2].map((w, idx) => (
+                      <span
+                        key={idx}
+                        style={{ width: `${w}px` }}
+                        className="h-full bg-[var(--ink)]"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                  AI Catalog Intelligence
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--sub)]">
+                  Auto-extract 35+ taxonomy attributes, channel-compliant titles,
+                  and readiness scores from messy vendor spreadsheets.
+                </p>
+
+                {/* SKU Spec Ticket Body */}
+                <div className="bento-aura-gold mt-5 rounded-2xl border border-[var(--line)] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex rounded-full bg-[var(--surface-solid)] p-1 border border-[var(--line)]">
+                      <button
+                        type="button"
+                        onClick={() => setCatalogMode('before')}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                          catalogMode === 'before'
+                            ? 'bg-[#1a2953] text-white'
+                            : 'text-[var(--sub)]'
+                        }`}
+                      >
+                        Raw Vendor CSV
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCatalogMode('after')}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                          catalogMode === 'after'
+                            ? 'bg-[#1756d7] text-white'
+                            : 'text-[var(--sub)]'
+                        }`}
+                      >
+                        Enriched PDP
+                      </button>
+                    </div>
+                    <span className="font-mono text-[10.5px] text-[var(--mut)]">
+                      #MR-JKT-409
+                    </span>
+                  </div>
+
+                  {catalogMode === 'before' ? (
+                    <div className="mt-3.5 rounded-xl bg-[var(--surface-solid)] p-3.5 font-mono text-xs border border-rose-400/35">
+                      <div className="text-rose-600 font-semibold">
+                        &quot;MENS LINEN SHIRT NVY L&quot;
+                      </div>
+                      <div className="mt-2 text-[11px] text-[var(--sub)]">
+                        • 4 / 24 attributes populated (17%)
+                        <br />• Rejected by Amazon &amp; Myntra feed QA
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-3.5 rounded-xl bg-[var(--surface-solid)] p-3.5 border border-[var(--line)]">
+                      <div className="text-xs font-semibold text-[var(--ink)]">
+                        Men&apos;s Tailored Mandarin-Collar Linen Overshirt — Navy
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10.5px]">
+                        <span className="rounded-md bg-[#1756d7]/10 px-2 py-0.5 font-medium text-[var(--accent-cyan)]">
+                          Collar: Mandarin (99%)
+                        </span>
+                        <span className="rounded-md bg-[#1756d7]/10 px-2 py-0.5 font-medium text-[var(--accent-cyan)]">
+                          55% Linen / 45% Cotton
+                        </span>
+                        <span className="rounded-md bg-emerald-500/12 px-2 py-0.5 font-medium text-emerald-600">
+                          4 Channels Mapped
+                        </span>
+                      </div>
+                      {/* Attribute completeness bar */}
+                      <div className="mt-3">
+                        <div className="flex justify-between text-[10.5px] font-medium">
+                          <span className="text-[var(--mut)]">Catalog QA Score</span>
+                          <span className="text-emerald-600 font-semibold">98.4%</span>
                         </div>
-                      </>
-                    )}
+                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                          <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-[#1756d7] to-emerald-500" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="ticket-perf mt-5 flex items-center justify-between gap-2 pt-4">
+                <button
+                  onClick={() => onOpenRequest('ai_catalog_intel', 'pilot')}
+                  className="text-xs font-medium text-[var(--sub)] hover:text-[var(--ink)]"
+                >
+                  Scope 4–8 wk pilot →
+                </button>
+                <button
+                  onClick={() => onOpenSolution('ai_catalog_intel')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-0.5"
+                >
+                  <span>Open Briefing</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* ================================================================
+            ROW 2 · LEFT (5 COLS): CLUSTER SPACE & PLANOGRAM SHELF ELEVATION
+            ================================================================ */}
+        <div className="lg:col-span-5">
+          <ScrollReveal>
+            <div
+              id="chap-2"
+              className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
+                      STUDIO 03
+                    </span>
+                    <span className="bdg pilot">Client Pilot</span>
+                  </div>
+                  <span className="font-mono text-[10.5px] text-[var(--mut)]">
+                    STAGE 02 &amp; 04
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                  Space &amp; Cluster Planograms
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--sub)]">
+                  Replace static national store templates with store-cluster bays
+                  optimized for local velocity and gross margin return on space.
+                </p>
+
+                {/* Visual Physical Shelf-Bay Elevation */}
+                <div className="bento-aura-teal mt-5 rounded-2xl border border-[var(--line)] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex rounded-full bg-[var(--surface-solid)] p-1 border border-[var(--line)]">
+                      <button
+                        type="button"
+                        onClick={() => setPlanoMode('before')}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                          planoMode === 'before'
+                            ? 'bg-[#1a2953] text-white'
+                            : 'text-[var(--sub)]'
+                        }`}
+                      >
+                        National Template
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPlanoMode('after')}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                          planoMode === 'after'
+                            ? 'bg-[#1756d7] text-white'
+                            : 'text-[var(--sub)]'
+                        }`}
+                      >
+                        AI Cluster Bay
+                      </button>
+                    </div>
+                    <span
+                      className={`font-mono text-[11px] font-semibold ${
+                        planoMode === 'after' ? 'text-emerald-600' : 'text-rose-600'
+                      }`}
+                    >
+                      {planoMode === 'after' ? '+11.4% $/FT' : '3 STOCKOUTS'}
+                    </span>
+                  </div>
+
+                  {/* 3 Physical Shelf Tiers with Colored SKU Facing Blocks */}
+                  <div className="mt-3.5 space-y-2.5">
+                    {/* Tier 1 */}
+                    <div className="rounded-xl bg-[var(--surface-solid)] p-2.5 border border-[var(--line)]">
+                      <div className="flex justify-between text-[10px] font-mono text-[var(--mut)]">
+                        <span>EYE LEVEL</span>
+                        <span>
+                          {planoMode === 'after'
+                            ? 'LOCAL HERO · 6 FACINGS'
+                            : 'UNDER-FACED · OOS'}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 grid grid-cols-6 gap-1">
+                        {planoMode === 'after'
+                          ? [1, 2, 3, 4, 5, 6].map((i) => (
+                              <div
+                                key={i}
+                                className="h-5 rounded-xs bg-[#1756d7]"
+                              />
+                            ))
+                          : [1, 2, 3, 4, 5, 6].map((i) => (
+                              <div
+                                key={i}
+                                className={`h-5 rounded-xs ${
+                                  i > 2
+                                    ? 'border border-dashed border-rose-400 bg-rose-500/10'
+                                    : 'bg-slate-400/50'
+                                }`}
+                              />
+                            ))}
+                      </div>
+                    </div>
+
+                    {/* Tier 2 */}
+                    <div className="rounded-xl bg-[var(--surface-solid)] p-2.5 border border-[var(--line)]">
+                      <div className="flex justify-between text-[10px] font-mono text-[var(--mut)]">
+                        <span>TOUCH LEVEL</span>
+                        <span>
+                          {planoMode === 'after'
+                            ? 'HIGH-GMROS ADJACENCY'
+                            : 'SLOW-MOVER OVERSTOCK'}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 grid grid-cols-5 gap-1">
+                        {planoMode === 'after'
+                          ? [1, 2, 3, 4, 5].map((i) => (
+                              <div
+                                key={i}
+                                className="h-5 rounded-xs bg-[#ffc502]"
+                              />
+                            ))
+                          : [1, 2, 3, 4, 5].map((i) => (
+                              <div
+                                key={i}
+                                className="h-5 rounded-xs bg-slate-400/40"
+                              />
+                            ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <div className="ticket-perf mt-5 flex items-center justify-between gap-2 pt-4">
+                <div className="text-xs">
+                  <strong className="font-display font-bold text-[var(--ink)]">
+                    -35%
+                  </strong>{' '}
+                  <span className="text-[var(--mut)]">Shelf stockouts</span>
+                </div>
                 <button
                   onClick={() => onOpenSolution('space_planning')}
-                  className="btn btn-pri btn-sm"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-0.5"
                 >
-                  <span>Explore Space Planning &amp; Planograms</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => onOpenRequest('space_planning', 'pilot')}
-                  className="btn btn-gho btn-sm"
-                >
-                  Explore a pilot
+                  <span>Explore Space Planning</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
           </ScrollReveal>
         </div>
 
-        {/* ============================================================
-            CHAPTER 04: GEO-INTELLIGENCE & CATCHMENT SCORING
-            ============================================================ */}
-        <div id="chap-3">
-          <ScrollReveal>
-            <div className="apple-glass overflow-hidden rounded-[28px] p-5 sm:rounded-[36px] sm:p-10 lg:p-14">
-              <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
-                {/* Left Narrative */}
-                <div className="lg:col-span-5">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                    <span className="font-mono text-[var(--accent-cyan)]">04 / 04</span>
-                    <span className="text-[var(--sub)]">Stage 01 &amp; 02 · Discover &amp; Plan</span>
+        {/* ================================================================
+            ROW 2 · RIGHT (7 COLS): GEO-INTELLIGENCE SPATIAL CATCHMENT ATLAS
+            ================================================================ */}
+        <div className="lg:col-span-7">
+          <ScrollReveal delayMs={60}>
+            <div
+              id="chap-3"
+              className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
+                      STUDIO 04
+                    </span>
                     <span className="powered">Powered by Propheus</span>
                   </div>
-
-                  <h3 className="mt-4 font-display text-2xl font-bold leading-[1.08] text-[var(--ink)] sm:text-4xl">
-                    Score every micro-market <span className="ac">before you sign a lease.</span>
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--sub)] sm:text-base">
-                    Legacy expansion relies on stale 5km census averages. <strong className="text-[var(--ink)]">Geo-Intelligence &amp; Catchment Analytics</strong> fuse 250+ multimodal signals across every 1.2 × 0.6 km grid cell to find high-converting store locations without cannibalizing existing outlets.
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:gap-3">
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--accent-cyan)] sm:text-2xl">
-                        250+
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Live signals</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        +23%
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Viable zones</div>
-                    </div>
-                    <div className="glass-well rounded-2xl p-2.5 sm:p-3.5">
-                      <div className="whitespace-nowrap font-display text-lg font-bold text-[var(--ink)] sm:text-2xl">
-                        +15%
-                      </div>
-                      <div className="mt-0.5 text-[10.5px] leading-tight text-[var(--sub)] sm:text-[11px]">Store revenue</div>
-                    </div>
-                  </div>
-
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => onOpenSolution('geo_intel')}
-                      className="btn btn-pri btn-sm"
-                    >
-                      <span>Explore Geo-Intelligence</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => onOpenRequest('geo_intel', 'partner')}
-                      className="btn btn-gho btn-sm"
-                    >
-                      Meet the solution team
-                    </button>
-                  </div>
+                  <span className="font-mono text-[11px] text-[var(--mut)]">
+                    STAGE 01 · MARKET DISCOVERY
+                  </span>
                 </div>
 
-                {/* Right Interactive Floating Grid (Hover-responsive cells) */}
-                <div className="lg:col-span-7">
-                  <div className="glass-well rounded-[22px] p-4 sm:rounded-[28px] sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[var(--ink)]">
-                        Interactive 1.2 × 0.6 km Digital Atlas Grid — Hover any block:
-                      </span>
-                      <span className="font-mono text-xs text-[var(--accent-cyan)]">
-                        {geoCells[selectedGeoCell].id} · {geoCells[selectedGeoCell].name}
-                      </span>
-                    </div>
+                <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                  Geo-Intelligence &amp; Catchment Atlas
+                </h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--sub)]">
+                  Score prospective store sites using real-world mobility,
+                  affluence density, competitor proximity, and sister-store
+                  cannibalization modeling.
+                </p>
 
-                    <div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
-                      {geoCells.map((cell, idx) => {
-                        const active = selectedGeoCell === idx;
+                {/* Split Interactive Map Lattice + Live Site Scorecard */}
+                <div className="bento-aura-blue mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-[var(--line)] p-4 sm:grid-cols-12 sm:p-5">
+                  {/* Left 7 cols: 6-Zone Clickable Spatial Lattice */}
+                  <div className="sm:col-span-7">
+                    <div className="mb-2 flex items-center justify-between text-[10.5px] font-mono text-[var(--mut)]">
+                      <span>SELECT MICRO-MARKET</span>
+                      <span>3KM CATCHMENT</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {GEO_ZONES.map((zone, idx) => {
+                        const active = idx === selectedGeoIdx;
                         return (
                           <button
-                            key={cell.id}
-                            onMouseEnter={() => setSelectedGeoCell(idx)}
-                            onClick={() => setSelectedGeoCell(idx)}
-                            className={`rounded-2xl p-4 text-left transition-all duration-300 ${
+                            key={zone.id}
+                            type="button"
+                            onClick={() => setSelectedGeoIdx(idx)}
+                            className={`rounded-xl border p-2.5 text-left transition ${
                               active
-                                ? 'bg-[var(--accent-blue)] text-white shadow-xl scale-[1.03]'
-                                : 'apple-glass hover:scale-[1.01]'
+                                ? 'border-[#1756d7] bg-[#1756d7] text-white shadow-md'
+                                : 'border-[var(--line)] bg-[var(--surface-solid)] text-[var(--ink)] hover:border-[#1756d7]/40'
                             }`}
                           >
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between text-[10px] font-mono">
                               <span
-                                className={`font-mono text-[11px] ${
-                                  active ? 'text-blue-100' : 'text-[var(--mut)]'
-                                }`}
+                                className={
+                                  active ? 'text-[#ffc502]' : 'text-[var(--mut)]'
+                                }
                               >
-                                Block {cell.id}
+                                {zone.id}
                               </span>
-                              <span
-                                className={`font-display text-xl font-bold ${
-                                  active
-                                    ? 'text-white'
-                                    : cell.score >= 85
-                                    ? 'text-emerald-400'
-                                    : cell.score >= 70
-                                    ? 'text-[var(--accent-cyan)]'
-                                    : 'text-amber-400'
-                                }`}
-                              >
-                                {cell.score}
-                              </span>
+                              <span className="font-bold">{zone.score}</span>
                             </div>
-                            <div
-                              className={`mt-1.5 text-xs font-bold truncate ${
-                                active ? 'text-white' : 'text-[var(--ink)]'
-                              }`}
-                            >
-                              {cell.name}
-                            </div>
-                            <div
-                              className={`mt-1 text-[10px] ${
-                                active ? 'text-blue-100' : 'text-[var(--sub)]'
-                              }`}
-                            >
-                              Mobility {cell.footfall} · {cell.status}
+                            <div className="mt-1.5 truncate text-[11px] font-medium">
+                              {zone.name}
                             </div>
                           </button>
                         );
                       })}
                     </div>
+                  </div>
 
-                    <div className="apple-glass mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs">
-                      <div>
-                        <span className="text-[var(--mut)]">Micro-Market Verdict: </span>
-                        <strong className="text-[var(--ink)]">
-                          {geoCells[selectedGeoCell].name} — {geoCells[selectedGeoCell].status} (Score{' '}
-                          {geoCells[selectedGeoCell].score}/100)
-                        </strong>
+                  {/* Right 5 cols: Live Site Telemetry Readout */}
+                  <div className="flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] p-3.5 sm:col-span-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold uppercase text-[var(--accent-cyan)]">
+                          {activeZone.verdict}
+                        </span>
+                        <span className="rounded bg-[#ffc502]/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">
+                          {activeZone.payback}
+                        </span>
                       </div>
-                      <div className="font-medium text-[var(--accent-cyan)]">
-                        Footfall: {geoCells[selectedGeoCell].footfall} · Competitors:{' '}
-                        {geoCells[selectedGeoCell].comp}
+                      <div className="mt-1 font-display text-sm font-semibold text-[var(--ink)]">
+                        {activeZone.name}
+                      </div>
+
+                      <div className="mt-3 space-y-2">
+                        {(
+                          [
+                            ['Affluence', activeZone.affluence],
+                            ['Footfall', activeZone.footfall],
+                            ['Whitespace', activeZone.whitespace],
+                          ] as const
+                        ).map(([lbl, val]) => (
+                          <div key={lbl}>
+                            <div className="flex justify-between text-[10px] text-[var(--mut)]">
+                              <span>{lbl}</span>
+                              <span className="font-mono font-semibold text-[var(--ink)]">
+                                {val}/100
+                              </span>
+                            </div>
+                            <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                              <div
+                                style={{ width: `${val}%` }}
+                                className="h-full rounded-full bg-[#1756d7] transition-all duration-300"
+                              />
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div className="ticket-perf mt-5 flex flex-wrap items-center justify-between gap-3 pt-4">
+                <div className="flex items-center gap-5 text-xs">
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      +22%
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">New-store hit rate</span>
+                  </span>
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      4×
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Faster site screening</span>
+                  </span>
+                </div>
+                <button
+                  onClick={() => onOpenSolution('geo_intel')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-0.5"
+                >
+                  <span>Explore Geo-Atlas</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* ================================================================
+            ROW 3 · FULL-WIDTH (12 COLS): 3-LAYER RETAILOS ARCHITECTURE PIPELINE
+            ================================================================ */}
+        <div className="lg:col-span-12">
+          <ScrollReveal>
+            <div className="moar-navy-stage relative overflow-hidden rounded-[28px] border border-white/10 p-6 text-white shadow-xl sm:p-9">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+                <div className="max-w-md">
+                  <span className="moar-kicker-light">
+                    Zero ERP Rip-and-Replace
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-white sm:text-[28px]">
+                    Overlays Your Existing Stack in{' '}
+                    <span className="serif-italic font-normal text-[#ffc502]">
+                      4–8 Weeks.
+                    </span>
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
+                    Every workflow runs inside tenant-isolated VPC infrastructure
+                    with MOAR retail operators governing output quality.
+                  </p>
+                </div>
+
+                {/* 3 Connected Architectural Pipeline Nodes */}
+                <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+                  {[
+                    {
+                      step: 'LAYER 01',
+                      icon: Database,
+                      title: 'Your ERP, PIM & POS',
+                      desc: 'SAP, Oracle, Shopify, marketplaces & store feeds.',
+                    },
+                    {
+                      step: 'LAYER 02',
+                      icon: Cpu,
+                      title: 'RetailOS + Propheus AI',
+                      desc: 'Catalog, imagery, planogram & spatial models.',
+                    },
+                    {
+                      step: 'LAYER 03',
+                      icon: Users,
+                      title: '200+ MOAR Operators',
+                      desc: 'Human-in-the-loop QA & managed pilot delivery.',
+                    },
+                  ].map((node) => {
+                    const Icon = node.icon;
+                    return (
+                      <div
+                        key={node.step}
+                        className="rounded-2xl border border-white/14 bg-white/7 p-4 backdrop-blur-sm"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] font-semibold text-[#ffc502]">
+                            {node.step}
+                          </span>
+                          <Icon className="h-4 w-4 text-[#8AB2FF]" />
+                        </div>
+                        <div className="mt-2 font-display text-sm font-semibold text-white">
+                          {node.title}
+                        </div>
+                        <div className="mt-1 text-xs leading-relaxed text-white/70">
+                          {node.desc}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-white/75">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#ffc502]" />
+                    No cross-client model training
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-[#ffc502]" />
+                    Scoped on your own SKU &amp; store cohort
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => onOpenRequest(null, 'pilot')}
+                  className="btn-moar-gold"
+                >
+                  <span>Book an Architecture Session</span>
+                  <span className="btn-moar-gold-disc">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </button>
               </div>
             </div>
           </ScrollReveal>

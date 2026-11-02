@@ -46,6 +46,18 @@
       "regex": "^/api/lead(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/lead(?:/)?$"
+    },
+    {
+      "page": "/capabilities",
+      "regex": "^/capabilities(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/capabilities(?:/)?$"
+    },
+    {
+      "page": "/how-it-works",
+      "regex": "^/how\\-it\\-works(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/how\\-it\\-works(?:/)?$"
     }
   ],
   "dataRoutes": [],

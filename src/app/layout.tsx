@@ -1,18 +1,26 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Poppins, Newsreader } from 'next/font/google';
 import './globals.css';
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-editorial',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'MOAR RetailOS · The Retail Operating System | Phase 1 Showcase & PRD',
+  title: 'MOAR RetailOS · Operating Infrastructure for Modern Retail',
   description:
-    'Advisory, AI and accelerators, productized across the retail value chain. Public Phase 1 Interactive Showcase and Product Manager PRD & Project Plan.',
+    'Advisory, AI, and operational accelerators unified into one guided retail operating platform across 9 lifecycle stages and 26 productized capabilities.',
 };
 
 export default function RootLayout({
@@ -21,7 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="slate" className={poppins.variable}>
+    <html
+      lang="en"
+      data-theme="daylight"
+      className={`${poppins.variable} ${newsreader.variable}`}
+    >
       <body className={poppins.className}>{children}</body>
     </html>
   );
