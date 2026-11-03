@@ -166,7 +166,7 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
     <section
       id="value-chain-dial"
       aria-label="Interactive retail value chain dial"
-      className="relative mx-auto max-w-[1240px] px-4 py-16 sm:px-8 sm:py-22"
+      className="relative mx-auto max-w-[1240px] px-4 py-10 sm:px-8 sm:py-14"
     >
       <ScrollReveal>
         {/* Section Header */}

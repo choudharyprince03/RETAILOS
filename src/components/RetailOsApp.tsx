@@ -209,13 +209,13 @@ export default function RetailOsApp() {
           />
 
           {/* 2. DYNAMIC BUSINESS RESULTS STRIP (TELEMETRY ACROSS 5 ACCELERATORS) */}
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-5 sm:mt-7">
             <DynamicBusinessResultsStrip
               onSelectSolution={(id) => openSol(id)}
             />
           </div>
 
-          {/* 3. FIVE PARTICULAR ACCELERATOR SECTIONS */}
+          {/* 3. UNIFIED 5 FLAGSHIP ACCELERATORS SECTION */}
           <FiveAcceleratorsShowcase
             onOpenSolution={(id) => openSol(id)}
             onOpenRequest={(capId, type) => openRequest(capId, type)}

@@ -256,7 +256,10 @@ export default function DynamicBusinessResultsStrip({
                 onClick={() => {
                   const sectionId = ACCELERATOR_SECTIONS[item.accelerator];
                   if (sectionId) {
-                    const el = document.getElementById(sectionId);
+                    window.dispatchEvent(
+                      new CustomEvent('select-accelerator', { detail: sectionId })
+                    );
+                    const el = document.getElementById('flagship-accelerators');
                     if (el) {
                       el.scrollIntoView({ behavior: 'smooth' });
                       return;

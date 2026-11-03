@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function ProofMetricsStrip() {
   return (
-    <section className="border-y border-[var(--line-2)] bg-[var(--bg-alt)]/70 py-14 sm:py-18">
+    <section className="border-y border-[var(--line-2)] bg-[var(--bg-alt)]/70 py-10 sm:py-14">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">

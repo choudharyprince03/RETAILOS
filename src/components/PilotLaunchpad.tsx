@@ -11,7 +11,7 @@ interface PilotLaunchpadProps {
 
 export default function PilotLaunchpad({ onOpenConnect }: PilotLaunchpadProps) {
   return (
-    <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8 sm:py-24">
+    <section className="mx-auto max-w-[1240px] px-4 py-10 sm:px-8 sm:py-14">
       <ScrollReveal>
         <div className="moar-hero-stage relative overflow-hidden rounded-[28px] border border-white/10 p-6 text-white shadow-2xl sm:rounded-[34px] sm:p-12">
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">

@@ -64,7 +64,7 @@ const DOMAIN_VALUE_PROPS: Record<DomainKey, string> = {
 
 export default function DomainGrid({ onOpenConnect }: DomainGridProps) {
   return (
-    <section id="domains" className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8 sm:py-20">
+    <section id="domains" className="mx-auto max-w-[1240px] px-4 py-10 sm:px-8 sm:py-14">
       <ScrollReveal>
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

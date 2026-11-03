@@ -192,21 +192,30 @@ export default function HeroShowcase({
                   <span>5 Main Accelerators:</span>
                 </div>
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs">
-                  <a href="#space-planning" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
-                    Space
-                  </a>
-                  <a href="#catalogue-intelligence" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
-                    Catalogue
-                  </a>
-                  <a href="#location-intelligence" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
-                    Location
-                  </a>
-                  <a href="#ai-product-imagery" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
-                    Imagery
-                  </a>
-                  <a href="#ai-assisted-selling" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
-                    AI Selling
-                  </a>
+                  {[
+                    ['Space', 'space-planning'],
+                    ['Catalogue', 'catalogue-intelligence'],
+                    ['Location', 'location-intelligence'],
+                    ['Imagery', 'ai-product-imagery'],
+                    ['AI Selling', 'ai-assisted-selling'],
+                  ].map(([label, sectionId]) => (
+                    <a
+                      key={sectionId}
+                      href={`#${sectionId}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.dispatchEvent(
+                          new CustomEvent('select-accelerator', { detail: sectionId })
+                        );
+                        document
+                          .getElementById('flagship-accelerators')
+                          ?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition"
+                    >
+                      {label}
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -573,6 +582,17 @@ export default function HeroShowcase({
                     <div className="flex items-center gap-3">
                       <a
                         href={`#${activeLens.sectionId}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.dispatchEvent(
+                            new CustomEvent('select-accelerator', {
+                              detail: activeLens.sectionId,
+                            })
+                          );
+                          document
+                            .getElementById('flagship-accelerators')
+                            ?.scrollIntoView({ behavior: 'smooth' });
+                        }}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
                       >
                         <span>Jump to section ↓</span>
