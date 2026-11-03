@@ -6,6 +6,7 @@ import { StageKey, byId } from '@/data/retailos-data';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import HeroShowcase from './HeroShowcase';
+import DynamicBusinessResultsStrip from './DynamicBusinessResultsStrip';
 import ValueChainDial from './ValueChainDial';
 import DomainGrid from './DomainGrid';
 import FlagshipScrollChapters from './FlagshipScrollChapters';
@@ -207,32 +208,12 @@ export default function RetailOsApp() {
             onOpenRequest={(capId, type) => openRequest(capId, type)}
           />
 
-          {/* 2. ARCHITECTURAL RETAIL VERTICAL & OPERATOR HUB TICKER TAPE */}
-          <section
-            aria-label="Retail verticals and global delivery footprint"
-            className="mt-8 overflow-hidden border-y border-[var(--line-2)] bg-[var(--bg-elevated)]/50 py-3 sm:mt-10"
-          >
-            <div className="dpd-marquee-mask mx-auto max-w-[1380px] overflow-hidden">
-              <div className="dpd-marquee-left items-center gap-8">
-                {[...MARQUEE_ROW_1, ...MARQUEE_ROW_2, ...MARQUEE_ROW_1].map(
-                  (item, idx) => (
-                    <div
-                      key={`ticker-${idx}`}
-                      className="inline-flex items-center gap-8 text-xs font-medium tracking-wide text-[var(--sub)]"
-                    >
-                      <span className="whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--ink)]">
-                        {item}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-1 w-1 rounded-full bg-[var(--mut)] opacity-40"
-                      />
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </section>
+          {/* 2. DYNAMIC BUSINESS RESULTS STRIP (TELEMETRY ACROSS 5 ACCELERATORS) */}
+          <div className="mt-8 sm:mt-10">
+            <DynamicBusinessResultsStrip
+              onSelectSolution={(id) => openSol(id)}
+            />
+          </div>
 
           {/* 3. PLAYABLE 9-STAGE SEMI-CIRCULAR VALUE CHAIN DIAL */}
           <ValueChainDial onOpenConnect={openRequest} />

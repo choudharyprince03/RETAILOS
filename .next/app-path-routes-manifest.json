@@ -3,6 +3,6 @@
   "/_global-error/page": "/_global-error",
   "/api/lead/route": "/api/lead",
   "/page": "/",
-  "/how-it-works/page": "/how-it-works",
-  "/capabilities/page": "/capabilities"
+  "/capabilities/page": "/capabilities",
+  "/how-it-works/page": "/how-it-works"
 }

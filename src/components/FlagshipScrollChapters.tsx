@@ -102,17 +102,17 @@ export default function FlagshipScrollChapters({
       <ScrollReveal>
         <div className="flex flex-col justify-between gap-5 border-b border-[var(--line-2)] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="moar-kicker">Flagship Studios</span>
+            <span className="moar-kicker">Flagship Accelerators</span>
             <h2 className="mt-3.5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[44px]">
-              Four Interactive Studios.{' '}
+              Five Flagship Accelerators.{' '}
               <span className="serif-italic font-normal text-[var(--accent-cyan)]">
                 One Retail Core.
               </span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--sub)] sm:text-[15px]">
-            Compare legacy manual retail workflows against MOAR RetailOS right
-            inside each card, or launch any studio&apos;s full executive briefing.
+            Compare legacy manual retail workflows against MOAR RetailOS across all five
+            core accelerators, or launch any accelerator&apos;s full executive briefing.
           </p>
         </div>
       </ScrollReveal>
@@ -716,7 +716,103 @@ export default function FlagshipScrollChapters({
         </div>
 
         {/* ================================================================
-            ROW 3 · FULL-WIDTH (12 COLS): 3-LAYER RETAILOS ARCHITECTURE PIPELINE
+            ROW 3 · FULL-WIDTH (12 COLS): AI-ASSISTED SELLING STUDIO (FLAGSHIP 05)
+            ================================================================ */}
+        <div className="lg:col-span-12">
+          <ScrollReveal>
+            <div
+              id="chap-4"
+              className="apple-glass flex flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
+            >
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+                <div className="max-w-xl">
+                  <div className="flex items-center gap-2">
+                    <span className="bdg soon">Enterprise Demo</span>
+                    <span className="font-mono text-[11px] font-medium text-[var(--mut)]">
+                      Customer Experience · Flagship 05
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                    AI-Assisted Selling &amp; Conversational Commerce
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--sub)]">
+                    Eliminate choice paralysis and return loops. A conversational retail
+                    intelligence agent grounded in your catalogue, fit profiles, real-time inventory,
+                    and cross-category merchandising rules.
+                  </p>
+                </div>
+
+                {/* Live Conversational Simulation Deck */}
+                <div className="flex-1 w-full max-w-lg rounded-2xl border border-[var(--line-2)] bg-[var(--surface-1)] p-4">
+                  <div className="flex items-center justify-between border-b border-[var(--line-2)] pb-2.5 text-xs">
+                    <span className="font-semibold text-[var(--ink)]">RetailOS Guided Agent</span>
+                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                      Grounded In POS &amp; PIM
+                    </span>
+                  </div>
+
+                  <div className="mt-3 space-y-2.5">
+                    <div className="rounded-xl border border-[var(--line)] bg-[var(--bg-elevated)] p-3">
+                      <div className="text-[10.5px] font-mono text-[var(--mut)]">Shopper Query:</div>
+                      <p className="mt-0.5 text-xs text-[var(--sub)] italic">
+                        &ldquo;I need a wrinkle-free navy suit for frequent 2-day business travel.&rdquo;
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[#1756d7]/20 bg-[#1756d7]/6 p-3">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-[var(--accent-cyan)]">Recommended SKU:</span>
+                        <span className="font-mono text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400">96% Size &amp; Fabric Match</span>
+                      </div>
+                      <div className="mt-1 font-display text-xs font-semibold text-[var(--ink)]">
+                        Traveler Performance Wool-Stretch Suit (40R / 32W)
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between border-t border-[var(--line)] pt-1 text-[11px] text-[var(--sub)]">
+                        <span>Bundle Recommendation:</span>
+                        <span className="font-semibold text-amber-700 dark:text-amber-400">+18% AOV w/ Non-Iron Twill Shirt</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="ticket-perf mt-6 flex flex-wrap items-center justify-between gap-3 pt-4">
+                <div className="flex items-center gap-5 text-xs">
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      +27%
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Purchase confidence</span>
+                  </span>
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      -22%
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Fit &amp; size returns</span>
+                  </span>
+                  <span>
+                    <strong className="font-display text-sm font-bold text-[var(--ink)]">
+                      +18%
+                    </strong>{' '}
+                    <span className="text-[var(--mut)]">Cross-sell conversion</span>
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => onOpenSolution('shopping_assistant')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-0.5"
+                >
+                  <span>Explore AI-Assisted Selling</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* ================================================================
+            ROW 4 · FULL-WIDTH (12 COLS): 3-LAYER RETAILOS ARCHITECTURE PIPELINE
             ================================================================ */}
         <div className="lg:col-span-12">
           <ScrollReveal>
