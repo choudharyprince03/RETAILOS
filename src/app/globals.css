@@ -579,15 +579,20 @@ button {
 .scroll-blur-top {
   position: fixed;
   inset: 0 0 auto 0;
-  height: 88px;
-  z-index: 38;
+  height: 82px;
+  z-index: 35;
   pointer-events: none;
-  backdrop-filter: blur(10px) saturate(140%);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(
+    to bottom,
+    var(--bg-void) 0%,
+    color-mix(in srgb, var(--bg-void) 96%, transparent) 45%,
+    color-mix(in srgb, var(--bg-void) 82%, transparent) 75%,
+    color-mix(in srgb, var(--bg-void) 45%, transparent) 100%
+  );
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .scroll-blur-top[data-active="true"] {
   opacity: 1;

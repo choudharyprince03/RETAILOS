@@ -152,8 +152,7 @@ export default function RetailOsApp() {
         <span ref={progressRef} className="nav-progress" aria-hidden="true" />
       )}
 
-      {/* Progressive Scroll-Blur Veils */}
-      <div className="scroll-blur-top" data-active={scrolled} aria-hidden="true" />
+      {/* Progressive Scroll-Blur Veil (Bottom) */}
       <div className="scroll-blur-bottom" data-active={scrolled} aria-hidden="true" />
 
       {/* Shared Site Header */}

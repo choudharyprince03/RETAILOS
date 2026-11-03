@@ -29,7 +29,7 @@ export default function SiteHeader({
   useEffect(() => {
     setIsMac(navigator.platform.toUpperCase().indexOf('MAC') >= 0);
     const onScroll = () => {
-      setScrolled(window.scrollY > 28);
+      setScrolled(window.scrollY > 16);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -39,11 +39,17 @@ export default function SiteHeader({
   const isHomeSky = currentPath === '/' && onHeroSky && !scrolled;
 
   return (
-    <header
-      className={`fixed inset-x-0 z-40 mx-auto max-w-[1260px] transition-all duration-300 ${
-        scrolled ? 'top-3 px-4 sm:px-8' : 'top-5 px-5 sm:top-8 sm:px-11'
-      }`}
-    >
+    <>
+      <div
+        className="scroll-blur-top"
+        data-active={scrolled && !isHomeSky}
+        aria-hidden="true"
+      />
+      <header
+        className={`fixed inset-x-0 z-40 mx-auto max-w-[1260px] transition-all duration-300 ${
+          scrolled ? 'top-3 px-4 sm:px-8' : 'top-5 px-5 sm:top-8 sm:px-11'
+        }`}
+      >
       <nav
         aria-label="Primary"
         className="flex items-center justify-between gap-2"
@@ -215,5 +221,6 @@ export default function SiteHeader({
         </div>
       )}
     </header>
-  );
+  </>
+);
 }
