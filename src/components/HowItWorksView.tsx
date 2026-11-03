@@ -69,7 +69,9 @@ export default function HowItWorksView() {
   const [modalReqType, setModalReqType] = useState<string>('general');
 
   useEffect(() => {
-    const saved = localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null;
+    const params = new URLSearchParams(window.location.search);
+    const qTheme = params.get('theme') as 'slate' | 'daylight' | null;
+    const saved = qTheme || (localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null);
     if (saved) {
       setTheme(saved);
       document.documentElement.setAttribute('data-theme', saved);
@@ -130,7 +132,7 @@ export default function HowItWorksView() {
           {/* Page Intro Banner */}
           <ScrollReveal>
             <div className="border-b border-[var(--line-2)] pb-8">
-              <span className="moar-kicker">Operating Model &amp; Architecture</span>
+              <span className="moar-kicker">Architecture</span>
               <h1 className="mt-3.5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[44px]">
                 How RetailOS Powers{' '}
                 <span className="serif-italic font-normal text-[var(--accent-cyan)]">
@@ -150,7 +152,7 @@ export default function HowItWorksView() {
             <ScrollReveal>
               <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">
                 <div className="max-w-2xl">
-                  <span className="moar-kicker">01 // The MOAR Operating Model</span>
+                  <span className="moar-kicker">Operating Model</span>
                   <h2 className="mt-2.5 font-display text-2xl font-semibold leading-tight text-[var(--ink)] sm:text-3xl lg:text-[38px]">
                     Why Advisory + OS Beats{' '}
                     <span className="serif-italic font-normal text-[var(--accent-cyan)]">
@@ -235,7 +237,7 @@ export default function HowItWorksView() {
             <ScrollReveal>
               <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">
                 <div className="max-w-2xl">
-                  <span className="moar-kicker">02 // End-to-End Retail Value Chain</span>
+                  <span className="moar-kicker">Value Chain</span>
                   <h2 className="mt-2.5 font-display text-2xl font-semibold leading-tight text-[var(--ink)] sm:text-3xl lg:text-[38px]">
                     Nine Connected Stages.{' '}
                     <span className="serif-italic font-normal text-[var(--accent-cyan)]">
@@ -312,17 +314,14 @@ export default function HowItWorksView() {
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-md bg-[#ffc502] px-2.5 py-1 font-mono text-[10.5px] font-bold text-[#121B36]">
-                        STAGE {activeStageObj.num} // {activeStageObj.label.toUpperCase()}
+                        Stage {activeStageObj.num} · {activeStageObj.label}
                       </span>
                       <span className="font-mono text-xs text-white/70">
                         {stageSolutions.length} MODULES
                       </span>
                     </div>
 
-                    <div className="mt-6 font-mono text-[10.5px] uppercase tracking-wider text-[#ffc502]">
-                      Executive Question
-                    </div>
-                    <h3 className="serif-italic mt-2 text-2xl leading-snug text-white sm:text-[30px]">
+                    <h3 className="serif-italic mt-6 text-2xl leading-snug text-white sm:text-[30px]">
                       &ldquo;{activeStageObj.operatorQuestion}&rdquo;
                     </h3>
                     <p className="mt-4 text-sm leading-relaxed text-white/78">
@@ -391,7 +390,7 @@ export default function HowItWorksView() {
                   {/* Left 5 Cols: 5-Hub Follow-The-Sun Constellation */}
                   <div className="lg:col-span-5">
                     <ScrollReveal>
-                      <span className="moar-kicker-light">03 // Proven Global Scale</span>
+                      <span className="moar-kicker-light">Global Scale</span>
                       <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-[40px]">
                         Engineered &amp; Operated Across{' '}
                         <span className="serif-italic font-normal text-[#ffc502]">
@@ -452,36 +451,36 @@ export default function HowItWorksView() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                     <div className="sm:col-span-2">
                       <ScrollReveal>
-                        <div className="rounded-[24px] bg-white p-6 text-[#121B36] shadow-xl sm:p-7">
+                        <div className="rounded-[24px] bg-[var(--glass-card)] p-6 text-[var(--ink)] shadow-xl sm:p-7 border border-white/10">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#1756d7]">
+                            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                               CATALOG &amp; MARKETPLACE THROUGHPUT
                             </span>
-                            <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                            <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                               Production Verified
                             </span>
                           </div>
 
-                          <div className="mt-4 grid grid-cols-2 gap-4 border-b border-slate-200/80 pb-5">
+                          <div className="mt-4 grid grid-cols-2 gap-4 border-b border-[var(--line-2)] pb-5">
                             <div>
-                              <div className="font-display text-3xl font-bold tracking-tight text-[#121B36] sm:text-5xl">
+                              <div className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
                                 8M+
                               </div>
-                              <div className="mt-1 text-xs font-medium text-[#535F7C] sm:text-sm">
+                              <div className="mt-1 text-xs font-medium text-[var(--sub)] sm:text-sm">
                                 SKUs enriched &amp; governed
                               </div>
                             </div>
-                            <div className="border-l border-slate-200/80 pl-4 sm:pl-6">
-                              <div className="font-display text-3xl font-bold tracking-tight text-[#1756d7] sm:text-5xl">
+                            <div className="border-l border-[var(--line-2)] pl-4 sm:pl-6">
+                              <div className="font-display text-3xl font-bold tracking-tight text-[var(--accent-cyan)] sm:text-5xl">
                                 2M+
                               </div>
-                              <div className="mt-1 text-xs font-medium text-[#535F7C] sm:text-sm">
+                              <div className="mt-1 text-xs font-medium text-[var(--sub)] sm:text-sm">
                                 Live marketplace listings
                               </div>
                             </div>
                           </div>
 
-                          <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#535F7C]">
+                          <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--sub)]">
                             {[
                               'Fashion & Apparel',
                               'Automotive Aftermarket',
@@ -489,7 +488,7 @@ export default function HowItWorksView() {
                               'QSR & Convenience',
                               'Beauty & Personal Care',
                             ].map((cat) => (
-                              <span key={cat} className="rounded-full bg-[#F2F4F9] px-2.5 py-1 text-[#121B36]">
+                              <span key={cat} className="rounded-full bg-[var(--surface-1)] px-2.5 py-1 text-[var(--ink)]">
                                 {cat}
                               </span>
                             ))}
@@ -506,18 +505,18 @@ export default function HowItWorksView() {
                       { val: '60+', lbl: 'End-to-end digital retail catalogs architected', tag: 'DIGITAL BUILDS', bar: 'bg-[#1a2953]' },
                     ].map((tile, idx) => (
                       <ScrollReveal key={tile.lbl} delayMs={idx * 55}>
-                        <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] bg-white p-5 text-[#121B36] shadow-xl sm:p-6">
+                        <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] bg-[var(--glass-card)] p-5 text-[var(--ink)] shadow-xl sm:p-6 border border-white/10">
                           <div className={`absolute inset-x-0 top-0 h-1.5 ${tile.bar}`} />
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] font-semibold tracking-wider text-[#7B87A3]">
+                            <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--mut)]">
                               {tile.tag}
                             </span>
                             <span className="h-1.5 w-1.5 rounded-full bg-[#1756d7]" />
                           </div>
-                          <div className="my-3 font-display text-3xl font-bold tracking-tight text-[#121B36] sm:text-[40px]">
+                          <div className="my-3 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-[40px]">
                             {tile.val}
                           </div>
-                          <div className="text-xs leading-snug font-medium text-[#535F7C] sm:text-[13px]">
+                          <div className="text-xs leading-snug font-medium text-[var(--sub)] sm:text-[13px]">
                             {tile.lbl}
                           </div>
                         </div>
@@ -536,7 +535,7 @@ export default function HowItWorksView() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <ScrollReveal>
-                  <span className="moar-kicker">04 // Executive Briefing Q&amp;A</span>
+                  <span className="moar-kicker">Executive Q&amp;A</span>
                   <h2 className="mt-2.5 font-display text-2xl font-semibold leading-tight text-[var(--ink)] sm:text-3xl lg:text-[38px]">
                     Direct Answers for{' '}
                     <span className="serif-italic font-normal text-[var(--accent-cyan)]">

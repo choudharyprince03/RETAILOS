@@ -89,7 +89,9 @@ export default function CapabilitiesView() {
 
   // Load / sync theme
   useEffect(() => {
-    const saved = localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null;
+    const params = new URLSearchParams(window.location.search);
+    const qTheme = params.get('theme') as 'slate' | 'daylight' | null;
+    const saved = qTheme || (localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null);
     if (saved) {
       setTheme(saved);
       document.documentElement.setAttribute('data-theme', saved);
@@ -277,7 +279,7 @@ export default function CapabilitiesView() {
               <div className="flex flex-col justify-between gap-5 border-b border-[var(--line-2)] pb-8 lg:flex-row lg:items-end">
                 <div className="max-w-2xl">
                   <span className="moar-kicker">
-                    Full Capability Catalog · {SOL.length} Modules
+                    Capabilities
                   </span>
                   <h1 className="mt-3.5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[44px]">
                     Every Capability.{' '}
@@ -668,7 +670,7 @@ export default function CapabilitiesView() {
 
                         {/* Responsive Cards Grid */}
                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                          {items.map((s, idx) => {
+                          {items.map((s) => {
                             const c = ctaFor(s);
                             const isExpanded = !!expandedCards[s.id];
 
@@ -676,98 +678,92 @@ export default function CapabilitiesView() {
                             const oneLineDesc = s.capability.split('.')[0] + '.';
 
                             return (
-                              <ScrollReveal key={s.id} delayMs={(idx % 2) * 50}>
-                                <div
-                                  id={s.id}
-                                  className="apple-glass relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] p-5.5 sm:p-6 transition-all hover:border-[#1756d7]/35 hover:shadow-lg"
-                                >
-                                  {/* Top Row: Status Badge & Experience Chip */}
-                                  <div>
-                                    <div className="flex items-center justify-between gap-2">
-                                      <span className={`bdg ${s.badge}`}>
-                                        {BADGES[s.badge]}
-                                      </span>
-                                      <span className="font-mono text-[10.5px] text-[var(--mut)]">
-                                        {s.exp}
-                                      </span>
+                              <div
+                                key={s.id}
+                                id={s.id}
+                                className="apple-glass relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] p-5.5 sm:p-6 transition-all hover:border-[#1756d7]/35 hover:shadow-lg"
+                              >
+                                {/* Top Row: Status Badge & Experience Chip */}
+                                <div>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className={`bdg ${s.badge}`}>
+                                      {BADGES[s.badge]}
+                                    </span>
+                                    <span className="font-mono text-[10.5px] text-[var(--mut)]">
+                                      {s.exp}
+                                    </span>
+                                  </div>
+
+                                  {/* Headline & Module Name */}
+                                  <h3 className="mt-3.5 font-display text-[17px] font-semibold leading-snug text-[var(--ink)] sm:text-lg">
+                                    {s.head}
+                                  </h3>
+                                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--accent-cyan)]">
+                                    <span>{s.name}</span>
+                                  </div>
+
+                                  {/* One-Line Scannable Outcome Description */}
+                                  <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--sub)]">
+                                    {oneLineDesc}
+                                  </p>
+
+                                  {/* Key Impact Metric Box (With Honesty-Critical Illustrative Tag) */}
+                                  <div className="glass-well mt-3.5 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs">
+                                    <div>
+                                      <span className="text-[var(--mut)]">Impact: </span>
+                                      <strong className="font-medium text-[var(--ink)]">
+                                        {s.outcome}
+                                      </strong>
                                     </div>
-
-                                    {/* Headline & Module Name */}
-                                    <h3 className="mt-3.5 font-display text-[17px] font-semibold leading-snug text-[var(--ink)] sm:text-lg">
-                                      {s.head}
-                                    </h3>
-                                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--accent-cyan)]">
-                                      <span>{s.name}</span>
-                                      {s.priorityShowcase && (
-                                        <span className="rounded-full bg-[#1756d7]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-cyan)]">
-                                          Interactive Studio
-                                        </span>
-                                      )}
-                                    </div>
-
-                                    {/* One-Line Scannable Outcome Description */}
-                                    <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--sub)]">
-                                      {oneLineDesc}
-                                    </p>
-
-                                    {/* Key Impact Metric Box (With Honesty-Critical Illustrative Tag) */}
-                                    <div className="glass-well mt-3.5 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs">
-                                      <div>
-                                        <span className="text-[var(--mut)]">Impact: </span>
-                                        <strong className="font-medium text-[var(--ink)]">
-                                          {s.outcome}
-                                        </strong>
-                                      </div>
-                                      {s.illus && (
-                                        <span className="illtag shrink-0">Illustrative</span>
-                                      )}
-                                    </div>
-
-                                    {/* PROGRESSIVE DISCLOSURE: Expandable In-Card Drawer */}
-                                    {isExpanded && (
-                                      <div className="stage-content-transition mt-4 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 text-xs space-y-2.5">
-                                        <div>
-                                          <span className="font-semibold text-[var(--ink)]">Challenge: </span>
-                                          <span className="text-[var(--sub)]">{s.challenge}</span>
-                                        </div>
-                                        <div>
-                                          <span className="font-semibold text-[var(--ink)]">Full Scope: </span>
-                                          <span className="text-[var(--sub)]">{s.capability}</span>
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--mut)] pt-1 border-t border-[var(--line)]">
-                                          <span>Timeline: {s.time}</span>
-                                          <span>Provenance: {BUILD_LABEL(s)} {s.poweredBy ? `(${s.poweredBy})` : ''}</span>
-                                        </div>
-                                      </div>
+                                    {s.illus && (
+                                      <span className="illtag shrink-0">Illustrative</span>
                                     )}
                                   </div>
 
-                                  {/* Bottom Action Strip */}
-                                  <div className="ticket-perf mt-5 flex items-center justify-between gap-2 pt-3.5">
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleExpand(s.id)}
-                                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--mut)] hover:text-[var(--ink)] transition"
-                                    >
-                                      <span>{isExpanded ? 'Less info' : 'Quick details'}</span>
-                                      {isExpanded ? (
-                                        <ChevronUp className="h-3.5 w-3.5" />
-                                      ) : (
-                                        <ChevronDown className="h-3.5 w-3.5" />
-                                      )}
-                                    </button>
-
-                                    <button
-                                      type="button"
-                                      onClick={() => openSol(s.id)}
-                                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-1"
-                                    >
-                                      <span>{c.label}</span>
-                                      <ArrowRight className="h-3.5 w-3.5" />
-                                    </button>
-                                  </div>
+                                  {/* PROGRESSIVE DISCLOSURE: Expandable In-Card Drawer */}
+                                  {isExpanded && (
+                                    <div className="stage-content-transition mt-4 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 text-xs space-y-2.5">
+                                      <div>
+                                        <span className="font-semibold text-[var(--ink)]">Challenge: </span>
+                                        <span className="text-[var(--sub)]">{s.challenge}</span>
+                                      </div>
+                                      <div>
+                                        <span className="font-semibold text-[var(--ink)]">Full Scope: </span>
+                                        <span className="text-[var(--sub)]">{s.capability}</span>
+                                      </div>
+                                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--mut)] pt-1 border-t border-[var(--line)]">
+                                        <span>Timeline: {s.time}</span>
+                                        <span>Provenance: {BUILD_LABEL(s)} {s.poweredBy ? `(${s.poweredBy})` : ''}</span>
+                                      </div>
+                                    </div>
+                                  )}
                                 </div>
-                              </ScrollReveal>
+
+                                {/* Bottom Action Strip */}
+                                <div className="ticket-perf mt-5 flex items-center justify-between gap-2 pt-3.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleExpand(s.id)}
+                                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--mut)] hover:text-[var(--ink)] transition"
+                                  >
+                                    <span>{isExpanded ? 'Less info' : 'Quick details'}</span>
+                                    {isExpanded ? (
+                                      <ChevronUp className="h-3.5 w-3.5" />
+                                    ) : (
+                                      <ChevronDown className="h-3.5 w-3.5" />
+                                    )}
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => openSol(s.id)}
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition hover:translate-x-1"
+                                  >
+                                    <span>{c.label}</span>
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
+                              </div>
                             );
                           })}
                         </div>

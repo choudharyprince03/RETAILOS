@@ -18,7 +18,7 @@ export default function PilotLaunchpad({ onOpenConnect }: PilotLaunchpadProps) {
             {/* Left 7 Cols: Pitch & CTAs */}
             <div className="lg:col-span-7">
               <span className="moar-kicker-light">
-                Production Pilot Launchpad
+                Pilot Blueprint
               </span>
               <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-[42px]">
                 Validate on Live SKUs in{' '}
@@ -54,7 +54,7 @@ export default function PilotLaunchpad({ onOpenConnect }: PilotLaunchpadProps) {
             <div className="rounded-2xl border border-white/16 bg-[#0C1633]/80 p-5 backdrop-blur-md lg:col-span-5">
               <div className="flex items-center justify-between border-b border-white/12 pb-3 text-[10.5px] font-mono">
                 <span className="font-semibold text-[#ffc502]">
-                  SCOPED PILOT BLUEPRINT
+                  PILOT MILESTONES
                 </span>
                 <span className="text-white/60">4–8 WEEKS</span>
               </div>

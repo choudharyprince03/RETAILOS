@@ -102,7 +102,7 @@ export default function FlagshipScrollChapters({
       <ScrollReveal>
         <div className="flex flex-col justify-between gap-5 border-b border-[var(--line-2)] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="moar-kicker">01 // Flagship Workbench</span>
+            <span className="moar-kicker">Flagship Studios</span>
             <h2 className="mt-3.5 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-[44px]">
               Four Interactive Studios.{' '}
               <span className="serif-italic font-normal text-[var(--accent-cyan)]">
@@ -129,15 +129,10 @@ export default function FlagshipScrollChapters({
               className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
-                      STUDIO 01
-                    </span>
-                    <span className="bdg available">Available Now</span>
-                  </div>
-                  <span className="font-mono text-[11px] text-[var(--mut)]">
-                    STAGE 05 · CATALOG &amp; CONTENT
+                <div className="flex items-center justify-between gap-2">
+                  <span className="bdg available">Available Now</span>
+                  <span className="font-mono text-[11px] font-medium text-[var(--mut)]">
+                    Catalog &amp; Content
                   </span>
                 </div>
 
@@ -323,12 +318,7 @@ export default function FlagshipScrollChapters({
               <div>
                 {/* Retail Hang-Tag Header with Barcode Motif */}
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
-                      STUDIO 02
-                    </span>
-                    <span className="bdg available">Available Now</span>
-                  </div>
+                  <span className="bdg available">Available Now</span>
                   {/* Minimal Retail Barcode Graphic */}
                   <div
                     aria-hidden="true"
@@ -455,14 +445,9 @@ export default function FlagshipScrollChapters({
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
-                      STUDIO 03
-                    </span>
-                    <span className="bdg pilot">Client Pilot</span>
-                  </div>
-                  <span className="font-mono text-[10.5px] text-[var(--mut)]">
-                    STAGE 02 &amp; 04
+                  <span className="bdg pilot">Client Pilot</span>
+                  <span className="font-mono text-[11px] font-medium text-[var(--mut)]">
+                    Plan &amp; Merchandise
                   </span>
                 </div>
 
@@ -602,15 +587,10 @@ export default function FlagshipScrollChapters({
               className="apple-glass flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-7"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-[#1a2953] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffc502]">
-                      STUDIO 04
-                    </span>
-                    <span className="powered">Powered by Propheus</span>
-                  </div>
-                  <span className="font-mono text-[11px] text-[var(--mut)]">
-                    STAGE 01 · MARKET DISCOVERY
+                <div className="flex items-center justify-between gap-2">
+                  <span className="powered">Powered by Propheus</span>
+                  <span className="font-mono text-[11px] font-medium text-[var(--mut)]">
+                    Market Discovery
                   </span>
                 </div>
 

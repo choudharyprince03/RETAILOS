@@ -12,22 +12,6 @@ interface SiteFooterProps {
 export default function SiteFooter({ onOpenConnect }: SiteFooterProps) {
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#0A1126] text-white">
-      {/* Top 5-Hub Global Operations Ticker Bar */}
-      <div className="border-b border-white/10 bg-[#0E1836]">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-[11px] font-mono text-white/75 sm:px-8">
-          <span className="font-semibold text-[#ffc502]">
-            GLOBAL DELIVERY CENTERS //
-          </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>DALLAS · US</span>
-            <span>BENGALURU · IN</span>
-            <span>HYDERABAD · IN</span>
-            <span>CHENNAI · IN</span>
-            <span>MANILA · PH</span>
-          </div>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-[1240px] px-4 pt-14 pb-10 sm:px-8">
         {/* Brand Lockup Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-9">

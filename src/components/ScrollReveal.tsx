@@ -83,7 +83,7 @@ export default function ScrollReveal({
   variant,
 }: ScrollRevealProps) {
   const outerRef = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   const resolvedVariant: RevealVariant =
     variant ?? (shiftX < 0 ? 'left' : shiftX > 0 ? 'right' : 'up');
@@ -98,12 +98,10 @@ export default function ScrollReveal({
       return;
     }
 
-    // Immediately reveal if already within or above the extended viewport
     const rect = outer.getBoundingClientRect();
     const vh = window.innerHeight || 800;
-    if (rect.top <= vh + 100) {
-      setVisible(true);
-      return;
+    if (rect.top > vh + 100) {
+      setVisible(false);
     }
 
     const io = new IntersectionObserver(

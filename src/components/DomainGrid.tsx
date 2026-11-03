@@ -68,16 +68,16 @@ export default function DomainGrid({ onOpenConnect }: DomainGridProps) {
       <ScrollReveal>
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="moar-kicker">10 Operating Domains</span>
+            <span className="moar-kicker">Operating Domains</span>
             <h2 className="mt-2.5 font-display text-2xl font-semibold leading-[1.14] tracking-tight text-[var(--ink)] sm:text-3xl lg:text-[38px]">
-              Complete Operational Coverage.{' '}
+              Complete Coverage.{' '}
               <span className="serif-italic font-normal text-[var(--accent-cyan)]">
                 Zero Friction.
               </span>
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-[var(--sub)] sm:text-sm">
-            Explore 26 productized capabilities spanning every link of modern retail operations.
+            26 productized capabilities spanning every link of modern retail operations.
           </p>
         </div>
       </ScrollReveal>
@@ -100,9 +100,12 @@ export default function DomainGrid({ onOpenConnect }: DomainGridProps) {
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-1)] text-[var(--accent-cyan)] transition group-hover:bg-[#1756d7] group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full bg-[var(--surface-1)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--mut)] group-hover:bg-[#1756d7]/10 group-hover:text-[var(--accent-cyan)]">
-                      {count} {count === 1 ? 'module' : 'modules'}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded-full bg-[var(--surface-1)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--mut)] group-hover:bg-[#1756d7]/10 group-hover:text-[var(--accent-cyan)]">
+                        {count} {count === 1 ? 'module' : 'modules'}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[var(--mut)] opacity-40 transition group-hover:translate-x-0.5 group-hover:text-[var(--accent-cyan)] group-hover:opacity-100" />
+                    </div>
                   </div>
 
                   <h3 className="mt-4 font-display text-[15.5px] font-semibold text-[var(--ink)] group-hover:text-[var(--accent-cyan)] transition-colors">
@@ -112,11 +115,6 @@ export default function DomainGrid({ onOpenConnect }: DomainGridProps) {
                   <p className="mt-2 text-xs leading-relaxed text-[var(--sub)] line-clamp-2">
                     {DOMAIN_VALUE_PROPS[d]}
                   </p>
-                </div>
-
-                <div className="mt-4 flex items-center gap-1 text-[11.5px] font-semibold text-[var(--accent-cyan)] pt-3 border-t border-[var(--line)]">
-                  <span>Explore domain</span>
-                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
                 </div>
               </Link>
             </ScrollReveal>
@@ -130,7 +128,7 @@ export default function DomainGrid({ onOpenConnect }: DomainGridProps) {
           href="/capabilities"
           className="btn-moar inline-flex items-center gap-2"
         >
-          <span>Browse All 26 Capabilities in Detail</span>
+          <span>Browse All 26 Capabilities</span>
           <span className="btn-moar-disc">
             <ArrowRight className="h-4 w-4" />
           </span>

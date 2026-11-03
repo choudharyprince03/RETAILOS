@@ -13,11 +13,11 @@ export default function ProofMetricsStrip() {
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-2)] pb-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <span className="moar-kicker">Enterprise Validation</span>
+              <span className="moar-kicker">Impact Telemetry</span>
               <h2 className="mt-2.5 font-display text-2xl font-semibold leading-[1.14] tracking-tight text-[var(--ink)] sm:text-3xl lg:text-[38px]">
-                Proven Impact at{' '}
+                Proven Across{' '}
                 <span className="serif-italic font-normal text-[var(--accent-cyan)]">
-                  Global Scale.
+                  Global Retail.
                 </span>
               </h2>
             </div>

@@ -153,15 +153,9 @@ export default function HeroShowcase({
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* LEFT COLUMN: Editorial Positioning & Actions */}
             <div className="lg:col-span-6">
-              <div className="hero-in" style={{ ['--d' as string]: '20ms' }}>
-                <span className="moar-kicker-light">
-                  MOAR Advisory · Retail Operating System
-                </span>
-              </div>
-
               <h1
-                className="hero-in mt-5 font-display text-[32px] font-semibold leading-[1.09] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px]"
-                style={{ ['--d' as string]: '80ms' }}
+                className="hero-in font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
+                style={{ ['--d' as string]: '40ms' }}
               >
                 Operating Infrastructure for{' '}
                 <span className="serif-italic font-normal text-[#ffc502]">
@@ -171,16 +165,16 @@ export default function HeroShowcase({
               </h1>
 
               <p
-                className="hero-in mt-5 max-w-[540px] text-[14.5px] leading-relaxed text-white/80 sm:text-[16.5px]"
-                style={{ ['--d' as string]: '140ms' }}
+                className="hero-in mt-5 max-w-[520px] text-[15px] leading-relaxed text-slate-200 sm:text-[17px]"
+                style={{ ['--d' as string]: '100ms' }}
               >
                 Unify imagery, catalog intelligence, and space planning with 200+ specialized retail operators.
               </p>
 
               {/* Signature MOAR Kinetic Buttons */}
               <div
-                className="hero-in mt-7 flex flex-wrap items-center gap-3.5"
-                style={{ ['--d' as string]: '200ms' }}
+                className="hero-in mt-8 flex flex-wrap items-center gap-3.5"
+                style={{ ['--d' as string]: '160ms' }}
               >
                 <button
                   onClick={() => onOpenRequest(null, 'workshop')}
@@ -194,34 +188,11 @@ export default function HeroShowcase({
 
                 <a
                   href="/capabilities"
-                  className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/22 bg-white/8 px-5 text-[13.5px] font-medium text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/14 sm:w-auto"
+                  className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 text-[13.5px] font-medium text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/16 sm:w-auto"
                 >
-                  <span>Explore 26 Capabilities</span>
+                  <span>Explore Capabilities</span>
                   <ArrowUpRight className="h-4 w-4 text-[#ffc502]" />
                 </a>
-              </div>
-
-              {/* Operator Governance Micro-Strip */}
-              <div
-                className="hero-in mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/75"
-                style={{ ['--d' as string]: '250ms' }}
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#ffc502]" />
-                  VPC &amp; Tenant-Isolated AI
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onScrollTo('value-chain-dial')}
-                  className="inline-flex items-center gap-1.5 transition hover:text-[#ffc502]"
-                >
-                  <Layers className="h-3.5 w-3.5 text-[#7aa7ff]" />
-                  <span>9 Value-Chain Stages</span>
-                </button>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-                  MOAR + Propheus Spatial Core
-                </span>
               </div>
             </div>
 
@@ -250,20 +221,13 @@ export default function HeroShowcase({
                           setActiveIdx(idx);
                           setPaused(true);
                         }}
-                        className={`flex flex-col items-start rounded-xl px-2.5 py-2 text-left transition sm:flex-row sm:items-center sm:gap-1.5 sm:px-3 ${
+                        className={`flex items-center justify-center rounded-xl px-1 py-1.5 text-center transition min-[390px]:px-1.5 sm:px-2.5 sm:py-2 ${
                           active
-                            ? 'bg-[#1756d7] text-white shadow-md'
-                            : 'text-white/65 hover:bg-white/6 hover:text-white'
+                            ? 'bg-[#1756d7] text-white shadow-md font-semibold'
+                            : 'text-white/70 hover:bg-white/6 hover:text-white'
                         }`}
                       >
-                        <span
-                          className={`font-mono text-[10px] font-semibold ${
-                            active ? 'text-[#ffc502]' : 'text-white/45'
-                          }`}
-                        >
-                          {lens.code}
-                        </span>
-                        <span className="truncate text-[11px] font-medium sm:text-xs">
+                        <span className="truncate text-[10.5px] font-medium min-[390px]:text-xs sm:text-[13px]">
                           {lens.shortLabel}
                         </span>
                       </button>
@@ -278,14 +242,9 @@ export default function HeroShowcase({
                 >
                   {/* Card Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
-                    <div>
-                      <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--mut)]">
-                        {activeLens.stage}
-                      </div>
-                      <div className="mt-0.5 font-display text-base font-semibold text-[var(--ink)] sm:text-lg">
-                        {activeLens.title}
-                      </div>
-                    </div>
+                    <h2 className="font-display text-base font-semibold text-[var(--ink)] sm:text-lg">
+                      {activeLens.title}
+                    </h2>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1756d7]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-cyan)]">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       {activeLens.status}
@@ -294,12 +253,11 @@ export default function HeroShowcase({
 
                   {/* BESPOKE ARTIFACT 01: AI PRODUCT IMAGERY TRIPTYCH */}
                   {activeIdx === 0 && (
-                    <div className="mt-3.5 grid grid-cols-12 items-center gap-2.5">
+                    <div className="mt-3.5 flex flex-col gap-2.5 sm:grid sm:grid-cols-12 sm:items-center">
                       {/* Raw Cutout Frame */}
-                      <div className="glass-well relative col-span-5 rounded-xl border-dashed p-3">
-                        <div className="flex items-center justify-between text-[10px] font-mono text-[var(--mut)]">
-                          <span>IN · RAW</span>
-                          <span>1:1 PNG</span>
+                      <div className="glass-well relative w-full rounded-xl border-dashed p-3 sm:col-span-5">
+                        <div className="text-[10px] font-mono font-medium text-[var(--mut)]">
+                          Input Flat-Lay
                         </div>
                         <div className="my-2.5 flex h-24 items-center justify-center rounded-lg bg-[var(--bg-elevated)] border border-[var(--line)]">
                           {/* Minimal Apparel Silhouette */}
@@ -316,42 +274,37 @@ export default function HeroShowcase({
                             />
                           </svg>
                         </div>
-                        <div className="text-[10.5px] text-[var(--sub)]">
-                          1 supplier flat-lay
+                        <div className="text-[11px] font-medium text-[var(--sub)]">
+                          Supplier garment cut
                         </div>
                       </div>
 
                       {/* AI Transform Badge */}
-                      <div className="col-span-2 flex flex-col items-center justify-center gap-1">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ffc502] text-[#121B36] shadow-sm">
+                      <div className="flex items-center justify-center gap-1.5 py-1 sm:col-span-2 sm:flex-col sm:py-0">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ffc502] text-[#121B36] shadow-sm sm:h-8 sm:w-8">
                           <Sparkles className="h-3.5 w-3.5" />
                         </span>
-                        <span className="font-mono text-[9.5px] font-semibold text-[var(--mut)]">
-                          48 HRS
+                        <span className="font-mono text-[10px] font-semibold text-[var(--mut)]">
+                          48h
                         </span>
                       </div>
 
                       {/* Studio Multi-Channel Outputs */}
-                      <div className="col-span-5 space-y-2">
+                      <div className="w-full space-y-2 sm:col-span-5">
                         <div className="rounded-xl border border-[#1756d7]/25 bg-[#1756d7]/8 p-2.5">
-                          <div className="flex items-center justify-between text-[10px] font-semibold text-[var(--accent-cyan)]">
-                            <span>4:5 ON-MODEL</span>
-                            <span>QA 96%</span>
-                          </div>
-                          <div className="mt-1 text-xs font-semibold text-[var(--ink)]">
+                          <div className="text-xs font-semibold text-[var(--ink)]">
                             Editorial Campaign
                           </div>
-                          <div className="mt-0.5 text-[10.5px] text-[var(--sub)]">
-                            Lighting + drape locked
+                          <div className="mt-0.5 text-[11px] text-[var(--sub)]">
+                            On-model drape &amp; lighting
                           </div>
                         </div>
                         <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-2.5">
-                          <div className="flex items-center justify-between text-[10px] font-semibold text-emerald-600">
-                            <span>9:16 + 1:1 PACK</span>
-                            <span>SEO READY</span>
+                          <div className="text-xs font-semibold text-[var(--ink)]">
+                            Multi-Channel Formats
                           </div>
-                          <div className="mt-1 text-xs font-semibold text-[var(--ink)]">
-                            6 Channel Crops + Copy
+                          <div className="mt-0.5 text-[11px] text-[var(--sub)]">
+                            6 ratios + syndicated copy
                           </div>
                         </div>
                       </div>
@@ -361,10 +314,10 @@ export default function HeroShowcase({
                   {/* BESPOKE ARTIFACT 02: AI CATALOG SPEC TICKET */}
                   {activeIdx === 1 && (
                     <div className="mt-3.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
-                      <div className="flex items-center justify-between text-[10.5px] font-mono text-[var(--mut)]">
-                        <span>SKU #MR-409 · LINEN OVERSHIRT</span>
-                        <span className="font-semibold text-emerald-600">
-                          38 / 38 ATTRIBUTES
+                      <div className="flex items-center justify-between text-xs font-medium text-[var(--mut)]">
+                        <span className="font-mono font-semibold text-[var(--ink)]">MR-409 · Linen Overshirt</span>
+                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                          38 Attributes Verified
                         </span>
                       </div>
                       <div className="mt-2.5 space-y-2">
@@ -393,19 +346,19 @@ export default function HeroShowcase({
                   {/* BESPOKE ARTIFACT 03: STORE-CLUSTER PLANOGRAM BAY */}
                   {activeIdx === 2 && (
                     <div className="mt-3.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
-                      <div className="mb-2 flex items-center justify-between text-[10.5px] font-mono text-[var(--mut)]">
-                        <span>BAY #A4 · URBAN AFFLUENT CLUSTER</span>
-                        <span className="font-semibold text-emerald-600">
-                          94% COMPLIANCE
+                      <div className="mb-2 flex items-center justify-between text-xs font-medium text-[var(--mut)]">
+                        <span className="font-mono font-semibold text-[var(--ink)]">Bay A4 · Urban Cluster</span>
+                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                          94% Compliance
                         </span>
                       </div>
                       <div className="space-y-2">
                         {/* Shelf 1: Eye Level */}
                         <div className="rounded-lg bg-[var(--bg-elevated)] p-2 border border-[var(--line)]">
-                          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--mut)]">
-                            <span>EYE LVL</span>
+                          <div className="flex items-center justify-between text-[11px] font-medium text-[var(--mut)]">
+                            <span className="font-semibold text-[var(--ink)]">Eye Level</span>
                             <span className="text-[var(--accent-cyan)] font-semibold">
-                              +18% GMROS · 6 FACINGS
+                              +18% GMROS · 6 Facings
                             </span>
                           </div>
                           <div className="mt-1.5 grid grid-cols-6 gap-1">
@@ -419,10 +372,10 @@ export default function HeroShowcase({
                         </div>
                         {/* Shelf 2: Touch Level */}
                         <div className="rounded-lg bg-[var(--bg-elevated)] p-2 border border-[var(--line)]">
-                          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--mut)]">
-                            <span>TOUCH LVL</span>
-                            <span className="text-amber-600 font-semibold">
-                              REGIMEN CROSS-SELL · 5 FACINGS
+                          <div className="flex items-center justify-between text-[11px] font-medium text-[var(--mut)]">
+                            <span className="font-semibold text-[var(--ink)]">Touch Level</span>
+                            <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                              Regimen Cross-Sell · 5 Facings
                             </span>
                           </div>
                           <div className="mt-1.5 grid grid-cols-5 gap-1">
@@ -440,8 +393,8 @@ export default function HeroShowcase({
 
                   {/* BESPOKE ARTIFACT 04: GEO-INTELLIGENCE RADAR */}
                   {activeIdx === 3 && (
-                    <div className="mt-3.5 grid grid-cols-12 items-center gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
-                      <div className="col-span-5 flex items-center justify-center">
+                    <div className="mt-3.5 flex flex-col items-center gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 sm:grid sm:grid-cols-12">
+                      <div className="flex items-center justify-center sm:col-span-5">
                         <svg viewBox="0 0 120 120" className="h-28 w-28">
                           <circle
                             cx="60"
@@ -471,19 +424,19 @@ export default function HeroShowcase({
                           <circle cx="36" cy="78" r="3.5" fill="#f59e0b" />
                         </svg>
                       </div>
-                      <div className="col-span-7 space-y-1.5">
-                        <div className="inline-flex items-center gap-1 rounded bg-[#ffc502]/20 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
-                          PRIME CATCHMENT · 3KM RING
+                      <div className="w-full space-y-1.5 sm:col-span-7">
+                        <div className="inline-flex items-center gap-1 rounded bg-[#ffc502]/20 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                          3km Catchment Ring
                         </div>
                         <div className="font-display text-sm font-semibold text-[var(--ink)]">
                           Indiranagar High-Street
                         </div>
                         <div className="text-xs text-[var(--sub)]">
-                          Affluence Top 4% · 18-Mo Payback
+                          Top 4% Affluence · 18-Mo Payback
                         </div>
-                        <div className="pt-1 flex items-center gap-1.5 text-[11px] font-medium text-emerald-600">
+                        <div className="pt-1 flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          <span>Low cannibalization (3.1%)</span>
+                          <span>3.1% Cannibalization</span>
                         </div>
                       </div>
                     </div>

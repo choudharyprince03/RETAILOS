@@ -58,9 +58,11 @@ export default function RetailOsApp() {
   const [modalCapId, setModalCapId] = useState<string | null>(null);
   const [modalReqType, setModalReqType] = useState<string>('general');
 
-  // Sync theme with localStorage
+  // Sync theme with query param & localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null;
+    const params = new URLSearchParams(window.location.search);
+    const qTheme = params.get('theme') as 'slate' | 'daylight' | null;
+    const saved = qTheme || (localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null);
     if (saved) {
       setTheme(saved);
       document.documentElement.setAttribute('data-theme', saved);
@@ -208,22 +210,22 @@ export default function RetailOsApp() {
           {/* 2. ARCHITECTURAL RETAIL VERTICAL & OPERATOR HUB TICKER TAPE */}
           <section
             aria-label="Retail verticals and global delivery footprint"
-            className="mt-8 overflow-hidden border-y border-[var(--line-2)] bg-[var(--bg-elevated)]/65 py-3.5 sm:mt-10"
+            className="mt-8 overflow-hidden border-y border-[var(--line-2)] bg-[var(--bg-elevated)]/50 py-3 sm:mt-10"
           >
             <div className="dpd-marquee-mask mx-auto max-w-[1380px] overflow-hidden">
-              <div className="dpd-marquee-left items-center gap-6">
+              <div className="dpd-marquee-left items-center gap-8">
                 {[...MARQUEE_ROW_1, ...MARQUEE_ROW_2, ...MARQUEE_ROW_1].map(
                   (item, idx) => (
                     <div
                       key={`ticker-${idx}`}
-                      className="inline-flex items-center gap-6 text-xs font-medium tracking-wide text-[var(--sub)]"
+                      className="inline-flex items-center gap-8 text-xs font-medium tracking-wide text-[var(--sub)]"
                     >
-                      <span className="whitespace-nowrap uppercase font-mono text-[11px] font-semibold text-[var(--ink)]">
+                      <span className="whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--ink)]">
                         {item}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rotate-45 bg-[#ffc502] ring-2 ring-[#1756d7]/25"
+                        className="h-1 w-1 rounded-full bg-[var(--mut)] opacity-40"
                       />
                     </div>
                   )
