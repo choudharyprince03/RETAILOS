@@ -9,7 +9,7 @@ import HeroShowcase from './HeroShowcase';
 import DynamicBusinessResultsStrip from './DynamicBusinessResultsStrip';
 import ValueChainDial from './ValueChainDial';
 import DomainGrid from './DomainGrid';
-import FlagshipScrollChapters from './FlagshipScrollChapters';
+import FiveAcceleratorsShowcase from './FiveAcceleratorsShowcase';
 import ProofMetricsStrip from './ProofMetricsStrip';
 import PilotLaunchpad from './PilotLaunchpad';
 import SolutionDetailView from './SolutionDetailView';
@@ -215,17 +215,17 @@ export default function RetailOsApp() {
             />
           </div>
 
-          {/* 3. PLAYABLE 9-STAGE SEMI-CIRCULAR VALUE CHAIN DIAL */}
-          <ValueChainDial onOpenConnect={openRequest} />
-
-          {/* 4. COMPACT 10-DOMAIN OPERATING GRID (DEEP LINKS TO /capabilities#[domain]) */}
-          <DomainGrid onOpenConnect={openRequest} />
-
-          {/* 5. FOUR FLAGSHIP INTERACTIVE STUDIOS (COMPACT TEASER) */}
-          <FlagshipScrollChapters
+          {/* 3. FIVE PARTICULAR ACCELERATOR SECTIONS */}
+          <FiveAcceleratorsShowcase
             onOpenSolution={(id) => openSol(id)}
             onOpenRequest={(capId, type) => openRequest(capId, type)}
           />
+
+          {/* 4. PLAYABLE 9-STAGE SEMI-CIRCULAR VALUE CHAIN DIAL */}
+          <ValueChainDial onOpenConnect={openRequest} />
+
+          {/* 5. COMPACT 10-DOMAIN OPERATING GRID (DEEP LINKS TO /capabilities#[domain]) */}
+          <DomainGrid onOpenConnect={openRequest} />
 
           {/* 5. PROOF METRICS STRIP (ENTERPRISE VALIDATION) */}
           <ProofMetricsStrip />

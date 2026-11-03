@@ -23,6 +23,7 @@ interface HeroShowcaseProps {
 const WORKBENCH_LENSES = [
   {
     id: 'space_planning',
+    sectionId: 'space-planning',
     code: '01',
     mobileLabel: 'Space',
     shortLabel: 'Space',
@@ -37,6 +38,7 @@ const WORKBENCH_LENSES = [
   },
   {
     id: 'ai_catalog_intel',
+    sectionId: 'catalogue-intelligence',
     code: '02',
     mobileLabel: 'Catalogue',
     shortLabel: 'Catalogue',
@@ -51,6 +53,7 @@ const WORKBENCH_LENSES = [
   },
   {
     id: 'geo_intel',
+    sectionId: 'location-intelligence',
     code: '03',
     mobileLabel: 'Location',
     shortLabel: 'Location',
@@ -65,6 +68,7 @@ const WORKBENCH_LENSES = [
   },
   {
     id: 'catalog_ai',
+    sectionId: 'ai-product-imagery',
     code: '04',
     mobileLabel: 'Imagery',
     shortLabel: 'Imagery',
@@ -79,6 +83,7 @@ const WORKBENCH_LENSES = [
   },
   {
     id: 'shopping_assistant',
+    sectionId: 'ai-assisted-selling',
     code: '05',
     mobileLabel: 'AI Selling',
     shortLabel: 'AI Selling',
@@ -177,25 +182,31 @@ export default function HeroShowcase({
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* LEFT COLUMN: Editorial Positioning & Actions */}
             <div className="lg:col-span-6">
-              {/* Highlight Five Main Accelerators Badge */}
+              {/* Highlight Five Main Accelerators Badge & Deep Jump Links */}
               <div
                 className="hero-in mb-4 flex flex-wrap items-center gap-2"
                 style={{ ['--d' as string]: '20ms' }}
               >
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#ffc502]/30 bg-[#ffc502]/12 px-3.5 py-1 text-xs font-semibold text-[#ffc502] shadow-xs backdrop-blur-md">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#ffc502]/30 bg-[#ffc502]/12 px-3 py-1 text-xs font-semibold text-[#ffc502] shadow-xs backdrop-blur-md">
                   <Sparkles className="h-3.5 w-3.5 text-[#ffc502]" />
-                  <span>5 Main Accelerators</span>
+                  <span>5 Main Accelerators:</span>
                 </div>
-                <div className="hidden items-center gap-1.5 text-xs text-white/70 min-[480px]:inline-flex">
-                  <span>Space</span>
-                  <span className="opacity-40">·</span>
-                  <span>Catalogue</span>
-                  <span className="opacity-40">·</span>
-                  <span>Location</span>
-                  <span className="opacity-40">·</span>
-                  <span>Imagery</span>
-                  <span className="opacity-40">·</span>
-                  <span>AI Selling</span>
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs">
+                  <a href="#space-planning" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
+                    Space
+                  </a>
+                  <a href="#catalogue-intelligence" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
+                    Catalogue
+                  </a>
+                  <a href="#location-intelligence" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
+                    Location
+                  </a>
+                  <a href="#ai-product-imagery" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
+                    Imagery
+                  </a>
+                  <a href="#ai-assisted-selling" className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition">
+                    AI Selling
+                  </a>
                 </div>
               </div>
 
@@ -559,13 +570,21 @@ export default function HeroShowcase({
                       </div>
                     </div>
 
-                    <button
-                      onClick={() => onSelectSolution(activeLens.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1a2953] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#1756d7]"
-                    >
-                      <span>Open Accelerator</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#ffc502]" />
-                    </button>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href={`#${activeLens.sectionId}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                      >
+                        <span>Jump to section ↓</span>
+                      </a>
+                      <button
+                        onClick={() => onSelectSolution(activeLens.id)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1a2953] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#1756d7]"
+                      >
+                        <span>Open Details</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#ffc502]" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

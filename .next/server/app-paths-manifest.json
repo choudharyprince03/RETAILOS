@@ -3,6 +3,6 @@
   "/_global-error/page": "app/_global-error/page.js",
   "/api/lead/route": "app/api/lead/route.js",
   "/page": "app/page.js",
-  "/capabilities/page": "app/capabilities/page.js",
-  "/how-it-works/page": "app/how-it-works/page.js"
+  "/how-it-works/page": "app/how-it-works/page.js",
+  "/capabilities/page": "app/capabilities/page.js"
 }
