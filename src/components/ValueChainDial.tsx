@@ -11,15 +11,7 @@ import {
   StageKey,
   Solution,
 } from '@/data/retailos-data';
-import {
-  Play,
-  Pause,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ArrowUpRight,
-  RotateCcw,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 interface ValueChainDialProps {
   onOpenConnect?: (capId?: string | null, type?: string) => void;
@@ -29,16 +21,15 @@ interface ValueChainDialProps {
 const CX = 340;
 const CY = 296;
 const RADIUS_TRACK = 224;
-const RADIUS_LABEL = 270;
+const RADIUS_LABEL = 282;
 const TRACK_WIDTH = 12;
 
 export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [userInteracted, setUserInteracted] = useState<boolean>(false);
-  const [progress, setProgress] = useState<number>(0);
-  const timerRef = useRef<number | null>(null);
-  const progressTimerRef = useRef<number | null>(null);
+  const [inView, setInView] = useState<boolean>(false);
+  const [hovered, setHovered] = useState<boolean>(false);
+  const [userPicked, setUserPicked] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const activeStage = STAGES[activeIndex];
 
@@ -52,56 +43,31 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
     return stageSolutions.slice(0, 2);
   }, [stageSolutions]);
 
-  // Auto-play timer loop (3.8s per stage)
+  // Only animate while on screen
   useEffect(() => {
-    if (!isPlaying) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-      setProgress(0);
-      return;
-    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.35,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    const DWELL_MS = 3800;
-    const TICK_MS = 50;
-    let elapsed = 0;
+  // Gentle auto-advance. Stops for good once the visitor picks a stage.
+  const autoAdvance = inView && !hovered && !userPicked;
+  useEffect(() => {
+    if (!autoAdvance) return;
+    const id = window.setTimeout(
+      () => setActiveIndex((prev) => (prev + 1) % STAGES.length),
+      4200
+    );
+    return () => window.clearTimeout(id);
+  }, [autoAdvance, activeIndex]);
 
-    progressTimerRef.current = window.setInterval(() => {
-      elapsed += TICK_MS;
-      setProgress(Math.min(1, elapsed / DWELL_MS));
-    }, TICK_MS);
-
-    timerRef.current = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % STAGES.length);
-      elapsed = 0;
-      setProgress(0);
-    }, DWELL_MS);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-    };
-  }, [isPlaying, activeIndex]);
-
-  const selectStage = (idx: number, pause = true) => {
+  const selectStage = (idx: number) => {
     setActiveIndex(idx);
-    setProgress(0);
-    if (pause) {
-      setIsPlaying(false);
-      setUserInteracted(true);
-    }
-  };
-
-  const stepNext = () => {
-    selectStage((activeIndex + 1) % STAGES.length);
-  };
-
-  const stepPrev = () => {
-    selectStage((activeIndex - 1 + STAGES.length) % STAGES.length);
-  };
-
-  const togglePlay = () => {
-    setIsPlaying((prev) => !prev);
-    setUserInteracted(true);
+    setUserPicked(true);
   };
 
   // Compute (x, y) for an angle along the arch (180° on left to 0° on right)
@@ -118,12 +84,7 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
     return 180 - idx * (180 / (STAGES.length - 1));
   };
 
-  const activeAngle = getStageAngle(activeIndex);
-  const nextAngle = getStageAngle(Math.min(activeIndex + 1, STAGES.length - 1));
-  const liveAngle =
-    isPlaying && activeIndex < STAGES.length - 1
-      ? activeAngle + (nextAngle - activeAngle) * progress
-      : activeAngle;
+  const progressRatio = activeIndex / (STAGES.length - 1);
 
   // SVG arc along the dial from angle a1 to a2 (degrees, a1 >= a2)
   const arcPath = (a1: number, a2: number, r: number) => {
@@ -136,6 +97,7 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="value-chain-dial"
       aria-label="Interactive retail value chain dial"
       className="relative mx-auto max-w-[1240px] px-4 py-10 sm:px-8 sm:py-14"
@@ -166,77 +128,14 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
 
       {/* Main Console Deck: Dial Pavilion + Stage Briefing Console */}
       <div className="apple-glass mt-8 overflow-hidden rounded-[28px] border border-[var(--line-2)] p-4 shadow-xl sm:p-8">
-        {/* Top Control Rail */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4 text-xs">
-          {/* Status Pill */}
-          <div className="flex items-center gap-2">
-            <span
-              className={`flex h-2.5 w-2.5 items-center justify-center rounded-full ${
-                isPlaying ? 'bg-emerald-500 animate-pulse' : 'bg-[#ffc502]'
-              }`}
-            />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--sub)]">
-              {isPlaying ? 'Auto-Advancing' : 'Paused'}
-            </span>
-          </div>
-
-          {/* Quick Player Bar */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={stepPrev}
-              aria-label="Previous stage"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-1)] text-[var(--ink)] transition hover:bg-[var(--surface-2)]"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause playback' : 'Play dial'}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#1756d7] px-3 font-mono text-[11px] font-semibold text-white shadow-xs transition hover:bg-[#1a2953]"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="h-3 w-3 fill-white" />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-3 w-3 fill-white" />
-                  <span>Play</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={stepNext}
-              aria-label="Next stage"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-1)] text-[var(--ink)] transition hover:bg-[var(--surface-2)]"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-
-            <span className="mx-1 h-4 w-px bg-[var(--line)]" aria-hidden="true" />
-
-            <button
-              type="button"
-              onClick={() => selectStage(0, false)}
-              title="Reset to Stage 01 (Discover)"
-              aria-label="Reset to Stage 01"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-1)] text-[var(--sub)] transition hover:text-[var(--ink)]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-
         {/* ====================================================================
             THE SEMI-CIRCULAR PLAYABLE DIAL (SVG)
             ==================================================================== */}
-        <div className="relative mx-auto mt-6 w-full max-w-[820px] select-none">
+        <div
+          className="relative mx-auto mt-2 w-full max-w-[820px] select-none"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
           <svg
             viewBox="0 12 680 336"
             className="h-auto w-full overflow-visible"
@@ -285,28 +184,21 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
               strokeLinecap="round"
             />
 
-            {/* Completed progress */}
-            {activeIndex > 0 && (
-              <path
-                d={arcPath(180, activeAngle, RADIUS_TRACK)}
-                fill="none"
-                stroke="url(#dialActiveGradient)"
-                strokeWidth={TRACK_WIDTH}
-                strokeLinecap="round"
-                className="transition-all duration-500 ease-out"
-              />
-            )}
-
-            {/* Live countdown toward next stage */}
-            {isPlaying && activeIndex < STAGES.length - 1 && progress > 0.02 && (
-              <path
-                d={arcPath(activeAngle, liveAngle, RADIUS_TRACK)}
-                fill="none"
-                stroke="#ffc502"
-                strokeWidth={TRACK_WIDTH}
-                strokeLinecap="round"
-              />
-            )}
+            {/* Progress (single arc, animated via dash offset) */}
+            <path
+              d={arcPath(180, 0, RADIUS_TRACK)}
+              pathLength={1}
+              fill="none"
+              stroke="url(#dialActiveGradient)"
+              strokeWidth={TRACK_WIDTH}
+              strokeLinecap="round"
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - progressRatio}
+              style={{
+                transition: 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+                opacity: activeIndex === 0 ? 0 : 1,
+              }}
+            />
 
             {/* Center readout */}
             <g key={activeStage.key} className="stage-content-transition">
@@ -377,7 +269,6 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                       r="26"
                       fill="#1756d7"
                       fillOpacity="0.14"
-                      className="animate-pulse"
                     />
                   )}
 
