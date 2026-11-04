@@ -27,11 +27,10 @@ interface ValueChainDialProps {
 
 // Geometry constants for 180° semi-circular arch
 const CX = 340;
-const CY = 270;
-const RADIUS_TRACK = 200;
-const RADIUS_TICKS_INNER = 188;
-const RADIUS_TICKS_OUTER = 208;
-const RADIUS_NODES = 238;
+const CY = 296;
+const RADIUS_TRACK = 224;
+const RADIUS_LABEL = 270;
+const TRACK_WIDTH = 12;
 
 export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -120,47 +119,20 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
   };
 
   const activeAngle = getStageAngle(activeIndex);
-  const activeTrackPt = getCoords(activeAngle, RADIUS_TRACK);
-  const activeNeedlePt = getCoords(activeAngle, RADIUS_TRACK - 22);
+  const nextAngle = getStageAngle(Math.min(activeIndex + 1, STAGES.length - 1));
+  const liveAngle =
+    isPlaying && activeIndex < STAGES.length - 1
+      ? activeAngle + (nextAngle - activeAngle) * progress
+      : activeAngle;
 
-  // Active arc path from stage 0 (180°) to active stage
-  const startPt = getCoords(180, RADIUS_TRACK);
-  const activeArcPath =
-    activeIndex === 0
-      ? `M ${startPt.x} ${startPt.y} L ${startPt.x} ${startPt.y}`
-      : `M ${startPt.x} ${startPt.y} A ${RADIUS_TRACK} ${RADIUS_TRACK} 0 0 1 ${activeTrackPt.x} ${activeTrackPt.y}`;
+  // SVG arc along the dial from angle a1 to a2 (degrees, a1 >= a2)
+  const arcPath = (a1: number, a2: number, r: number) => {
+    const p1 = getCoords(a1, r);
+    const p2 = getCoords(a2, r);
+    return `M ${p1.x} ${p1.y} A ${r} ${r} 0 0 1 ${p2.x} ${p2.y}`;
+  };
 
-  // Gauge tick marks along the 180° arch
-  const ticks = useMemo(() => {
-    const list: {
-      key: number;
-      x1: number;
-      y1: number;
-      x2: number;
-      y2: number;
-      isMajor: boolean;
-      stageIdx?: number;
-    }[] = [];
-    const step = 2.5; // 73 ticks
-    for (let deg = 180; deg >= 0; deg -= step) {
-      const stageIdx = STAGES.findIndex((_, idx) => Math.abs(getStageAngle(idx) - deg) < 0.1);
-      const isMajor = stageIdx !== -1;
-      const rIn = isMajor ? RADIUS_TICKS_INNER - 4 : RADIUS_TICKS_INNER;
-      const rOut = isMajor ? RADIUS_TICKS_OUTER + 4 : RADIUS_TICKS_OUTER;
-      const pIn = getCoords(deg, rIn);
-      const pOut = getCoords(deg, rOut);
-      list.push({
-        key: deg,
-        x1: pIn.x,
-        y1: pIn.y,
-        x2: pOut.x,
-        y2: pOut.y,
-        isMajor,
-        stageIdx: isMajor ? stageIdx : undefined,
-      });
-    }
-    return list;
-  }, []);
+  const activeModuleCount = stageSolutions.length;
 
   return (
     <section
@@ -264,160 +236,121 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
         {/* ====================================================================
             THE SEMI-CIRCULAR PLAYABLE DIAL (SVG)
             ==================================================================== */}
-        <div className="relative mx-auto mt-4 w-full max-w-[700px] select-none pt-2">
-          {/* Subtle progress ring bar when playing */}
-          {isPlaying && (
-            <div className="absolute top-2 right-4 flex items-center gap-2 font-mono text-[10px] text-[var(--mut)]">
-              <span>Next</span>
-              <div className="h-1 w-12 overflow-hidden rounded-full bg-[var(--line)]">
-                <div
-                  className="h-full bg-[#1756d7] transition-all duration-75 ease-linear"
-                  style={{ width: `${progress * 100}%` }}
-                />
-              </div>
-            </div>
-          )}
-
+        <div className="relative mx-auto mt-6 w-full max-w-[820px] select-none">
           <svg
-            viewBox="0 0 680 320"
-            className="w-full h-auto overflow-visible"
+            viewBox="0 12 680 336"
+            className="h-auto w-full overflow-visible"
             role="region"
             aria-label="Semi-circular 9-stage retail value chain dial"
           >
             <defs>
-              {/* Electric Blue to Gold Glow Gradient */}
-              <linearGradient id="dialActiveGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <linearGradient
+                id="dialActiveGradient"
+                gradientUnits="userSpaceOnUse"
+                x1="116"
+                y1="296"
+                x2="564"
+                y2="296"
+              >
                 <stop offset="0%" stopColor="#1756d7" />
-                <stop offset="60%" stopColor="#2968eb" />
-                <stop offset="100%" stopColor="#ffc502" />
+                <stop offset="100%" stopColor="#3b82f6" />
               </linearGradient>
-
-              {/* Radial Beacon Glow */}
-              <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffc502" stopOpacity="0.8" />
-                <stop offset="60%" stopColor="#ffc502" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#ffc502" stopOpacity="0" />
-              </radialGradient>
-
-              {/* Hub Drop Shadow */}
               <filter id="hubShadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" floodOpacity="0.18" />
+                <feDropShadow dx="0" dy="6" stdDeviation="8" floodOpacity="0.14" />
               </filter>
             </defs>
 
-            {/* 1. Background Inactive Arch Track */}
+            {/* Depth rings */}
             <path
-              d={`M ${startPt.x} ${startPt.y} A ${RADIUS_TRACK} ${RADIUS_TRACK} 0 0 1 ${getCoords(0, RADIUS_TRACK).x} ${getCoords(0, RADIUS_TRACK).y}`}
+              d={arcPath(180, 0, RADIUS_TRACK - 38)}
               fill="none"
-              stroke="currentColor"
-              className="text-[var(--line-2)]"
-              strokeWidth="6"
+              stroke="var(--line)"
+              strokeWidth="1"
+              strokeDasharray="2 6"
+            />
+            <path
+              d={arcPath(180, 0, RADIUS_TRACK - 84)}
+              fill="none"
+              stroke="var(--line)"
+              strokeWidth="1"
+              opacity="0.6"
+            />
+
+            {/* Track */}
+            <path
+              d={arcPath(180, 0, RADIUS_TRACK)}
+              fill="none"
+              stroke="var(--line-2)"
+              strokeWidth={TRACK_WIDTH}
               strokeLinecap="round"
             />
 
-            {/* 2. Precision Gauge Ticks */}
-            {ticks.map((t) => (
-              <line
-                key={t.key}
-                x1={t.x1}
-                y1={t.y1}
-                x2={t.x2}
-                y2={t.y2}
-                stroke="currentColor"
-                strokeWidth={t.isMajor ? 2.5 : 1}
-                className={
-                  t.isMajor
-                    ? t.stageIdx !== undefined && t.stageIdx <= activeIndex
-                      ? 'text-[#1756d7]'
-                      : 'text-[var(--mut)]'
-                    : 'text-[var(--line-2)]'
-                }
-                opacity={t.isMajor ? 0.9 : 0.35}
-              />
-            ))}
-
-            {/* 3. Illuminated Active Arc Segment */}
-            <path
-              d={activeArcPath}
-              fill="none"
-              stroke="url(#dialActiveGradient)"
-              strokeWidth="7"
-              strokeLinecap="round"
-              className="transition-all duration-300 ease-out"
-            />
-
-            {/* 4. Precision Indicator Needle */}
-            <g className="transition-all duration-300 ease-out">
-              {/* Needle Body */}
-              <line
-                x1={CX}
-                y1={CY}
-                x2={activeNeedlePt.x}
-                y2={activeNeedlePt.y}
-                stroke="#1756d7"
-                strokeWidth="2.5"
+            {/* Completed progress */}
+            {activeIndex > 0 && (
+              <path
+                d={arcPath(180, activeAngle, RADIUS_TRACK)}
+                fill="none"
+                stroke="url(#dialActiveGradient)"
+                strokeWidth={TRACK_WIDTH}
                 strokeLinecap="round"
-                opacity="0.85"
+                className="transition-all duration-500 ease-out"
               />
-              {/* Glowing Beacon Head */}
-              <circle
-                cx={activeTrackPt.x}
-                cy={activeTrackPt.y}
-                r="18"
-                fill="url(#beaconGlow)"
-                className="animate-pulse"
-              />
-              <circle
-                cx={activeTrackPt.x}
-                cy={activeTrackPt.y}
-                r="7"
-                fill="#ffc502"
-                stroke="#121B36"
-                strokeWidth="2"
-              />
-            </g>
+            )}
 
-            {/* 5. Center Pivot Instrument Pod */}
-            <g filter="url(#hubShadow)">
-              <circle
-                cx={CX}
-                cy={CY}
-                r="44"
-                className="fill-[var(--bg-elevated)] stroke-[var(--line)]"
-                strokeWidth="2"
+            {/* Live countdown toward next stage */}
+            {isPlaying && activeIndex < STAGES.length - 1 && progress > 0.02 && (
+              <path
+                d={arcPath(activeAngle, liveAngle, RADIUS_TRACK)}
+                fill="none"
+                stroke="#ffc502"
+                strokeWidth={TRACK_WIDTH}
+                strokeLinecap="round"
               />
-              <circle
-                cx={CX}
-                cy={CY}
-                r="36"
-                className="fill-[var(--surface-1)] stroke-[var(--line-2)]"
-                strokeWidth="1"
-              />
-              {/* Active Stage Number in Pivot Hub */}
+            )}
+
+            {/* Center readout */}
+            <g key={activeStage.key} className="stage-content-transition">
               <text
                 x={CX}
-                y={CY - 2}
+                y={CY - 52}
                 textAnchor="middle"
-                className="fill-[var(--accent-cyan)] font-mono text-[20px] font-bold"
+                className="fill-[var(--mut)] font-mono text-[11px] font-semibold uppercase tracking-[0.18em]"
+              >
+                Stage
+              </text>
+              <text
+                x={CX}
+                y={CY - 6}
+                textAnchor="middle"
+                className="fill-[var(--ink)] font-display text-[56px] font-semibold tracking-tight"
               >
                 {activeStage.num}
               </text>
               <text
                 x={CX}
-                y={CY + 16}
+                y={CY + 22}
                 textAnchor="middle"
-                className="fill-[var(--sub)] font-mono text-[9px] font-semibold uppercase tracking-wider"
+                className="fill-[var(--accent-cyan)] font-display text-[17px] font-semibold"
               >
-                STAGE
+                {activeStage.label}
+              </text>
+              <text
+                x={CX}
+                y={CY + 42}
+                textAnchor="middle"
+                className="fill-[var(--sub)] font-mono text-[11px]"
+              >
+                {activeModuleCount} {activeModuleCount === 1 ? 'module' : 'modules'}
               </text>
             </g>
 
-            {/* 6. Nine Interactive Stage Stations along Arch */}
+            {/* Nine stations */}
             {STAGES.map((st, idx) => {
               const deg = getStageAngle(idx);
-              const nodePt = getCoords(deg, RADIUS_NODES);
+              const nodePt = getCoords(deg, RADIUS_TRACK);
+              const labelPt = getCoords(deg, RADIUS_LABEL);
               const isActive = idx === activeIndex;
-              const count = SOL.filter((s) => s.stages.includes(st.key)).length;
+              const isDone = idx < activeIndex;
 
               return (
                 <g
@@ -433,72 +366,55 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                       selectStage(idx);
                     }
                   }}
-                  className="cursor-pointer outline-none group"
+                  className="group cursor-pointer outline-none"
                 >
-                  {/* Interactive Target Area */}
-                  <circle
-                    cx={nodePt.x}
-                    cy={nodePt.y}
-                    r="24"
-                    fill="transparent"
-                  />
+                  <circle cx={nodePt.x} cy={nodePt.y} r="26" fill="transparent" />
 
-                  {/* Active Ring Halo */}
                   {isActive && (
                     <circle
                       cx={nodePt.x}
                       cy={nodePt.y}
-                      r="20"
+                      r="26"
                       fill="#1756d7"
-                      fillOpacity="0.12"
-                      stroke="#ffc502"
-                      strokeWidth="2"
-                      strokeDasharray="2 2"
-                      className="animate-spin"
-                      style={{ transformOrigin: `${nodePt.x}px ${nodePt.y}px`, animationDuration: '8s' }}
+                      fillOpacity="0.14"
+                      className="animate-pulse"
                     />
                   )}
 
-                  {/* Stage Disc */}
                   <circle
                     cx={nodePt.x}
                     cy={nodePt.y}
-                    r={isActive ? 16 : 13}
-                    className={`transition-all duration-200 ${
+                    r={isActive ? 19 : 14}
+                    strokeWidth={isActive ? 3 : 2}
+                    className={`transition-all duration-300 group-focus-visible:stroke-[#ffc502] ${
                       isActive
-                        ? 'fill-[#1756d7] stroke-[#ffc502]'
-                        : 'fill-[var(--surface-1)] stroke-[var(--line)] group-hover:fill-[var(--surface-2)] group-hover:stroke-[#1756d7]/50'
+                        ? 'fill-[#1756d7] stroke-[var(--bg-elevated)]'
+                        : isDone
+                        ? 'fill-[#1756d7] stroke-[var(--bg-elevated)]'
+                        : 'fill-[var(--bg-elevated)] stroke-[var(--line-2)] group-hover:stroke-[#1756d7]'
                     }`}
-                    strokeWidth={isActive ? 2.5 : 1.5}
                   />
-
-                  {/* Stage Number Text */}
                   <text
                     x={nodePt.x}
                     y={nodePt.y + 4}
                     textAnchor="middle"
-                    className={`font-mono text-[11px] font-bold transition-colors select-none ${
-                      isActive ? 'fill-white' : 'fill-[var(--sub)] group-hover:fill-[var(--ink)]'
+                    className={`font-mono text-[11px] font-bold ${
+                      isActive || isDone
+                        ? 'fill-white'
+                        : 'fill-[var(--sub)] group-hover:fill-[var(--ink)]'
                     }`}
                   >
                     {st.num}
                   </text>
 
-                  {/* Stage Name Label */}
                   <text
-                    x={nodePt.x}
-                    y={
-                      deg > 140
-                        ? nodePt.y + 26
-                        : deg < 40
-                        ? nodePt.y + 26
-                        : nodePt.y - 20
-                    }
+                    x={labelPt.x}
+                    y={labelPt.y + 4}
                     textAnchor="middle"
-                    className={`font-display text-[11.5px] font-semibold select-none transition-colors ${
+                    className={`font-display text-[12.5px] transition-colors ${
                       isActive
-                        ? 'fill-[#1756d7] font-bold'
-                        : 'fill-[var(--sub)] group-hover:fill-[var(--ink)]'
+                        ? 'fill-[var(--accent-cyan)] font-bold'
+                        : 'fill-[var(--sub)] font-medium group-hover:fill-[var(--ink)]'
                     }`}
                   >
                     {st.label}
@@ -509,8 +425,8 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
           </svg>
         </div>
 
-        {/* Quick Thumb-Scrub Bar (Perfect for mobile & quick jump) */}
-        <div className="mt-2 flex items-center justify-between gap-1 px-1">
+        {/* Mobile thumb-scrub (dial labels get small on narrow screens) */}
+        <div className="mt-3 flex items-center justify-between gap-1 px-1 sm:hidden">
           {STAGES.map((st, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -518,22 +434,14 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                 key={`scrub-${st.key}`}
                 type="button"
                 onClick={() => selectStage(idx)}
-                className={`group flex flex-1 flex-col items-center gap-1.5 py-2 transition ${
-                  isActive ? 'opacity-100' : 'opacity-50 hover:opacity-85'
-                }`}
+                aria-label={`Stage ${st.num}: ${st.label}`}
+                className="flex flex-1 items-center py-2"
               >
-                <div
+                <span
                   className={`h-1.5 w-full rounded-full transition-all ${
-                    isActive ? 'bg-[#1756d7]' : 'bg-[var(--line)] group-hover:bg-[#1756d7]/40'
+                    isActive ? 'bg-[#1756d7]' : 'bg-[var(--line-2)]'
                   }`}
                 />
-                <span
-                  className={`hidden font-mono text-[10px] sm:inline ${
-                    isActive ? 'font-bold text-[#1756d7]' : 'text-[var(--mut)]'
-                  }`}
-                >
-                  {st.num}
-                </span>
               </button>
             );
           })}
