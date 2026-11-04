@@ -182,43 +182,6 @@ export default function HeroShowcase({
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* LEFT COLUMN: Editorial Positioning & Actions */}
             <div className="lg:col-span-6">
-              {/* Highlight Five Main Accelerators Badge & Deep Jump Links */}
-              <div
-                className="hero-in mb-4 flex flex-wrap items-center gap-2"
-                style={{ ['--d' as string]: '20ms' }}
-              >
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#ffc502]/30 bg-[#ffc502]/12 px-3 py-1 text-xs font-semibold text-[#ffc502] shadow-xs backdrop-blur-md">
-                  <Sparkles className="h-3.5 w-3.5 text-[#ffc502]" />
-                  <span>5 Main Accelerators:</span>
-                </div>
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs">
-                  {[
-                    ['Space', 'space-planning'],
-                    ['Catalogue', 'catalogue-intelligence'],
-                    ['Location', 'location-intelligence'],
-                    ['Imagery', 'ai-product-imagery'],
-                    ['AI Selling', 'ai-assisted-selling'],
-                  ].map(([label, sectionId]) => (
-                    <a
-                      key={sectionId}
-                      href={`#${sectionId}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        window.dispatchEvent(
-                          new CustomEvent('select-accelerator', { detail: sectionId })
-                        );
-                        document
-                          .getElementById('flagship-accelerators')
-                          ?.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                      className="rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-white/90 hover:bg-white/20 transition"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
               <h1
                 className="hero-in font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[54px]"
                 style={{ ['--d' as string]: '40ms' }}
