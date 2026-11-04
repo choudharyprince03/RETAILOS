@@ -240,9 +240,6 @@ export default function FiveAcceleratorsShowcase({
               </span>
             </h2>
           </div>
-          <p className="max-w-sm text-xs leading-relaxed text-[var(--sub)] sm:text-[13px]">
-            Select any accelerator to simulate live workflows and inspect verified retail impact in place.
-          </p>
         </div>
 
         {/* 5-Accelerator Unified Selector Rail */}

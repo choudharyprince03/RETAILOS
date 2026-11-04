@@ -40,7 +40,7 @@ export default function BeforeAfterStudio({
             Visual Scenario Explorer · {solutionName}
           </h3>
           <p className="mt-1 text-xs text-[var(--sub)] sm:text-sm">
-            Select a retail scenario below to compare baseline manual operations against the target MOAR RetailOS workflow.
+            Baseline manual operations compared with target RetailOS workflow.
           </p>
         </div>
 
@@ -258,7 +258,7 @@ export default function BeforeAfterStudio({
                   <div>
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-medium text-[var(--sub)]">
-                        Select output channel ratio:
+                        Output channel aspect ratio:
                       </span>
                       <div className="flex gap-1.5">
                         {(['1:1', '4:5', '9:16', '16:9'] as const).map((ratio) => (
@@ -377,7 +377,7 @@ export default function BeforeAfterStudio({
                   <div>
                     <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1 text-[11px]">
                       <span className="text-[var(--sub)]">
-                        Click a 1.2 × 0.6 km micro-market cell to inspect score:
+                        Micro-market cell score distribution (1.2 × 0.6 km):
                       </span>
                       <span className="font-mono text-[var(--accent-cyan)]">
                         Cell #{selectedCell + 101} · Score {[74, 82, 68, 79, 92, 86][selectedCell]}/100

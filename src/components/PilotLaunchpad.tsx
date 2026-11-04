@@ -27,7 +27,7 @@ export default function PilotLaunchpad({ onOpenConnect }: PilotLaunchpadProps) {
                 </span>
               </h2>
               <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                Select one retail bottleneck and test measured before/after results with MOAR specialists.
+                Test measured before/after results on production inventory with MOAR specialists.
               </p>
               <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button

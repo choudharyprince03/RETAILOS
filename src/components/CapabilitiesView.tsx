@@ -288,9 +288,6 @@ export default function CapabilitiesView() {
                     </span>
                   </h1>
                 </div>
-                <p className="max-w-md text-sm leading-relaxed text-[var(--sub)] sm:text-[15px]">
-                  Filter by domain, executive role, or delivery model. Click any card for its progressive details or executive briefing.
-                </p>
               </div>
             </ScrollReveal>
 

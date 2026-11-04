@@ -245,9 +245,6 @@ export default function HowItWorksView() {
                     </span>
                   </h2>
                 </div>
-                <p className="max-w-md text-xs leading-relaxed text-[var(--sub)] sm:text-sm">
-                  Select any station along the retail lifecycle track to inspect the executive question it answers and jump directly to its matching catalog modules.
-                </p>
               </div>
             </ScrollReveal>
 
