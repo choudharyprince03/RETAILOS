@@ -190,11 +190,6 @@ export default function HowItWorksView() {
                           {step.desc}
                         </p>
                       </div>
-
-                      <div className="ticket-perf mt-6 flex items-center justify-between pt-3.5 text-[11px] font-mono text-[var(--mut)]">
-                        <span>PHASE {step.num}</span>
-                        <span className="font-semibold text-[var(--ink)]">OPERATOR-LED</span>
-                      </div>
                     </div>
                   </ScrollReveal>
                 );
