@@ -707,9 +707,6 @@
   .my-2 {
     margin-block: calc(var(--spacing) * 2);
   }
-  .my-2\.5 {
-    margin-block: calc(var(--spacing) * 2.5);
-  }
   .my-3 {
     margin-block: calc(var(--spacing) * 3);
   }
@@ -775,9 +772,6 @@
   }
   .mb-3\.5 {
     margin-bottom: calc(var(--spacing) * 3.5);
-  }
-  .mb-4 {
-    margin-bottom: calc(var(--spacing) * 4);
   }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
@@ -917,14 +911,8 @@
   .min-h-\[60px\] {
     min-height: 60px;
   }
-  .min-h-\[68px\] {
-    min-height: 68px;
-  }
   .min-h-\[76px\] {
     min-height: 76px;
-  }
-  .min-h-\[88px\] {
-    min-height: 88px;
   }
   .min-h-\[96px\] {
     min-height: 96px;
@@ -988,9 +976,6 @@
   }
   .w-24 {
     width: calc(var(--spacing) * 24);
-  }
-  .w-28 {
-    width: calc(var(--spacing) * 28);
   }
   .w-32 {
     width: calc(var(--spacing) * 32);
@@ -1360,9 +1345,6 @@
   .border-\[\#1756d7\]\/45 {
     border-color: color-mix(in oklab, #1756d7 45%, transparent);
   }
-  .border-\[\#ffc502\]\/30 {
-    border-color: color-mix(in oklab, #ffc502 30%, transparent);
-  }
   .border-\[\#ffc502\]\/50 {
     border-color: color-mix(in oklab, #ffc502 50%, transparent);
   }
@@ -1527,9 +1509,6 @@
   }
   .bg-\[\#ffc502\] {
     background-color: #ffc502;
-  }
-  .bg-\[\#ffc502\]\/12 {
-    background-color: color-mix(in oklab, #ffc502 12%, transparent);
   }
   .bg-\[\#ffc502\]\/20 {
     background-color: color-mix(in oklab, #ffc502 20%, transparent);
@@ -2769,12 +2748,6 @@
     .sm\:h-9 {
       height: calc(var(--spacing) * 9);
     }
-    .sm\:min-h-\[76px\] {
-      min-height: 76px;
-    }
-    .sm\:min-h-\[96px\] {
-      min-height: 96px;
-    }
     .sm\:min-h-\[108px\] {
       min-height: 108px;
     }
@@ -2922,6 +2895,9 @@
     .sm\:py-2 {
       padding-block: calc(var(--spacing) * 2);
     }
+    .sm\:py-3\.5 {
+      padding-block: calc(var(--spacing) * 3.5);
+    }
     .sm\:py-4\.5 {
       padding-block: calc(var(--spacing) * 4.5);
     }
@@ -3005,9 +2981,6 @@
     }
     .sm\:text-\[28px\] {
       font-size: 28px;
-    }
-    .sm\:text-\[30px\] {
-      font-size: 30px;
     }
     .sm\:text-\[38px\] {
       font-size: 38px;

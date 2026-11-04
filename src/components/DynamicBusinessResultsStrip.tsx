@@ -1,16 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  TrendingUp,
-  Sparkles,
-  ArrowUpRight,
-  Layers,
-  MapPin,
-  Image as ImageIcon,
-  Bot,
-  Sliders,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export interface BusinessResult {
   id: string;
@@ -126,15 +117,6 @@ export const BUSINESS_RESULTS: BusinessResult[] = [
   },
 ];
 
-const ACCELERATOR_FILTERS = [
-  'All',
-  'Space Planning',
-  'Catalogue Intelligence',
-  'Location Intelligence',
-  'AI Product Imagery',
-  'AI-Assisted Selling',
-] as const;
-
 const ACCELERATOR_SECTIONS: Record<string, string> = {
   'Space Planning': 'space-planning',
   'Catalogue Intelligence': 'catalogue-intelligence',
@@ -150,16 +132,10 @@ interface DynamicBusinessResultsStripProps {
 export default function DynamicBusinessResultsStrip({
   onSelectSolution,
 }: DynamicBusinessResultsStripProps) {
-  const [selectedFilter, setSelectedFilter] = useState<string>('All');
   const [isPaused, setIsPaused] = useState<boolean>(false);
 
-  const filteredResults =
-    selectedFilter === 'All'
-      ? BUSINESS_RESULTS
-      : BUSINESS_RESULTS.filter((r) => r.accelerator === selectedFilter);
-
-  // Repeat items for seamless marquee animation
-  const marqueeItems = [...filteredResults, ...filteredResults, ...filteredResults];
+  // Continuous marquee containing all verified business results across all accelerators
+  const marqueeItems = [...BUSINESS_RESULTS, ...BUSINESS_RESULTS, ...BUSINESS_RESULTS];
 
   const getTagStyles = (color: BusinessResult['tagColor']) => {
     switch (color) {
@@ -181,63 +157,9 @@ export default function DynamicBusinessResultsStrip({
   return (
     <section
       aria-label="Dynamic Business Results Strip"
-      className="relative z-10 border-y border-[var(--line-2)] bg-[var(--bg-elevated)]/60 py-4.5 backdrop-blur-md sm:py-5.5"
+      className="relative z-10 border-y border-[var(--line-2)] bg-[var(--bg-elevated)]/60 py-3 backdrop-blur-md sm:py-3.5"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
-        {/* Dynamic Telemetry Header Bar */}
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
-          <div className="flex items-center gap-2.5">
-            {/* Pulsing Live Telemetry Indicator */}
-            <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className="font-display text-xs font-semibold tracking-wide uppercase text-[var(--accent-cyan)]">
-              Live Telemetry
-            </span>
-            <span className="hidden h-3 w-px bg-[var(--line-2)] sm:inline-block" />
-            <span className="hidden text-xs font-medium text-[var(--sub)] sm:inline">
-              Verified Business Results from 5 Core Accelerators
-            </span>
-          </div>
-
-          {/* Interactive Filter Pills */}
-          <div
-            role="tablist"
-            aria-label="Filter business results by accelerator"
-            className="flex items-center gap-1 overflow-x-auto py-0.5 no-scrollbar"
-          >
-            {ACCELERATOR_FILTERS.map((acc) => {
-              const active = selectedFilter === acc;
-              return (
-                <button
-                  key={acc}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedFilter(acc)}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-                    active
-                      ? 'bg-[var(--accent-cyan)] text-white shadow-xs'
-                      : 'text-[var(--mut)] hover:bg-[var(--surface-1)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {acc === 'All'
-                    ? 'All Results'
-                    : acc === 'Space Planning'
-                    ? 'Space'
-                    : acc === 'Catalogue Intelligence'
-                    ? 'Catalogue'
-                    : acc === 'Location Intelligence'
-                    ? 'Location'
-                    : acc === 'AI Product Imagery'
-                    ? 'Imagery'
-                    : 'AI Selling'}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Dynamic Continuous Marquee Track */}
         <div
           className="dpd-marquee-mask overflow-hidden"
