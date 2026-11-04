@@ -698,19 +698,17 @@ button {
   }
 }
 
-/* Smooth Stage Content Crossfade */
+/* Smooth Stage Content Crossfade (no layout shift or vertical bounce) */
 @keyframes stageSlideFade {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.35;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 .stage-content-transition {
-  animation: stageSlideFade 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stageSlideFade 0.22s ease-out forwards;
 }
 
 /* Official MOAR Wordmark Logo Helpers */

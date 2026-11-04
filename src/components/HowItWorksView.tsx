@@ -303,14 +303,11 @@ export default function HowItWorksView() {
               })}
             </div>
 
-            {/* Two-Tone Stage Card: Left Executive Question | Right Capability Preview */}
+            {/* Two-Tone Stage Card: Left Executive Question | Right Capability Preview (Constant Fixed Height) */}
             <div className="apple-glass mt-6 overflow-hidden rounded-[28px]">
-              <div
-                key={activeStageObj.key}
-                className="stage-content-transition grid grid-cols-1 lg:grid-cols-12"
-              >
+              <div className="grid grid-cols-1 lg:h-[440px] lg:grid-cols-12">
                 {/* Left 5 Cols: Deep Navy Briefing Panel */}
-                <div className="moar-navy-stage flex flex-col justify-between p-6 text-white sm:p-9 lg:col-span-5">
+                <div className="moar-navy-stage flex h-full flex-col justify-between p-6 text-white sm:p-9 lg:col-span-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-md bg-[#ffc502] px-2.5 py-1 font-mono text-[10.5px] font-bold text-[#121B36]">
@@ -321,16 +318,18 @@ export default function HowItWorksView() {
                       </span>
                     </div>
 
-                    <h3 className="serif-italic mt-6 text-2xl leading-snug text-white sm:text-[30px]">
-                      &ldquo;{activeStageObj.operatorQuestion}&rdquo;
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-white/78">
+                    <div className="mt-6 flex min-h-[108px] items-center">
+                      <h3 className="serif-italic line-clamp-3 text-2xl leading-snug text-white sm:text-[28px]">
+                        &ldquo;{activeStageObj.operatorQuestion}&rdquo;
+                      </h3>
+                    </div>
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/78">
                       {activeStageObj.context}
                     </p>
                   </div>
 
                   {/* PRESERVED STAGE FILTERING LINK TO /capabilities */}
-                  <div className="mt-8 border-t border-white/12 pt-5">
+                  <div className="mt-6 border-t border-white/12 pt-4">
                     <Link
                       href={`/capabilities?stage=${activeStageObj.key}`}
                       className="inline-flex items-center gap-2 text-xs font-semibold text-[#ffc502] transition hover:translate-x-1"
@@ -344,26 +343,26 @@ export default function HowItWorksView() {
                 </div>
 
                 {/* Right 7 Cols: Stage Solutions Grid */}
-                <div className="bg-[var(--glass-card)] p-5 sm:p-8 lg:col-span-7">
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    {stageSolutions.map((s) => (
+                <div className="bg-[var(--glass-card)] flex h-full flex-col justify-center overflow-y-auto p-5 sm:p-7 lg:col-span-7">
+                  <div className="my-auto grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {stageSolutions.slice(0, 6).map((s) => (
                       <Link
                         key={s.id}
                         href={`/capabilities#${s.id}`}
-                        className="group rounded-2xl border border-[var(--line-2)] bg-[var(--surface-1)]/65 p-4 transition-all hover:-translate-y-0.5 hover:border-[#1756d7]/45 hover:bg-[var(--bg-elevated)] hover:shadow-md"
+                        className="group rounded-2xl border border-[var(--line-2)] bg-[var(--surface-1)]/65 p-3.5 transition-all hover:border-[#1756d7]/45 hover:bg-[var(--bg-elevated)] hover:shadow-md"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-xs font-bold text-[var(--ink)]">
+                          <span className="truncate font-display text-xs font-bold text-[var(--ink)]">
                             {s.name}
                           </span>
-                          <span className={`bdg ${s.badge}`}>
+                          <span className={`bdg shrink-0 ${s.badge}`}>
                             {BADGES[s.badge]}
                           </span>
                         </div>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--sub)]">
+                        <p className="mt-1.5 line-clamp-1 text-xs leading-relaxed text-[var(--sub)]">
                           {s.head} — {s.capability}
                         </p>
-                        <div className="mt-3 flex items-center justify-between text-[11.5px]">
+                        <div className="mt-2.5 flex items-center justify-between text-[11px]">
                           <span className="font-mono text-[10px] text-[var(--mut)]">
                             {DOMAINS[s.domain]}
                           </span>

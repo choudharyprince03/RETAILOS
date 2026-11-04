@@ -339,14 +339,11 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
         </div>
 
         {/* ====================================================================
-            STAGE BRIEFING CONSOLE (Matching User Screenshot Layout)
+            STAGE BRIEFING CONSOLE (Constant Fixed Height across all 9 stages)
             ==================================================================== */}
         <div className="apple-glass mt-6 overflow-hidden rounded-[24px]">
-          <div
-            key={activeStage.key}
-            className="stage-content-transition grid grid-cols-1 lg:grid-cols-12"
-          >
-            {/* Left 6 Cols: Deep Navy Briefing Panel */}
+          <div className="grid grid-cols-1 lg:h-[296px] lg:grid-cols-12">
+            {/* Left 6 Cols: Deep Navy Briefing Panel (Constant Height) */}
             <div className="moar-navy-stage flex flex-col justify-between p-6 text-white sm:p-8 lg:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -358,13 +355,15 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                   </span>
                 </div>
 
-                <h3 className="serif-italic mt-6 text-xl font-normal leading-snug text-white sm:text-2xl">
-                  &ldquo;{activeStage.operatorQuestion}&rdquo;
-                </h3>
+                <div className="mt-5 flex min-h-[96px] items-center sm:min-h-[108px]">
+                  <h3 className="serif-italic line-clamp-3 text-xl font-normal leading-snug text-white sm:text-2xl">
+                    &ldquo;{activeStage.operatorQuestion}&rdquo;
+                  </h3>
+                </div>
               </div>
 
               {/* Minimal Action Links */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/12 pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/12 pt-4">
                 <Link
                   href={`/capabilities?stage=${activeStage.key}`}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#ffc502] px-3.5 py-1.5 text-xs font-semibold text-[#121B36] transition hover:bg-[#ffe17d]"
@@ -383,7 +382,7 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
               </div>
             </div>
 
-            {/* Right 6 Cols: Minimal Capability Snapshot */}
+            {/* Right 6 Cols: Minimal Capability Snapshot (Constant 2-Slot Height) */}
             <div className="bg-[var(--glass-card)] p-5 sm:p-7 lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between border-b border-[var(--line-2)] pb-3">
@@ -403,7 +402,7 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                     <Link
                       key={s.id}
                       href={`/capabilities#${s.id}`}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)]/70 px-4 py-3 transition-all hover:border-[#1756d7]/40 hover:bg-[var(--bg-elevated)]"
+                      className="group flex h-[64px] items-center justify-between gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)]/70 px-4 py-3 transition-all hover:border-[#1756d7]/40 hover:bg-[var(--bg-elevated)]"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -424,6 +423,26 @@ export default function ValueChainDial({ onOpenConnect }: ValueChainDialProps) {
                       </span>
                     </Link>
                   ))}
+
+                  {previewModules.length === 1 && (
+                    <Link
+                      href={`/capabilities?stage=${activeStage.key}`}
+                      className="group flex h-[64px] items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--line-2)] bg-[var(--surface-1)]/40 px-4 py-3 transition-all hover:border-[#1756d7]/40 hover:bg-[var(--bg-elevated)]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-display text-xs font-semibold text-[var(--ink)] truncate group-hover:text-[var(--accent-cyan)]">
+                          Explore Full {activeStage.label} Lifecycle
+                        </div>
+                        <div className="mt-1 text-[11.5px] text-[var(--sub)] truncate">
+                          Upstream root-cause feeds into Catalog &amp; Merchandising
+                        </div>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+                        <span>Catalog</span>
+                        <ArrowUpRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </Link>
+                  )}
                 </div>
               </div>
 

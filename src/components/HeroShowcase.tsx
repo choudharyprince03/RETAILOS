@@ -304,41 +304,46 @@ export default function HeroShowcase({
                   })}
                 </div>
 
-                {/* Tactile High-Contrast Inner OS Card */}
-                <div
-                  key={activeLens.id}
-                  className="stage-content-transition mt-2.5 rounded-[18px] bg-[var(--glass-card)] p-4 text-[var(--ink)] shadow-lg sm:rounded-[22px] sm:p-5"
-                >
-                  {/* Card Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
-                    <h2 className="font-display text-base font-semibold text-[var(--ink)] sm:text-lg">
+                {/* Tactile High-Contrast Inner OS Card (Constant Fixed Height across all 5 tabs) */}
+                <div className="mt-2.5 rounded-[18px] bg-[var(--glass-card)] p-4 text-[var(--ink)] shadow-lg sm:rounded-[22px] sm:p-5">
+                  {/* Card Header (Locked single-row height) */}
+                  <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+                    <h2 className="truncate font-display text-base font-semibold text-[var(--ink)] sm:text-lg">
                       {activeLens.title}
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1756d7]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-cyan)]">
+                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#1756d7]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-cyan)]">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       {activeLens.status}
                     </span>
                   </div>
 
-                  {/* BESPOKE ARTIFACT 01: SPACE PLANNING & PLANOGRAM BAY */}
-                  {activeIdx === 0 && (
-                    <div className="mt-3.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
+                  {/* Constant-Height CSS Grid Stack for all 5 Artifacts (zero height shift on tab change) */}
+                  <div className="mt-3.5 grid grid-cols-1 grid-rows-1">
+                    {/* BESPOKE ARTIFACT 01: SPACE PLANNING & PLANOGRAM BAY */}
+                    <div
+                      aria-hidden={activeIdx !== 0}
+                      className={`col-start-1 row-start-1 flex h-full flex-col justify-between rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 transition-opacity duration-200 ${
+                        activeIdx === 0
+                          ? 'visible opacity-100 z-10'
+                          : 'invisible opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
                       <div className="mb-2 flex items-center justify-between text-xs font-medium text-[var(--mut)]">
                         <span className="font-mono font-semibold text-[var(--ink)]">Bay A4 · Urban Cluster</span>
                         <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                           94% Compliance
                         </span>
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-2.5 my-auto">
                         {/* Shelf 1: Eye Level */}
-                        <div className="rounded-lg bg-[var(--bg-elevated)] p-2 border border-[var(--line)]">
+                        <div className="rounded-lg bg-[var(--bg-elevated)] p-2.5 border border-[var(--line)]">
                           <div className="flex items-center justify-between text-[11px] font-medium text-[var(--mut)]">
                             <span className="font-semibold text-[var(--ink)]">Eye Level</span>
                             <span className="text-[var(--accent-cyan)] font-semibold">
                               +18% GMROS · 6 Facings
                             </span>
                           </div>
-                          <div className="mt-1.5 grid grid-cols-6 gap-1">
+                          <div className="mt-2 grid grid-cols-6 gap-1">
                             {[1, 2, 3, 4, 5, 6].map((n) => (
                               <div
                                 key={n}
@@ -348,14 +353,14 @@ export default function HeroShowcase({
                           </div>
                         </div>
                         {/* Shelf 2: Touch Level */}
-                        <div className="rounded-lg bg-[var(--bg-elevated)] p-2 border border-[var(--line)]">
+                        <div className="rounded-lg bg-[var(--bg-elevated)] p-2.5 border border-[var(--line)]">
                           <div className="flex items-center justify-between text-[11px] font-medium text-[var(--mut)]">
                             <span className="font-semibold text-[var(--ink)]">Touch Level</span>
                             <span className="text-amber-700 dark:text-amber-400 font-semibold">
                               Regimen Cross-Sell · 5 Facings
                             </span>
                           </div>
-                          <div className="mt-1.5 grid grid-cols-5 gap-1">
+                          <div className="mt-2 grid grid-cols-5 gap-1">
                             {[1, 2, 3, 4, 5].map((n) => (
                               <div
                                 key={n}
@@ -366,21 +371,27 @@ export default function HeroShowcase({
                         </div>
                       </div>
                     </div>
-                  )}
 
-                  {/* BESPOKE ARTIFACT 02: AI CATALOGUE SPEC TICKET */}
-                  {activeIdx === 1 && (
-                    <div className="mt-3.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
+                    {/* BESPOKE ARTIFACT 02: AI CATALOGUE SPEC TICKET */}
+                    <div
+                      aria-hidden={activeIdx !== 1}
+                      className={`col-start-1 row-start-1 flex h-full flex-col justify-between rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 transition-opacity duration-200 ${
+                        activeIdx === 1
+                          ? 'visible opacity-100 z-10'
+                          : 'invisible opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
                       <div className="flex items-center justify-between text-xs font-medium text-[var(--mut)]">
                         <span className="font-mono font-semibold text-[var(--ink)]">MR-409 · Linen Overshirt</span>
                         <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                           38 Attributes Verified
                         </span>
                       </div>
-                      <div className="mt-2.5 space-y-2">
+                      <div className="my-auto space-y-2 pt-2">
                         {[
                           ['Collar & Fit', 'Mandarin Collar · Tailored Fit', '99%'],
                           ['Composition', '55% European Linen / 45% Cotton', '98%'],
+                          ['Taxonomy', 'Apparel > Men > Casual Linen', '100%'],
                           ['Channel Schema', 'Amazon · Shopify · Myntra · Ajio', '100%'],
                         ].map(([k, v, pct]) => (
                           <div
@@ -398,13 +409,18 @@ export default function HeroShowcase({
                         ))}
                       </div>
                     </div>
-                  )}
 
-                  {/* BESPOKE ARTIFACT 03: LOCATION INTELLIGENCE RADAR */}
-                  {activeIdx === 2 && (
-                    <div className="mt-3.5 flex flex-col items-center gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 sm:grid sm:grid-cols-12">
+                    {/* BESPOKE ARTIFACT 03: LOCATION INTELLIGENCE RADAR */}
+                    <div
+                      aria-hidden={activeIdx !== 2}
+                      className={`col-start-1 row-start-1 flex h-full flex-col items-center justify-center gap-3 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 transition-opacity duration-200 sm:grid sm:grid-cols-12 ${
+                        activeIdx === 2
+                          ? 'visible opacity-100 z-10'
+                          : 'invisible opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
                       <div className="flex items-center justify-center sm:col-span-5">
-                        <svg viewBox="0 0 120 120" className="h-28 w-28">
+                        <svg viewBox="0 0 120 120" className="h-32 w-32">
                           <circle
                             cx="60"
                             cy="60"
@@ -433,7 +449,7 @@ export default function HeroShowcase({
                           <circle cx="36" cy="78" r="3.5" fill="#f59e0b" />
                         </svg>
                       </div>
-                      <div className="w-full space-y-1.5 sm:col-span-7">
+                      <div className="w-full space-y-2 sm:col-span-7">
                         <div className="inline-flex items-center gap-1 rounded bg-[#ffc502]/20 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
                           3km Catchment Ring
                         </div>
@@ -449,17 +465,22 @@ export default function HeroShowcase({
                         </div>
                       </div>
                     </div>
-                  )}
 
-                  {/* BESPOKE ARTIFACT 04: AI PRODUCT IMAGERY TRIPTYCH */}
-                  {activeIdx === 3 && (
-                    <div className="mt-3.5 flex flex-col gap-2.5 sm:grid sm:grid-cols-12 sm:items-center">
+                    {/* BESPOKE ARTIFACT 04: AI PRODUCT IMAGERY TRIPTYCH */}
+                    <div
+                      aria-hidden={activeIdx !== 3}
+                      className={`col-start-1 row-start-1 flex h-full flex-col justify-center gap-2.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 transition-opacity duration-200 sm:grid sm:grid-cols-12 sm:items-center ${
+                        activeIdx === 3
+                          ? 'visible opacity-100 z-10'
+                          : 'invisible opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
                       {/* Raw Cutout Frame */}
                       <div className="glass-well relative w-full rounded-xl border-dashed p-3 sm:col-span-5">
                         <div className="text-[10px] font-mono font-medium text-[var(--mut)]">
                           Input Flat-Lay
                         </div>
-                        <div className="my-2.5 flex h-24 items-center justify-center rounded-lg bg-[var(--bg-elevated)] border border-[var(--line)]">
+                        <div className="my-2 flex h-24 items-center justify-center rounded-lg bg-[var(--bg-elevated)] border border-[var(--line)]">
                           <svg
                             viewBox="0 0 64 64"
                             className="h-14 w-14 text-[var(--mut)]"
@@ -489,8 +510,8 @@ export default function HeroShowcase({
                       </div>
 
                       {/* Studio Multi-Channel Outputs */}
-                      <div className="w-full space-y-2 sm:col-span-5">
-                        <div className="rounded-xl border border-[#1756d7]/25 bg-[#1756d7]/8 p-2.5">
+                      <div className="w-full space-y-2.5 sm:col-span-5">
+                        <div className="rounded-xl border border-[#1756d7]/25 bg-[#1756d7]/8 p-3">
                           <div className="text-xs font-semibold text-[var(--ink)]">
                             Editorial Campaign
                           </div>
@@ -498,7 +519,7 @@ export default function HeroShowcase({
                             On-model drape &amp; lighting
                           </div>
                         </div>
-                        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-2.5">
+                        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-3">
                           <div className="text-xs font-semibold text-[var(--ink)]">
                             Multi-Channel Formats
                           </div>
@@ -508,11 +529,16 @@ export default function HeroShowcase({
                         </div>
                       </div>
                     </div>
-                  )}
 
-                  {/* BESPOKE ARTIFACT 05: AI-ASSISTED SELLING & GUIDED COMMERCE */}
-                  {activeIdx === 4 && (
-                    <div className="mt-3.5 space-y-2.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5">
+                    {/* BESPOKE ARTIFACT 05: AI-ASSISTED SELLING & GUIDED COMMERCE */}
+                    <div
+                      aria-hidden={activeIdx !== 4}
+                      className={`col-start-1 row-start-1 flex h-full flex-col justify-between space-y-2.5 rounded-xl border border-[var(--line-2)] bg-[var(--surface-1)] p-3.5 transition-opacity duration-200 ${
+                        activeIdx === 4
+                          ? 'visible opacity-100 z-10'
+                          : 'invisible opacity-0 pointer-events-none select-none'
+                      }`}
+                    >
                       {/* Customer Guided Dialogue */}
                       <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-elevated)] p-2.5">
                         <div className="flex items-center justify-between text-[11px] font-medium text-[var(--mut)]">
@@ -555,31 +581,31 @@ export default function HeroShowcase({
                         </div>
                       </div>
                     </div>
-                  )}
+                  </div>
 
-                  {/* Ticket Perforation Bottom KPI & Launch Action */}
-                  <div className="ticket-perf mt-4 flex flex-wrap items-center justify-between gap-3 pt-3.5">
-                    <div className="flex items-center gap-5">
-                      <div>
+                  {/* Ticket Perforation Bottom KPI & Launch Action (Locked single row on sm+) */}
+                  <div className="ticket-perf mt-4 flex flex-wrap items-center justify-between gap-2 pt-3.5 sm:flex-nowrap">
+                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                      <div className="shrink-0">
                         <div className="font-display text-lg font-bold text-[var(--accent-cyan)] sm:text-xl">
                           {activeLens.kpiPrimary}
                         </div>
-                        <div className="text-[11px] text-[var(--mut)]">
+                        <div className="truncate text-[11px] text-[var(--mut)]">
                           {activeLens.kpiPrimaryLabel}
                         </div>
                       </div>
-                      <div className="h-7 w-px bg-[var(--line-2)]" />
-                      <div>
+                      <div className="h-7 w-px shrink-0 bg-[var(--line-2)]" />
+                      <div className="min-w-0">
                         <div className="font-display text-lg font-bold text-[var(--ink)] sm:text-xl">
                           {activeLens.kpiSecondary}
                         </div>
-                        <div className="text-[11px] text-[var(--mut)]">
+                        <div className="truncate text-[11px] text-[var(--mut)]">
                           {activeLens.kpiSecondaryLabel}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-2.5">
                       <a
                         href={`#${activeLens.sectionId}`}
                         onClick={(e) => {
@@ -593,13 +619,13 @@ export default function HeroShowcase({
                             .getElementById('flagship-accelerators')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] hover:underline whitespace-nowrap"
                       >
                         <span>Jump to section ↓</span>
                       </a>
                       <button
                         onClick={() => onSelectSolution(activeLens.id)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1a2953] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#1756d7]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#1a2953] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#1756d7] whitespace-nowrap"
                       >
                         <span>Open Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-[#ffc502]" />
