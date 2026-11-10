@@ -77,7 +77,7 @@ function Home() {
       {/* 1. Hero: choreographed entrance + floating shadow showcase */}
       <section
         aria-label="MOAR RetailOS"
-        className="relative flex items-center overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[92svh]"
+        className="relative flex items-center overflow-hidden pb-24 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[92svh]"
       >
         <HeroDoodles />
 
