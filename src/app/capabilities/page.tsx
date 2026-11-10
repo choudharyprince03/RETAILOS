@@ -1,23 +1,13 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import CapabilitiesView from '@/components/CapabilitiesView';
 
 export const metadata: Metadata = {
-  title: 'Full Capability Catalog · MOAR RetailOS',
+  title: 'Capabilities · MOAR RetailOS',
   description:
-    'Explore all 26 productized retail capabilities across 10 lifecycle domains with sticky filters, search, and progressive executive briefings.',
+    'Five capability groups: store and space planning, catalogue intelligence, location intelligence, AI product imagery and AI-assisted selling.',
 };
 
 export default function CapabilitiesPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-void)]">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1756d7] border-t-transparent" />
-        </div>
-      }
-    >
-      <CapabilitiesView />
-    </Suspense>
-  );
+  return <CapabilitiesView />;
 }

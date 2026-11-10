@@ -5,7 +5,7 @@ import HowItWorksView from '@/components/HowItWorksView';
 export const metadata: Metadata = {
   title: 'How It Works · MOAR RetailOS',
   description:
-    'Explore the MOAR four-phase operating model, the nine connected retail value chain stages, five global delivery centers, and enterprise leadership FAQ.',
+    'See one workflow run, how a pilot unfolds, and how RetailOS connects to the systems you already use.',
 };
 
 export default function HowItWorksPage() {

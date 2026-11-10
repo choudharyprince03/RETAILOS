@@ -1,26 +1,19 @@
 import type { Metadata } from 'next';
-import { Poppins, Newsreader } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-editorial',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: 'MOAR RetailOS · Operating Infrastructure for Modern Retail',
+  title: 'MOAR RetailOS · Run modern retail smarter',
   description:
-    'Advisory, AI, and operational accelerators unified into one guided retail operating platform across 9 lifecycle stages and 26 productized capabilities.',
+    'AI software and 200+ retail specialists helping retailers plan stores, list products and serve shoppers, proven on your own data in 4–8 weeks.',
 };
 
 export default function RootLayout({
@@ -33,7 +26,7 @@ export default function RootLayout({
       lang="en"
       data-theme="daylight"
       suppressHydrationWarning
-      className={`${poppins.variable} ${newsreader.variable}`}
+      className={poppins.variable}
     >
       <head>
         <script
@@ -42,7 +35,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={poppins.className}>{children}</body>
+      <body className={`${poppins.className} font-sans`}>{children}</body>
     </html>
   );
 }

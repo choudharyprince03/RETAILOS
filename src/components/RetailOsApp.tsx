@@ -1,252 +1,328 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { StageKey, byId } from '@/data/retailos-data';
-import SiteHeader from './SiteHeader';
-import SiteFooter from './SiteFooter';
-import HeroShowcase from './HeroShowcase';
-import DynamicBusinessResultsStrip from './DynamicBusinessResultsStrip';
-import ValueChainDial from './ValueChainDial';
-import DomainGrid from './DomainGrid';
-import FiveAcceleratorsShowcase from './FiveAcceleratorsShowcase';
-import ProofMetricsStrip from './ProofMetricsStrip';
-import PilotLaunchpad from './PilotLaunchpad';
-import SolutionDetailView from './SolutionDetailView';
-import EnquiryModal from './EnquiryModal';
-import CommandPalette, { PaletteAction } from './CommandPalette';
-import { subscribeScroll } from './ScrollReveal';
-import { ArrowUp } from 'lucide-react';
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import SiteShell, { useRequest } from './SiteShell';
+import StageExplorer from './StageExplorer';
+import ProofStats from './ProofStats';
+import LiquidHeading from './LiquidHeading';
+import ScrollReveal from './ScrollReveal';
+import { HeroDoodles, HowItWorksDoodles, LifecycleDoodles } from './HomeDoodles';
 
-const MARQUEE_ROW_1 = [
-  'Luxury Department Store · GCC',
-  'Fortune 500 Auto Parts',
-  'Global QSR & Foodservice',
-  'Omnichannel Fashion & Apparel',
-  'Aviation Ground Handling',
-  'Specialty Grocery & Convenience',
-  'Consumer Electronics Retail',
-  'Home & Lifestyle Chains',
-];
+const STEPS = [
+  {
+    num: '01',
+    title: 'Assess',
+    dur: '1–3 weeks',
+    desc: 'Map the gaps and pick the one workflow worth proving first.',
+    gets: [
+      'A ranked list of opportunities',
+      'Baseline metrics for the chosen workflow',
+      'A scoped pilot plan',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Pilot',
+    dur: '4–8 weeks',
+    desc: 'Run it on live SKUs against targets we agree up front.',
+    gets: [
+      'Live results on your own data',
+      'A verified return readout',
+      'A go or no-go decision',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Scale',
+    dur: 'A quarter',
+    desc: 'Roll out across categories, regions and stores.',
+    gets: [
+      'A phased rollout plan',
+      'Trained teams in each region',
+      'Reporting your leadership can read',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Run',
+    dur: 'Ongoing',
+    desc: 'Operate it together under agreed service levels, or hand it to your team.',
+    gets: [
+      'Agreed service levels',
+      'Specialists working beside your team',
+      'A clear path to run it in-house',
+    ],
+  },
+] as const;
 
-const MARQUEE_ROW_2 = [
-  'Bengaluru Operator Hub',
-  'Dallas Advisory Hub',
-  'Hyderabad AI Studio',
-  'Chennai Merchandising Ops',
-  'Manila Global Delivery',
-  'Propheus Digital Atlas Partner',
-  '8M+ Managed Retail SKUs',
-  '3,500+ Enabled Stores',
-];
+const PILOT_STEPS = [
+  { wk: 'Weeks 1–2', title: 'Audit', desc: 'Map data gaps and lock the baseline metrics.' },
+  { wk: 'Weeks 3–4', title: 'Calibrate', desc: 'Tune the AI to your brand and category rules.' },
+  { wk: 'Weeks 5–6', title: 'Execute', desc: 'Run live workflows with MOAR specialists.' },
+  { wk: 'Weeks 7–8', title: 'Readout', desc: 'Verify the return and plan the rollout.' },
+] as const;
 
-export default function RetailOsApp() {
-  const router = useRouter();
-  const [selectedSolId, setSelectedSolId] = useState<string | null>(null);
-  const [theme, setTheme] = useState<'slate' | 'daylight'>('daylight');
+const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-8';
+const h2 =
+  'font-display text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl lg:text-[42px]';
 
-  // Header chrome: condensed state, page progress
-  const [scrolled, setScrolled] = useState<boolean>(false);
-  const [onHeroSky, setOnHeroSky] = useState<boolean>(true);
-  const [showTop, setShowTop] = useState<boolean>(false);
-  const progressRef = useRef<HTMLSpanElement | null>(null);
-
-  // ⌘K command palette
-  const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
-
-  // Enquiry modal state
-  const [modalOpen, setModalOpen] = useState<boolean>(false);
-  const [modalCapId, setModalCapId] = useState<string | null>(null);
-  const [modalReqType, setModalReqType] = useState<string>('general');
-
-  // Sync theme with query param & localStorage
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const qTheme = params.get('theme') as 'slate' | 'daylight' | null;
-    const saved = qTheme || (localStorage.getItem('moar_theme') as 'slate' | 'daylight' | null);
-    if (saved) {
-      setTheme(saved);
-      document.documentElement.setAttribute('data-theme', saved);
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'slate' ? 'daylight' : 'slate';
-      localStorage.setItem('moar_theme', next);
-      document.documentElement.setAttribute('data-theme', next);
-      return next;
-    });
-  };
-
-  // Keyboard shortcut: ⌘K or Ctrl+K opens command palette
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPaletteOpen(true);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  // Shared scroll loop: progress bar, condensed header, hero-sky detection
-  useEffect(() => {
-    return subscribeScroll(() => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressRef.current) {
-        progressRef.current.style.setProperty('--p', String(max > 0 ? Math.min(1, y / max) : 0));
-      }
-      setScrolled(y > 28);
-      setOnHeroSky(!selectedSolId && y < 560);
-      setShowTop(y > 1000);
-      return false;
-    });
-  }, [selectedSolId]);
-
-  const openSol = (id: string) => {
-    setSelectedSolId(id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
-  const openRequest = (capId: string | null = null, type: string = 'general') => {
-    setModalCapId(capId);
-    setModalReqType(type || 'general');
-    setModalOpen(true);
-  };
-
-  const handlePalette = (action: PaletteAction) => {
-    if (action.type === 'solution') {
-      openSol(action.id);
-    } else if (action.type === 'section') {
-      if (action.id === 'valuechain') {
-        const el = document.getElementById('value-chain-dial');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          router.push('/how-it-works#value-chain');
-        }
-      } else if (action.id === 'proofSec') {
-        router.push('/how-it-works#global-scale');
-      } else if (action.id === 'explorerSec') {
-        router.push('/capabilities');
-      } else {
-        const el = document.getElementById(action.id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else if (action.type === 'request') {
-      openRequest(null, action.kind);
-    } else if (action.type === 'theme') {
-      toggleTheme();
-    }
-  };
-
-  const currentDetailSolution = selectedSolId ? byId(selectedSolId) : null;
+function Home() {
+  const openRequest = useRequest();
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-void)] text-[var(--ink)] transition-colors">
-      {/* Top-of-viewport subtle reading progress line */}
-      {!currentDetailSolution && (
-        <span ref={progressRef} className="nav-progress" aria-hidden="true" />
-      )}
+    <>
+      {/* 1. Hero: choreographed entrance + floating shadow showcase */}
+      <section
+        aria-label="MOAR RetailOS"
+        className="relative flex items-center overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[92svh]"
+      >
+        <HeroDoodles />
 
-      {/* Progressive Scroll-Blur Veil (Bottom) */}
-      <div className="scroll-blur-bottom" data-active={scrolled} aria-hidden="true" />
-
-      {/* Shared Site Header */}
-      <SiteHeader
-        currentPath="/"
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenConnect={openRequest}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onHeroSky={onHeroSky && !currentDetailSolution}
-      />
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onAction={handlePalette}
-      />
-
-      {/* Same-Site Lead / Enquiry Modal */}
-      <EnquiryModal
-        isOpen={modalOpen}
-        capId={modalCapId}
-        reqType={modalReqType}
-        onClose={() => setModalOpen(false)}
-      />
-
-      {/* VIEW 1: DEDICATED SOLUTION DETAIL VIEW (IF OPENED FROM HERO/STUDIOS) */}
-      {currentDetailSolution && (
-        <SolutionDetailView
-          solution={currentDetailSolution}
-          onBack={() => setSelectedSolId(null)}
-          onSelectSolution={(id) => openSol(id)}
-          onOpenRequest={(capId, type) => openRequest(capId, type)}
+        {/* Subtle ambient light blooms on pure white canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 -top-24 h-[480px] w-[480px] rounded-full bg-[#1756d7]/[0.05] blur-3xl"
         />
-      )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[#ffc502]/[0.07] blur-3xl"
+        />
 
-      {/* VIEW 2: STREAMLINED SHORTER LANDING PAGE ("THE BRIEF") */}
-      {!currentDetailSolution && (
-        <main className="relative z-10">
-          {/* 1. HERO SHOWCASE PAVILION & LIVE 4-LENS WORKBENCH */}
-          <HeroShowcase
-            onSelectSolution={(id) => openSol(id)}
-            onSelectStage={() => {}}
-            onScrollTo={(id) => {
-              if (id === 'explorerSec' || id === 'capabilities') {
-                router.push('/capabilities');
-              } else {
-                const el = document.getElementById(id);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
-            onOpenRequest={(capId, type) => openRequest(capId, type)}
-          />
+        <div className={`${wrap} relative z-10 grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12`}>
+          <div className="min-w-0 lg:col-span-6">
+            <div className="hero-in" style={{ ['--d' as string]: '0ms' }}>
+              <LiquidHeading className="font-display text-[36px] font-bold leading-[1.08] tracking-tight text-balance text-[var(--ink)] sm:text-[52px] sm:leading-[1.04] lg:text-[56px]">
+                Run modern <br className="hidden sm:inline" />
+                retail <span className="mark">smarter.</span>
+              </LiquidHeading>
+            </div>
 
-          {/* 2. DYNAMIC BUSINESS RESULTS STRIP (TELEMETRY ACROSS 5 ACCELERATORS) */}
-          <div className="mt-5 sm:mt-7">
-            <DynamicBusinessResultsStrip
-              onSelectSolution={(id) => openSol(id)}
-            />
+            <p
+              className="hero-in mt-5 max-w-lg text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-6 sm:text-lg"
+              style={{ ['--d' as string]: '100ms' }}
+            >
+              MOAR combines AI software with 200+ retail specialists to improve how
+              stores are planned, products are listed and shoppers are served. We
+              prove it on your own data in 4–8 weeks.
+            </p>
+
+            <div
+              className="hero-in mt-7 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
+              style={{ ['--d' as string]: '180ms' }}
+            >
+              <Link href="/capabilities" className="btn-moar w-full justify-center sm:w-auto">
+                <span>Explore solutions</span>
+                <span className="btn-moar-disc">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => openRequest(null, 'walkthrough')}
+                className="btn-secondary btn-press w-full justify-center sm:w-auto"
+              >
+                Request a walkthrough
+              </button>
+            </div>
+
+            <ul
+              className="hero-in mt-6 grid grid-cols-1 gap-2 text-xs font-medium text-[var(--sub)] sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 sm:text-[11.5px]"
+              style={{ ['--d' as string]: '260ms' }}
+            >
+              {[
+                '4–8 week live pilots',
+                'Zero ERP rip-and-replace',
+                '26 modular workflows',
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="pill-elevated inline-flex w-full items-center gap-2 rounded-full px-3.5 py-2 sm:w-auto sm:gap-1.5 sm:px-2.5 sm:py-1.5 lg:px-3"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1756d7]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* 3. UNIFIED 5 FLAGSHIP ACCELERATORS SECTION */}
-          <FiveAcceleratorsShowcase
-            onOpenSolution={(id) => openSol(id)}
-            onOpenRequest={(capId, type) => openRequest(capId, type)}
-          />
+          <div className="min-w-0 lg:col-span-6">
+            <ScrollReveal variant="zoom" parallaxY={-16}>
+              <div className="card-elevated relative rounded-[24px] p-2 sm:rounded-[32px] sm:p-3.5">
+                <div className="zoom-frame hero-photo relative overflow-hidden rounded-[18px] sm:rounded-[24px]">
+                  <Image
+                    src="/retail-hero.jpg"
+                    alt="A bright, modern clothing store with wooden shelving and glass frontage"
+                    width={1376}
+                    height={768}
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    loading="eager"
+                    fetchPriority="high"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
 
-          {/* 4. PLAYABLE 9-STAGE SEMI-CIRCULAR VALUE CHAIN DIAL */}
-          <ValueChainDial onOpenConnect={openRequest} />
+      {/* 2. How we work with you: 4-stage delivery model cards */}
+      <section id="how-we-work" aria-label="How we work with you" className="relative overflow-hidden bg-[#1756d7]/[0.045] py-14 sm:py-22">
+        <HowItWorksDoodles />
+        <div className={`${wrap} relative z-10`}>
+          <ScrollReveal variant="up">
+            <h2 className={`${h2} max-w-2xl text-[var(--ink)]`}>
+              How we work with you
+            </h2>
+          </ScrollReveal>
 
-          {/* 5. COMPACT 10-DOMAIN OPERATING GRID (DEEP LINKS TO /capabilities#[domain]) */}
-          <DomainGrid onOpenConnect={openRequest} />
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {STEPS.map((st, i) => (
+              <li key={st.num} className="h-full">
+                <ScrollReveal delayMs={i * 90} variant="up" className="h-full">
+                  <div className="card-elevated lift flex h-full flex-col rounded-3xl p-5 sm:p-7">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1756d7] font-mono text-xs font-bold text-white shadow-[0_6px_14px_-3px_rgba(23,86,215,0.45)]">
+                        {st.num}
+                      </span>
+                      <span className="pill-elevated rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#1756d7]">
+                        {st.dur}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-semibold text-[var(--ink)]">
+                      {st.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--sub)] sm:min-h-[2.75rem] lg:min-h-[4.25rem]">
+                      {st.desc}
+                    </p>
+                    <div className="surface-well mt-5 flex flex-1 flex-col rounded-2xl p-4 sm:p-4.5">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--mut)]">
+                        You get
+                      </p>
+                      <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--sub)]">
+                        {st.gets.map((g) => (
+                          <li key={g} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1756d7]" />
+                            <span>{g}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          {/* 5. PROOF METRICS STRIP (ENTERPRISE VALIDATION) */}
-          <ProofMetricsStrip />
+      {/* 3. Nine-stage lifecycle */}
+      <section id="lifecycle" aria-label="Retail lifecycle" className="relative overflow-hidden py-14 sm:py-24">
+        <LifecycleDoodles />
+        <div className={`${wrap} relative z-10`}>
+          <ScrollReveal variant="up">
+            <div className="max-w-2xl">
+              <h2 className={`${h2} text-[var(--ink)]`}>
+                One platform across the <span className="mark">nine stages</span> of retail.
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-4 sm:text-lg">
+                From finding a market to handling returns. Select a stage to see
+                what we cover and which solutions apply.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delayMs={90} variant="up">
+            <div className="mt-8 sm:mt-10">
+              <StageExplorer />
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
 
-          {/* 6. PILOT LAUNCHPAD (VALIDATE IN 4–8 WEEKS) */}
-          <PilotLaunchpad onOpenConnect={openRequest} />
-        </main>
-      )}
-
-      {/* 7. ARCHITECTURAL FOOTER */}
-      <SiteFooter onOpenConnect={openRequest} />
-
-      {/* Back to top */}
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-        className={`apple-nav-pill fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full text-[var(--sub)] transition-all duration-500 hover:-translate-y-0.5 hover:text-[var(--ink)] ${
-          showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
-        }`}
+      {/* 4. Proof stats: dimensional navy stage */}
+      <section
+        id="proof"
+        aria-label="Track record"
+        className="moar-hero-stage my-6 py-16 text-white sm:my-8 sm:py-22 lg:py-26"
       >
-        <ArrowUp className="h-4 w-4" />
-      </button>
-    </div>
+        <div className={wrap}>
+          <ScrollReveal variant="up">
+            <h2 className={`${h2} max-w-2xl text-white`}>
+              Proven across <span className="text-[#ffc502]">global retail.</span>
+            </h2>
+          </ScrollReveal>
+          <div className="mt-8 sm:mt-12">
+            <ProofStats dark />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Pilot steps + CTA */}
+      <section id="pilot" aria-label="Discuss a pilot" className="py-14 sm:py-20 lg:py-24">
+        <div className={wrap}>
+          <ScrollReveal variant="zoom">
+            <div className="moar-cobalt-panel rounded-3xl p-6 text-white sm:rounded-[34px] sm:p-12 lg:p-14">
+              <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
+                <div className="min-w-0 lg:col-span-5">
+                  <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
+                    Validate on your SKUs in 4–8 weeks.
+                  </h2>
+                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/85 sm:mt-4 sm:text-base">
+                    Test one workflow on live data against targets we agree first.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => openRequest(null, 'pilot')}
+                    className="btn-moar-gold mt-6 w-full justify-center sm:mt-8 sm:w-auto"
+                  >
+                    <span>Discuss a pilot</span>
+                    <span className="btn-moar-gold-disc">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </button>
+                </div>
+
+                <ol className="min-w-0 space-y-3 lg:col-span-7">
+                  {PILOT_STEPS.map((s, i) => (
+                    <ScrollReveal key={s.title} delayMs={i * 75} variant="right">
+                      <li className="grid grid-cols-[36px_1fr] items-start gap-3.5 rounded-2xl bg-white/[0.12] p-4 shadow-[0_14px_32px_-10px_rgba(8,18,52,0.34)] backdrop-blur-xs transition-all duration-300 hover:translate-x-1.5 hover:bg-white/[0.18] sm:grid-cols-[40px_1fr_auto] sm:items-center sm:gap-4 sm:px-5 sm:py-4">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 font-mono text-xs font-bold text-[#ffc502]">
+                          0{i + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="font-display text-base font-semibold leading-snug sm:text-lg">
+                              {s.title}
+                            </h3>
+                            <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-white/90 sm:hidden">
+                              {s.wk}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-sm leading-relaxed text-white/80 sm:mt-0.5">{s.desc}</p>
+                        </div>
+                        <span className="hidden rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold text-white/90 sm:inline-block">
+                          {s.wk}
+                        </span>
+                      </li>
+                    </ScrollReveal>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function RetailOsApp() {
+  return (
+    <SiteShell currentPath="/">
+      <Home />
+    </SiteShell>
   );
 }

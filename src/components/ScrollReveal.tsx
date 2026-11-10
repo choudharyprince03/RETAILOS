@@ -65,7 +65,7 @@ interface ScrollRevealProps {
   children: React.ReactNode;
   delayMs?: number;
   className?: string;
-  /** Kept for prop compatibility */
+  /** Live scroll-linked vertical parallax offset in px (e.g. -18 or 18) */
   parallaxY?: number;
   /** Horizontal entrance direction/offset (negative = from left, positive = from right) */
   shiftX?: number;
@@ -79,16 +79,18 @@ export default function ScrollReveal({
   children,
   delayMs = 0,
   className = '',
+  parallaxY = 0,
   shiftX = 0,
   variant,
 }: ScrollRevealProps) {
   const outerRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(true);
 
   const resolvedVariant: RevealVariant =
     variant ?? (shiftX < 0 ? 'left' : shiftX > 0 ? 'right' : 'up');
 
-  const cappedDelay = Math.min(Math.max(0, delayMs), 100);
+  const cappedDelay = Math.min(Math.max(0, delayMs), 550);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -100,7 +102,7 @@ export default function ScrollReveal({
 
     const rect = outer.getBoundingClientRect();
     const vh = window.innerHeight || 800;
-    if (rect.top > vh + 100) {
+    if (rect.top > vh * 0.9) {
       setVisible(false);
     }
 
@@ -111,11 +113,28 @@ export default function ScrollReveal({
           io.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -44px 0px' }
     );
     io.observe(outer);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!parallaxY || prefersReducedMotion()) return;
+    const el = innerRef.current;
+    const host = outerRef.current;
+    if (!el || !host) return;
+
+    return subscribeScroll(() => {
+      const r = host.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (r.bottom < -120 || r.top > vh + 120) return false;
+      const progress = ((r.top + r.height * 0.5) / vh - 0.5) * 2; // -1 .. 1
+      const y = Math.max(-40, Math.min(40, progress * parallaxY));
+      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      return false;
+    });
+  }, [parallaxY]);
 
   return (
     <div
@@ -124,7 +143,13 @@ export default function ScrollReveal({
       data-variant={resolvedVariant}
       className={`reveal-outer ${visible ? 'reveal-visible' : 'reveal-hidden'} ${className}`}
     >
-      {children}
+      {parallaxY ? (
+        <div ref={innerRef} className="h-full will-change-transform">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </div>
   );
 }

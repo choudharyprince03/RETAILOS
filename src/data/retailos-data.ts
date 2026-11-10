@@ -272,7 +272,7 @@ export const HEAD: Record<string, string> = {
   marketplace_ops: 'Go live across marketplaces, faster',
   asset_qa: 'Every image on-brand and compliant',
   content_compliance: 'Catch compliance risks before they publish',
-  plm: 'Design brief to delivered goods, one accountable thread',
+  plm: 'Design brief to delivered goods, one thread',
   vendor_collab: 'Take factory queries off your HQ team',
   assortment: 'Tighter ranges, less markdown',
   pricing_promo: 'Protect margin with sharper local pricing',
@@ -291,9 +291,9 @@ export const HEAD: Record<string, string> = {
   copilot: 'One place for teams to ask and act',
   knowledge_agent: 'Your retail know-how, one question away',
   // 3 PRD-added capabilities
-  ai_catalog_intel: 'Turn raw supplier sheets into enriched, high-converting catalogs',
-  space_planning: 'Optimize shelf space and planograms for every store cluster',
-  ai_product_imagery: 'Generate studio-grade on-model & lifestyle imagery from one packshot',
+  ai_catalog_intel: 'Turn raw supplier sheets into enriched catalogs',
+  space_planning: 'Optimize shelf planograms for every store cluster',
+  ai_product_imagery: 'Studio-grade lifestyle imagery from one flat packshot',
 };
 
 export const ILLUS_FORCE = new Set(['catalog_ai', 'ai_product_imagery', 'space_planning', 'ai_catalog_intel']);
@@ -338,7 +338,8 @@ export const QUALIFIER =
 
 export const ENQ_LABEL: Record<string, string> = {
   demo: 'Product demo',
-  pilot: 'Explore a pilot',
+  walkthrough: 'Request a walkthrough',
+  pilot: 'Discuss a pilot',
   usecase: 'Discuss the use case',
   early: 'Discuss early access',
   partner: 'Meet the solution team',

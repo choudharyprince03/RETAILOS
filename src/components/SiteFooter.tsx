@@ -2,165 +2,96 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Shield } from 'lucide-react';
-import { SOL } from '@/data/retailos-data';
+import { CAPABILITY_GROUPS } from '@/data/capability-groups';
 
 interface SiteFooterProps {
   onOpenConnect: (capId?: string | null, type?: string) => void;
 }
 
+const heading =
+  'font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffc502]';
+const link =
+  'inline-block text-left transition-all duration-200 hover:translate-x-1 hover:text-white';
+
 export default function SiteFooter({ onOpenConnect }: SiteFooterProps) {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#0A1126] text-white">
-      <div className="mx-auto max-w-[1240px] px-4 pt-14 pb-10 sm:px-8">
-        {/* Brand Lockup Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-9">
-          <Link href="/" className="flex items-center gap-3">
-            <img
-              src="/moar-logo-white.png"
-              alt="MOAR."
-              className="h-6 w-auto object-contain"
-            />
-            <span className="h-4 w-px bg-white/20" aria-hidden="true" />
-            <span className="font-display text-base font-semibold text-[#ffc502]">
-              RetailOS
-            </span>
-          </Link>
-          <p className="text-xs text-white/60">
-            Advisory, AI &amp; Operator Execution Across the Retail Value Chain
-          </p>
-        </div>
-
-        {/* 4-Column Directory */}
-        <div className="grid grid-cols-2 gap-8 border-b border-white/10 py-11 sm:grid-cols-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/6 px-3.5 py-1.5 text-xs text-white/90">
-              <Shield className="h-3.5 w-3.5 text-[#ffc502]" />
-              <span>VPC &amp; Tenant-Isolated AI</span>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-white/55">
-              Zero cross-tenant model training. Built for enterprise retail security and operator governance.
+    <footer className="relative z-10 bg-[#0A1126] text-white shadow-[0_-20px_50px_-20px_rgba(10,17,38,0.28)]">
+      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-1 gap-8 rounded-3xl bg-white/[0.04] p-6 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.45)] sm:gap-10 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <img
+                src="/moar-logo-white.png"
+                alt="MOAR."
+                className="h-5 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ffc502]" aria-hidden="true" />
+              <span className="font-display text-base font-semibold text-[#ffc502]">
+                RetailOS
+              </span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
+              AI software and retail specialists, working on your data.
             </p>
           </div>
 
-          <div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffc502]">
-              Flagship Studios
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-7">
+            <div>
+              <div className={heading}>Explore</div>
+              <ul className="mt-3.5 space-y-2.5 text-xs leading-snug text-white/75">
+                <li>
+                  <Link href="/" className={link}>
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/capabilities" className={link}>
+                    Capabilities
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/how-it-works" className={link}>
+                    How It Works
+                  </Link>
+                </li>
+              </ul>
             </div>
-            <ul className="mt-3.5 space-y-2.5 text-xs text-white/70">
-              <li>
-                <Link
-                  href="/capabilities#catalog_ai"
-                  className="transition hover:text-white"
-                >
-                  AI Product Imagery Studio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/capabilities#ai_catalog_intel"
-                  className="transition hover:text-white"
-                >
-                  AI Catalog Intelligence
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/capabilities#space_planning"
-                  className="transition hover:text-white"
-                >
-                  Space Planning &amp; Planograms
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/capabilities#geo_intel"
-                  className="transition hover:text-white"
-                >
-                  Geo-Intelligence (Propheus)
-                </Link>
-              </li>
-            </ul>
-          </div>
 
-          <div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffc502]">
-              Architecture
+            <div>
+              <div className={heading}>Capabilities</div>
+              <ul className="mt-3.5 space-y-2.5 text-xs leading-snug text-white/75">
+                {CAPABILITY_GROUPS.map((g) => (
+                  <li key={g.key}>
+                    <Link href={`/capabilities#${g.key}`} className={link}>
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-3.5 space-y-2.5 text-xs text-white/70">
-              <li>
-                <Link href="/capabilities" className="transition hover:text-white">
-                  All {SOL.length} Capabilities
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works#operating-model" className="transition hover:text-white">
-                  The MOAR Operating Model
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works#value-chain" className="transition hover:text-white">
-                  9-Stage Value Chain
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works#global-scale" className="transition hover:text-white">
-                  Global Scale &amp; Delivery Hubs
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works#faq" className="transition hover:text-white">
-                  Executive Briefing Q&amp;A
-                </Link>
-              </li>
-            </ul>
-          </div>
 
-          <div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffc502]">
-              Engage
+            <div className="col-span-2 border-t border-white/10 pt-6 sm:col-span-1 sm:border-0 sm:pt-0">
+              <div className={heading}>Get started</div>
+              <ul className="mt-3.5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs leading-snug text-white/75 sm:block sm:space-y-2.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onOpenConnect(null, 'general')}
+                    className={link}
+                  >
+                    Contact us
+                  </button>
+                </li>
+                <li>
+                  <span className="text-white/45">moaradvisory.com</span>
+                </li>
+              </ul>
             </div>
-            <ul className="mt-3.5 space-y-2.5 text-xs text-white/70">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenConnect(null, 'workshop')}
-                  className="transition hover:text-white text-left"
-                >
-                  Book an Operator Workshop
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenConnect(null, 'pilot')}
-                  className="transition hover:text-white text-left"
-                >
-                  Scope a 4–8 Week Pilot
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenConnect(null, 'general')}
-                  className="transition hover:text-white text-left"
-                >
-                  Connect with MOAR Team
-                </button>
-              </li>
-              <li>
-                <span className="text-white/45">moaradvisory.com</span>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Copyright Row */}
-        <div className="flex flex-col items-start justify-between gap-3 pt-7 text-xs text-white/50 sm:flex-row sm:items-center">
-          <span>
-            © {new Date().getFullYear()} MOAR Advisory. All Rights Reserved.
-          </span>
-          <span>MOAR RetailOS v0.0.0.1 · Operating Infrastructure for Modern Retail</span>
+        <div className="pt-6 text-center text-xs text-white/50 sm:pt-8 sm:text-left">
+          © {new Date().getFullYear()} MOAR Advisory. All rights reserved.
         </div>
       </div>
     </footer>
