@@ -11,6 +11,7 @@ import React, {
 import { useRouter } from 'next/navigation';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import ScrollToTop from './ScrollToTop';
 
 type Theme = 'slate' | 'daylight';
 type OpenRequest = (capId?: string | null, type?: string) => void;
@@ -84,6 +85,8 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
         <main className="page-in relative z-10">{children}</main>
 
         <SiteFooter onOpenConnect={openRequest} />
+
+        <ScrollToTop />
       </div>
     </RequestContext.Provider>
   );

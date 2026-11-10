@@ -77,7 +77,7 @@ function Home() {
       {/* 1. Hero: choreographed entrance + floating shadow showcase */}
       <section
         aria-label="MOAR RetailOS"
-        className="relative flex items-center overflow-hidden pb-24 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[92svh]"
+        className="relative flex items-center overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-32 lg:min-h-[92svh] lg:pb-28 lg:pt-36"
       >
         <HeroDoodles />
 
@@ -91,17 +91,17 @@ function Home() {
           className="pointer-events-none absolute -left-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[#ffc502]/[0.07] blur-3xl"
         />
 
-        <div className={`${wrap} relative z-10 grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12`}>
+        <div className={`${wrap} relative z-10 grid grid-cols-1 items-center gap-12 sm:gap-14 lg:grid-cols-12 lg:gap-16`}>
           <div className="min-w-0 lg:col-span-6">
             <div className="hero-in" style={{ ['--d' as string]: '0ms' }}>
-              <LiquidHeading className="font-display text-[36px] font-bold leading-[1.08] tracking-tight text-balance text-[var(--ink)] sm:text-[52px] sm:leading-[1.04] lg:text-[56px]">
+              <LiquidHeading className="font-display text-[38px] font-bold leading-[1.12] tracking-tight text-balance text-[var(--ink)] sm:text-[52px] sm:leading-[1.04] lg:text-[58px]">
                 Run modern <br className="hidden sm:inline" />
                 retail <span className="mark">smarter.</span>
               </LiquidHeading>
             </div>
 
             <p
-              className="hero-in mt-5 max-w-lg text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-6 sm:text-lg"
+              className="hero-in mt-6 max-w-xl text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-7 sm:text-lg sm:leading-relaxed"
               style={{ ['--d' as string]: '100ms' }}
             >
               MOAR combines AI software with 200+ retail specialists to improve how
@@ -110,7 +110,7 @@ function Home() {
             </p>
 
             <div
-              className="hero-in mt-7 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
+              className="hero-in mt-8 flex flex-col gap-3.5 sm:mt-10 sm:flex-row sm:items-center sm:gap-4"
               style={{ ['--d' as string]: '180ms' }}
             >
               <Link href="/capabilities" className="btn-moar w-full justify-center sm:w-auto">
@@ -128,24 +128,26 @@ function Home() {
               </button>
             </div>
 
-            <ul
-              className="hero-in mt-6 grid grid-cols-1 gap-2 text-xs font-medium text-[var(--sub)] sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 sm:text-[11.5px]"
+            <div
+              className="hero-in mt-10 border-t border-[var(--line)] pt-6 sm:mt-12 sm:pt-8"
               style={{ ['--d' as string]: '260ms' }}
             >
-              {[
-                '4–8 week live pilots',
-                'Zero ERP rip-and-replace',
-                '26 modular workflows',
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="pill-elevated inline-flex w-full items-center gap-2 rounded-full px-3.5 py-2 sm:w-auto sm:gap-1.5 sm:px-2.5 sm:py-1.5 lg:px-3"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1756d7]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-medium text-[var(--sub)] sm:text-[12.5px]">
+                {[
+                  '4–8 week live pilots',
+                  'Zero ERP rip-and-replace',
+                  '26 modular workflows',
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="pill-elevated inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--sub)] transition-transform duration-200 hover:-translate-y-0.5 sm:px-3 sm:py-1.5"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1756d7]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="min-w-0 lg:col-span-6">
