@@ -10,8 +10,6 @@ export interface CapabilityGroup {
   title: string;
   /** One sentence shown on the card. */
   sentence: string;
-  /** Short label for the badge in the detail panel. */
-  status: string;
   timeline: string;
   stats: { value: string; label: string }[];
   problem: string;
@@ -28,12 +26,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Store & Space Planning',
     sentence:
       'Planograms tuned to each store cluster, so every shelf earns its space.',
-    status: 'Pilot ready',
     timeline: '4–8 weeks',
     stats: [
-      { value: '+11.4%', label: 'Sales per linear ft' },
-      { value: '-35%', label: 'Shelf stockouts' },
-      { value: '94%', label: 'Store compliance' },
+      { value: '44%', label: 'Fewer shelf gaps' },
     ],
     problem:
       'National planograms ignore local sales velocity, fixture sizes and stockout risk, so strong products lose space and slow ones keep it.',
@@ -54,12 +49,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Catalogue Intelligence',
     sentence:
       'Turns raw supplier files into complete, channel-ready product listings.',
-    status: 'Available now',
     timeline: 'A few weeks',
     stats: [
-      { value: '10×', label: 'Faster onboarding' },
-      { value: '98.4%', label: 'Attribute fill' },
-      { value: '<1%', label: 'Channel rejects' },
+      { value: '75%', label: 'Shorter catalogue publication lead time' },
     ],
     problem:
       'Supplier spreadsheets arrive with missing attributes, inconsistent sizes and copy nobody can search, which stalls launches and triggers marketplace rejections.',
@@ -80,12 +72,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Location Intelligence',
     sentence:
       'Scores new store sites on catchment income, footfall and nearby competition.',
-    status: 'Powered by Propheus',
     timeline: 'A quarter',
     stats: [
-      { value: '+22%', label: 'New-store hit rate' },
-      { value: '18 mo', label: 'Payback target' },
-      { value: '94/100', label: 'Top site score' },
+      { value: '60%', label: 'Shorter site-assessment cycle' },
     ],
     problem:
       'Expansion decisions rely on stale or incomplete location data, so stores open where demand is thinner than expected.',
@@ -106,12 +95,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'AI Product Imagery',
     sentence:
       'Turns one flat packshot into on-model and lifestyle images in 48 hours.',
-    status: 'Available now',
     timeline: 'A few weeks',
     stats: [
-      { value: '~90%', label: 'Lower content cost' },
-      { value: '48 hrs', label: 'Turnaround' },
-      { value: '4×', label: 'Channel formats' },
+      { value: '85%', label: 'Shorter imagery approval time' },
     ],
     problem:
       'Studio shoots take weeks and cost a fortune per SKU, so long-tail products launch with weak or inconsistent imagery.',
@@ -129,26 +115,23 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   },
   {
     key: 'ai-assisted-selling',
-    title: 'AI-Assisted Selling',
+    title: 'AI Avatar for Social Selling',
     sentence:
-      'A shopping assistant that answers size, fit and stock questions in real time.',
-    status: 'Enterprise demo',
+      'An AI avatar that hosts live social-selling sessions, so your team spends less effort on every stream.',
     timeline: 'A quarter',
     stats: [
-      { value: '-22%', label: 'Fewer returns' },
-      { value: '+27%', label: 'Buyer confidence' },
-      { value: '+14%', label: 'Conversion lift' },
+      { value: '50%', label: 'Expected reduction in staff effort per live-selling session' },
     ],
     problem:
-      'Shoppers abandon baskets when they cannot decide, and wrong-size or wrong-fit purchases come back as returns.',
+      'Live social selling needs a presenter on screen for every session, and the staff effort of preparing, hosting and answering viewers limits how often you can go live.',
     approach:
-      'A conversational assistant grounded in your live catalogue and stock guides shoppers to the right product, size and next-best offer.',
+      'A branded AI avatar presents products from your live catalogue, answers viewer questions on size, fit and stock, and points viewers to the right product during the session.',
     outcome:
-      'Higher conversion and fewer returns, with answers that match what is actually in stock.',
+      'More live-selling sessions with less staff effort per session, and answers that match what is actually in stock.',
     includes: [
-      'Guided product discovery',
-      'Size and fit advice',
-      'Live stock answers',
+      'Branded AI avatar presenter',
+      'Product presentation from your catalogue',
+      'Live viewer Q&A on size, fit and stock',
       'Next-best-offer suggestions',
     ],
     solutionIds: ['shopping_assistant', 'copilot', 'knowledge_agent', 'review_sentiment', 'returns_intel'],

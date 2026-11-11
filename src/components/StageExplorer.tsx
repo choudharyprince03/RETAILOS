@@ -3,7 +3,7 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
-import { STAGES, SOL, BADGES } from '@/data/retailos-data';
+import { STAGES, SOL } from '@/data/retailos-data';
 import { groupForSolution } from '@/data/capability-groups';
 
 /** The nine-stage retail lifecycle. Click or hover a stage to see what it covers. */
@@ -293,9 +293,6 @@ export default function StageExplorer() {
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
-                        <span className={`bdg ${s.badge} hidden sm:inline-flex`}>
-                          {BADGES[s.badge]}
-                        </span>
                         <span className="pill-elevated flex h-8 w-8 items-center justify-center rounded-full text-[var(--mut)] transition-all duration-200 group-hover:bg-[#1756d7] group-hover:text-white">
                           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                         </span>

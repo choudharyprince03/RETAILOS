@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import ScrollReveal, { prefersReducedMotion } from './ScrollReveal';
 
 const STATS = [
-  { value: 40, suffix: '+', label: 'Enterprise retailers' },
-  { value: 12, suffix: '', label: 'Countries served' },
-  { value: 8, suffix: 'M+', label: 'SKUs processed' },
-  { value: 3500, suffix: '+', label: 'Stores optimised' },
+  { value: 44, suffix: '%', label: 'Fewer shelf gaps' },
+  { value: 75, suffix: '%', label: 'Shorter catalogue publication lead time' },
+  { value: 60, suffix: '%', label: 'Shorter site-assessment cycle' },
+  { value: 85, suffix: '%', label: 'Shorter imagery approval time' },
+  { value: 50, suffix: '%', label: 'Expected reduction in staff effort per live-selling session' },
 ] as const;
 
 /** Counts up once when it first scrolls into view. Server render shows the final value. */
@@ -51,9 +52,9 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 
 export default function ProofStats({ dark = false }: { dark?: boolean }) {
   return (
-    <dl className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-5">
       {STATS.map((s, i) => (
-        <ScrollReveal key={s.label} delayMs={i * 80} variant="zoom" className="h-full">
+        <ScrollReveal key={s.label} delayMs={i * 80} variant="zoom" className="h-full last:col-span-2 lg:last:col-span-1">
           <div
             className={`flex h-full flex-col justify-between rounded-2xl p-4.5 transition-all duration-300 hover:-translate-y-1.5 sm:p-7 ${
               dark
@@ -62,7 +63,7 @@ export default function ProofStats({ dark = false }: { dark?: boolean }) {
             }`}
           >
             <dd
-              className={`order-1 font-display text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl ${
+              className={`order-1 font-display text-3xl font-bold tracking-tight sm:text-5xl lg:text-5xl ${
                 dark ? 'text-white' : 'text-[var(--ink)]'
               }`}
             >

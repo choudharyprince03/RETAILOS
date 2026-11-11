@@ -15,7 +15,6 @@ import {
   type CapabilityGroup,
 } from '@/data/capability-groups';
 import {
-  BADGES,
   BUILD_LABEL,
   SOL,
   STAGES,
@@ -65,7 +64,6 @@ function SolutionDrawer({
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className={`bdg ${solution.badge}`}>{BADGES[solution.badge]}</span>
             <span className="truncate text-xs font-medium text-[var(--mut)]">
               {group?.title}
             </span>
@@ -172,7 +170,7 @@ function GroupSection({
         <ScrollReveal variant="up" className="lg:col-span-7">
           <div>
             <div className="font-mono text-xs font-semibold text-[#1756d7]">
-              {group.status} · {group.timeline}
+              {group.timeline}
             </div>
             <h2
               id={`${group.key}-h`}
@@ -208,7 +206,7 @@ function GroupSection({
           </ScrollReveal>
 
           <ScrollReveal delayMs={140} variant="up">
-            <dl className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <dl className="grid grid-cols-1 gap-2.5 sm:gap-3">
               {group.stats.map((s) => (
                 <div key={s.label} className="row-elevated flex flex-col justify-between rounded-2xl p-3.5 sm:p-4">
                   <dd className="font-display text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">
@@ -233,7 +231,6 @@ function GroupSection({
                   className="card-elevated lift group flex h-full w-full flex-col rounded-2xl p-5 text-left sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`bdg ${s.badge}`}>{BADGES[s.badge]}</span>
                     <span className="pill-elevated rounded-full px-2.5 py-0.5 text-[11px] font-medium text-[var(--mut)]">
                       {s.time}
                     </span>
@@ -438,7 +435,7 @@ function Capabilities() {
               className="hero-in font-display text-4xl font-bold leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl"
               style={{ ['--d' as string]: '0ms' }}
             >
-              Five groups. 26 solutions.
+              26 capabilities across five retail solution areas.
             </h1>
             <p
               className="hero-in mt-4 text-base text-[var(--sub)] sm:text-lg"
@@ -611,7 +608,7 @@ function Capabilities() {
                     Need a tailored workflow or live pilot?
                   </h3>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
-                    Test any of these 26 solutions on your own SKU data in 4–8 weeks with zero upfront risk.
+                    Test any of these 26 capabilities on your own SKU data in 4–8 weeks with zero upfront risk.
                   </p>
                 </div>
                 <Link

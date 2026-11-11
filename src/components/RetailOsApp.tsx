@@ -94,9 +94,11 @@ function Home() {
         <div className={`${wrap} relative z-10 grid grid-cols-1 items-center gap-12 sm:gap-14 lg:grid-cols-12 lg:gap-16`}>
           <div className="min-w-0 lg:col-span-6">
             <div className="hero-in" style={{ ['--d' as string]: '0ms' }}>
-              <LiquidHeading className="font-display text-[38px] font-bold leading-[1.12] tracking-tight text-balance text-[var(--ink)] sm:text-[52px] sm:leading-[1.04] lg:text-[58px]">
-                Run modern <br className="hidden sm:inline" />
-                retail <span className="mark">smarter.</span>
+              <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-wider text-[#1756d7] sm:text-[13px]">
+                MOAR | Retail AI &amp; Automation
+              </p>
+              <LiquidHeading className="font-display text-[30px] font-bold leading-[1.14] tracking-tight text-balance text-[var(--ink)] sm:text-[42px] sm:leading-[1.08] lg:text-[46px]">
+                Better <span className="mark">product information.</span> Better store decisions. More efficient content production.
               </LiquidHeading>
             </div>
 
@@ -104,9 +106,7 @@ function Home() {
               className="hero-in mt-6 max-w-xl text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-7 sm:text-lg sm:leading-relaxed"
               style={{ ['--d' as string]: '100ms' }}
             >
-              MOAR combines AI software with 200+ retail specialists to improve how
-              stores are planned, products are listed and shoppers are served. We
-              prove it on your own data in 4–8 weeks.
+              Your systems stay. MOAR handles the implementation work.
             </p>
 
             <div
@@ -135,8 +135,8 @@ function Home() {
               <ul className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-medium text-[var(--sub)] sm:text-[12.5px]">
                 {[
                   '4–8 week live pilots',
-                  'Zero ERP rip-and-replace',
-                  '26 modular workflows',
+                  'Existing systems staying in place',
+                  '26 capabilities across five retail solution areas',
                 ].map((item) => (
                   <li
                     key={item}
@@ -253,7 +253,7 @@ function Home() {
         <div className={wrap}>
           <ScrollReveal variant="up">
             <h2 className={`${h2} max-w-2xl text-white`}>
-              Proven across <span className="text-[#ffc502]">global retail.</span>
+              Measured results across <span className="text-[#ffc502]">retail workflows.</span>
             </h2>
           </ScrollReveal>
           <div className="mt-8 sm:mt-12">

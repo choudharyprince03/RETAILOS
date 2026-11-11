@@ -133,20 +133,20 @@ export default function CapabilityVisual({ group }: { group: GroupKey }) {
 
       {group === 'ai-assisted-selling' && (
         <>
-          <Header title="Shopping assistant" tag="-22% returns" />
+          <Header title="AI avatar · Live" tag="-50% staff effort" />
           <div className="space-y-1.5">
             <div className={`${chip} text-[11px] text-[var(--ink)]`}>
-              &ldquo;A breathable navy blazer for a summer trip.&rdquo;
+              &ldquo;Does the navy blazer come in 40R?&rdquo;
             </div>
             <div
               style={{ ['--i' as string]: 4 }}
               className="loop rounded-xl bg-[#1756d7] px-3 py-2 text-[11px] font-semibold text-white shadow-[0_6px_16px_-4px_rgba(23,86,215,0.42)]"
             >
-              Linen blazer · 40R · In stock
+              Avatar: Yes, 40R is in stock
             </div>
           </div>
           <div className="flex items-center gap-1 text-[11px] text-[var(--sub)]">
-            Grounded in live stock <ArrowRight className="h-3 w-3" />
+            Answering live viewers <ArrowRight className="h-3 w-3" />
           </div>
         </>
       )}

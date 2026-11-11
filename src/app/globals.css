@@ -805,59 +805,6 @@ a {
   color: #1756d7;
 }
 
-/* DPDzero-style Clean Square-Dot Tonal Badges */
-.bdg {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 500;
-  padding: 4px 9px;
-  border-radius: 6px;
-  white-space: nowrap;
-  border: none;
-}
-.bdg.hidden {
-  display: none;
-}
-@media (min-width: 640px) {
-  .bdg.sm\:inline-flex {
-    display: inline-flex;
-  }
-}
-.bdg::before {
-  content: "";
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 1px;
-  background: currentColor;
-  flex-shrink: 0;
-}
-.bdg.available {
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
-}
-.bdg.pilot {
-  background: rgba(23, 86, 215, 0.12);
-  color: #1756d7;
-}
-.bdg.early {
-  background: rgba(26, 41, 83, 0.1);
-  color: #1a2953;
-}
-.bdg.soon {
-  background: rgba(255, 197, 2, 0.22);
-  color: #9A6E00;
-}
-.bdg.innov {
-  background: rgba(23, 86, 215, 0.1);
-  color: #1756d7;
-}
-[data-theme="slate"] .bdg.available { color: #34D399; background: rgba(16, 185, 129, 0.18); }
-[data-theme="slate"] .bdg.pilot { color: #8AB2FF; background: rgba(23, 86, 215, 0.28); }
-[data-theme="slate"] .bdg.early { color: #E2E8F0; background: rgba(255, 255, 255, 0.12); }
-[data-theme="slate"] .bdg.soon { color: #ffc502; background: rgba(255, 197, 2, 0.16); }
-[data-theme="slate"] .bdg.innov { color: #ffc502; background: rgba(255, 197, 2, 0.15); }
 
 .expchip,
 .buildchip {

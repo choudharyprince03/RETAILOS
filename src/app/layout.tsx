@@ -11,9 +11,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'MOAR RetailOS · Run modern retail smarter',
+  title: 'MOAR | Retail AI & Automation',
   description:
-    'AI software and 200+ retail specialists helping retailers plan stores, list products and serve shoppers, proven on your own data in 4–8 weeks.',
+    'Better product information. Better store decisions. More efficient content production. Your systems stay. MOAR handles the implementation work.',
 };
 
 export default function RootLayout({

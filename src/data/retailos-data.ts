@@ -200,22 +200,6 @@ export const STAGES: { key: StageKey; num: string; label: string; context: strin
   },
 ];
 
-export const BADGES: Record<BadgeKey, string> = {
-  available: 'Available',
-  pilot: 'Client Pilot',
-  early: 'Early Access',
-  soon: 'Coming Soon',
-  innov: 'Innovation',
-};
-
-export const MAT: Record<BadgeKey, number> = {
-  available: 0,
-  pilot: 1,
-  early: 2,
-  soon: 3,
-  innov: 4,
-};
-
 export const ROLES: [RoleKey, string][] = [
   ['ceo', 'CEO'],
   ['cdo', 'Chief Digital Officer'],
