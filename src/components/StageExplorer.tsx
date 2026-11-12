@@ -1,17 +1,157 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
-import { STAGES, SOL } from '@/data/retailos-data';
-import { groupForSolution } from '@/data/capability-groups';
+import { createPortal } from 'react-dom';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, ChevronDown, X } from 'lucide-react';
+import { useRequest } from './SiteShell';
+import { groupByKey, groupForSolution } from '@/data/capability-groups';
+import { STAGES, STAGE_LAYOUT, byId, type StageEntry } from '@/data/retailos-data';
+
+type QuickView = {
+  id: string;
+  name: string;
+  category?: string;
+  summary: string;
+  outcome: string;
+  covers: string[];
+  group: string | null;
+  href: string;
+};
+
+/** Compact summary popup. Deliberately lighter than the capabilities drawer. */
+function QuickViewModal({ item, stageLabel, onClose }: { item: QuickView; stageLabel: string; onClose: () => void }) {
+  const openRequest = useRequest();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  const label = 'font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)]';
+  return createPortal(
+    <div
+      className="backdrop-fade fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.name}
+        onClick={(e) => e.stopPropagation()}
+        className="float-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl p-6 sm:rounded-3xl sm:p-8"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-semibold text-[#1756d7]">
+              {stageLabel}
+              {item.category ? ` · ${item.category}` : ''}
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--ink)]">
+              {item.name}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="pill-elevated flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--ink)] hover:text-[var(--accent-cyan)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <p className="mt-4 text-[15px] leading-relaxed text-[var(--sub)]">{item.summary}</p>
+
+        <div className="surface-well mt-5 rounded-2xl p-4">
+          <span className={label}>Business outcome</span>
+          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink)]">{item.outcome}</p>
+        </div>
+
+        {item.covers.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {item.covers.map((c) => (
+              <li
+                key={c}
+                className="pill-elevated inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[var(--sub)]"
+              >
+                <Check className="h-3.5 w-3.5 shrink-0 text-[var(--accent-cyan)]" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              openRequest(item.group, 'general');
+            }}
+            className="btn-moar-gold justify-center"
+          >
+            <span>Contact us</span>
+            <span className="btn-moar-gold-disc">
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </button>
+          <Link
+            href={item.href}
+            className="text-[13px] font-semibold text-[var(--accent-cyan)] hover:underline"
+          >
+            See full details →
+          </Link>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
 
 /** The nine-stage retail lifecycle. Click or hover a stage to see what it covers. */
 export default function StageExplorer() {
   const [active, setActive] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [quick, setQuick] = useState<QuickView | null>(null);
   const stage = STAGES[active];
-  const solutions = SOL.filter((s) => s.stages.includes(stage.key));
+  const layout = STAGE_LAYOUT[stage.key];
+  const resolve = (e: StageEntry): (QuickView & { name: string }) | null => {
+    if (e.group) {
+      const g = groupByKey(e.id);
+      if (!g) return null;
+      return {
+        id: e.id,
+        name: e.category ?? g.title,
+        category: undefined,
+        summary: g.sentence,
+        outcome: g.outcome,
+        covers: g.includes,
+        group: g.key,
+        href: `/capabilities?from=home#${g.key}`,
+      };
+    }
+    const sol = byId(e.id);
+    if (!sol) return null;
+    return {
+      id: sol.id,
+      name: sol.name,
+      category: e.category,
+      summary: sol.capability,
+      outcome: sol.outcome,
+      covers: [...(layout.capabilities?.[sol.id] ?? []), ...sol.caps].slice(0, 5),
+      group: groupForSolution(sol.id)?.key ?? null,
+      href: `/capabilities?from=home#${sol.id}`,
+    };
+  };
+  const mainItems = layout.main.map(resolve).filter((x): x is NonNullable<typeof x> => !!x);
+  const supportingItems = (layout.supporting ?? []).map(resolve).filter((x): x is NonNullable<typeof x> => !!x);
+  const count = mainItems.length + supportingItems.length;
 
   const touchStartX = useRef<number | null>(null);
 
@@ -266,42 +406,86 @@ export default function StageExplorer() {
           <div className="min-w-0 lg:col-span-7">
             <div className="flex items-center justify-between gap-2 pb-3">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)] sm:text-xs">
-                {solutions.length} solutions at this stage
+                {count} {count === 1 ? 'solution' : 'solutions'} at this stage
               </p>
               <Link
                 href="/capabilities"
                 className="shrink-0 whitespace-nowrap text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
               >
-                View all 26 →
+                View all 25 →
               </Link>
             </div>
             <ul className="space-y-2.5">
-              {solutions.map((s) => {
-                const g = groupForSolution(s.id);
-                return (
-                  <li key={s.id}>
-                    <Link
-                      href={`/capabilities#${s.id}`}
-                      className="row-elevated group flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 sm:gap-4"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-display text-[14.5px] font-semibold leading-snug text-[var(--ink)] transition group-hover:text-[var(--accent-cyan)] sm:truncate sm:text-[15px]">
-                          {s.name}
-                        </span>
+              {mainItems.map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => setQuick(s)}
+                    className="row-elevated group flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left sm:gap-4"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[14.5px] font-semibold leading-snug text-[var(--ink)] transition group-hover:text-[var(--accent-cyan)] sm:truncate sm:text-[15px]">
+                        {s.name}
+                      </span>
+                      {s.category && (
                         <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--mut)]">
-                          <span>{g?.title}</span>
+                          <span>{s.category}</span>
                         </span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-3">
-                        <span className="pill-elevated flex h-8 w-8 items-center justify-center rounded-full text-[var(--mut)] transition-all duration-200 group-hover:bg-[#1756d7] group-hover:text-white">
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      )}
+                      {layout.capabilities?.[s.id] && (
+                        <span className="mt-1.5 block text-xs leading-snug text-[var(--sub)]">
+                          Supporting capability: {layout.capabilities[s.id].join(', ')}
                         </span>
+                      )}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-3">
+                      <span className="pill-elevated flex h-8 w-8 items-center justify-center rounded-full text-[var(--mut)] transition-all duration-200 group-hover:bg-[#1756d7] group-hover:text-white">
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
-                    </Link>
-                  </li>
-                );
-              })}
+                    </span>
+                  </button>
+                </li>
+              ))}
             </ul>
+            {supportingItems.length > 0 && (
+              <>
+                <p className="pb-3 pt-6 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)] sm:text-xs">
+                  Supporting accelerators
+                </p>
+                <ul className="space-y-2.5">
+              {supportingItems.map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => setQuick(s)}
+                    className="row-elevated group flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left sm:gap-4"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[14.5px] font-semibold leading-snug text-[var(--ink)] transition group-hover:text-[var(--accent-cyan)] sm:truncate sm:text-[15px]">
+                        {s.name}
+                      </span>
+                      {s.category && (
+                        <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--mut)]">
+                          <span>{s.category}</span>
+                        </span>
+                      )}
+                      {layout.capabilities?.[s.id] && (
+                        <span className="mt-1.5 block text-xs leading-snug text-[var(--sub)]">
+                          Supporting capability: {layout.capabilities[s.id].join(', ')}
+                        </span>
+                      )}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-3">
+                      <span className="pill-elevated flex h-8 w-8 items-center justify-center rounded-full text-[var(--mut)] transition-all duration-200 group-hover:bg-[#1756d7] group-hover:text-white">
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+                </ul>
+              </>
+            )}
           </div>
         </div>
 
@@ -334,6 +518,7 @@ export default function StageExplorer() {
           )}
         </div>
       </div>
+      {quick && <QuickViewModal item={quick} stageLabel={`Stage ${stage.num} · ${stage.label}`} onClose={() => setQuick(null)} />}
     </div>
   );
 }

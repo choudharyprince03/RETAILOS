@@ -111,7 +111,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       'Channel-ready crops and formats',
       'Brand-rule review',
     ],
-    solutionIds: ['ai_product_imagery', 'catalog_ai', 'ar_tryon', 'immersive_px'],
+    solutionIds: ['ai_product_imagery', 'ar_tryon', 'immersive_px'],
   },
   {
     key: 'ai-assisted-selling',

@@ -139,35 +139,35 @@ export const STAGES: { key: StageKey; num: string; label: string; context: strin
     key: 'discover',
     num: '01',
     label: 'Discover',
-    context: 'Market scanning, catchment scoring, competitor mapping, and early customer sentiment signals.',
+    context: 'Market scanning, catchment scoring, competitor mapping and location-demand assessment.',
     operatorQuestion: 'Where is demand emerging and which micro-markets or categories should we enter next?',
   },
   {
     key: 'plan',
     num: '02',
     label: 'Plan',
-    context: 'Assortment architecture, space & planogram planning, signal-fused demand forecasting, and site planning.',
-    operatorQuestion: 'What should we buy, how much should we allocate, and how should space be structured?',
+    context: 'Assortment planning across stores, e-commerce and marketplace channels, demand forecasting, and space and planogram planning for physical stores.',
+    operatorQuestion: 'What should we range, how much demand should we plan for, and how should store space be structured?',
   },
   {
     key: 'source',
     num: '03',
     label: 'Source',
-    context: 'End-to-end product lifecycle coordination, sampling oversight, vendor onboarding, SLAs, and QC.',
+    context: 'Product lifecycle coordination, sampling oversight, vendor onboarding, SLAs and quality control.',
     operatorQuestion: 'How do we move from design brief to delivered goods in 22 predictable weeks?',
   },
   {
     key: 'merchandise',
     num: '04',
     label: 'Merchandise',
-    context: 'Line architecture, localized store-SKU pricing, promotion depth, and shelf planogram execution.',
+    context: 'Localized pricing and promotion planning, with planogram-led presentation in physical stores.',
     operatorQuestion: 'How do we price, promote, and present ranges to maximize full-price sell-through?',
   },
   {
     key: 'catalog',
     num: '05',
     label: 'Catalog',
-    context: 'AI product imagery, catalog intelligence, PDP SEO enrichment, digital asset QA, and compliance.',
+    context: 'Catalogue intelligence and AI product imagery, with product data enrichment, content checks and image quality review as supporting capabilities.',
     operatorQuestion: 'How do we turn raw supplier inputs into compliant, high-converting product pages in days?',
   },
   {
@@ -181,24 +181,93 @@ export const STAGES: { key: StageKey; num: string; label: string; context: strin
     key: 'store',
     num: '07',
     label: 'Store',
-    context: 'Store observability, daily manager action feeds, live aisle KPIs, planogram compliance, and demand-based staffing.',
-    operatorQuestion: 'What is the single prioritized action list for each store manager on today’s shift?',
+    context: 'Implementing agreed product-placement plans, store-reset instructions and replenishment priorities.',
+    operatorQuestion: 'How do we turn agreed space plans into store-reset instructions and replenishment priorities?',
   },
   {
     key: 'customer',
     num: '08',
     label: 'Customer',
-    context: 'AR virtual try-on, 3D immersive product experiences, conversational shopping assistance, and review mining.',
+    context: 'AI avatar-hosted social selling, supported by AI product imagery.',
     operatorQuestion: 'How do we help shoppers visualize products, decide with confidence, and convert?',
   },
   {
     key: 'returns',
     num: '09',
     label: 'Returns',
-    context: 'Return root-cause detection by SKU, size/fit, and channel to protect margin and feed back into PDP & sizing.',
-    operatorQuestion: 'Why are specific SKUs coming back, and what upstream fix stops the margin leak?',
+    context: 'Analysis of return reasons by product, size/fit and channel to identify opportunities to improve product information, sizing and operations.',
+    operatorQuestion: 'Why are specific products coming back, and what can we improve in product information, sizing and operations?',
   },
 ];
+
+/** What each lifecycle stage shows. `category` overrides the subtitle under a card for that stage. */
+export interface StageEntry {
+  /** Solution id, or a capability-group key when `group` is true. */
+  id: string;
+  category?: string;
+  group?: boolean;
+}
+export interface StageLayout {
+  main: StageEntry[];
+  supporting?: StageEntry[];
+  /** Supporting capabilities shown as text, attached to a main card by id. */
+  capabilities?: Record<string, string[]>;
+}
+
+export const STAGE_LAYOUT: Record<StageKey, StageLayout> = {
+  discover: {
+    main: [{ id: 'geo_intel' }, { id: 'catchment' }, { id: 'competitor_map' }].map((e) => ({
+      ...e,
+      category: 'Location Intelligence',
+    })),
+  },
+  plan: {
+    main: [
+      { id: 'assortment', category: 'Merchandising & Planning' },
+      { id: 'demand_intel', category: 'Merchandising & Planning' },
+      { id: 'space_planning', category: 'Store & Space Planning' },
+    ],
+  },
+  source: {
+    main: [
+      { id: 'plm', category: 'Product Lifecycle & Vendor Operations' },
+      { id: 'vendor_collab', category: 'Product Lifecycle & Vendor Operations' },
+    ],
+  },
+  merchandise: {
+    main: [
+      { id: 'pricing_promo', category: 'Merchandising & Planning' },
+      { id: 'space_planning', category: 'Store & Space Planning' },
+    ],
+  },
+  catalog: {
+    main: [
+      { id: 'ai_catalog_intel', category: 'Catalogue Intelligence' },
+      { id: 'ai_product_imagery', category: 'AI Product Imagery' },
+    ],
+    capabilities: {
+      ai_catalog_intel: ['Product Data & Page Enrichment & Product Content Checks'],
+      ai_product_imagery: ['Image Quality & Brand Review'],
+    },
+  },
+  marketplace: {
+    main: [{ id: 'marketplace_ops', category: 'Marketplace Operations' }],
+    supporting: [
+      { id: 'ai_catalog_intel', category: 'Catalogue Intelligence' },
+      { id: 'ai_product_imagery', category: 'AI Product Imagery' },
+    ],
+  },
+  store: {
+    main: [{ id: 'space_planning', category: 'Store & Space Planning' }],
+  },
+  customer: {
+    main: [{ id: 'ai-assisted-selling', category: 'AI Avatar for Social Selling', group: true }],
+    supporting: [{ id: 'ai_product_imagery', category: 'AI Product Imagery' }],
+  },
+  returns: {
+    main: [{ id: 'returns_intel', category: 'Returns & Customer Insights' }],
+  },
+};
 
 export const ROLES: [RoleKey, string][] = [
   ['ceo', 'CEO'],
@@ -211,17 +280,16 @@ export const ROLES: [RoleKey, string][] = [
 ];
 
 export const ROLE_RECS: Record<RoleKey, string[]> = {
-  ceo: ['catchment', 'pricing_promo', 'demand_intel', 'store_obs', 'catalog_ai', 'geo_intel'],
-  cdo: ['catalog_ai', 'ai_catalog_intel', 'ai_product_imagery', 'copilot', 'knowledge_agent', 'ar_tryon', 'store_obs'],
-  cmo: ['assortment', 'space_planning', 'pricing_promo', 'demand_intel', 'catalog_ai', 'review_sentiment'],
-  ecom: ['catalog_ai', 'ai_product_imagery', 'ai_catalog_intel', 'pdp', 'marketplace_ops', 'ar_tryon', 'shopping_assistant'],
-  marketplace: ['marketplace_ops', 'pdp', 'ai_catalog_intel', 'asset_qa', 'catalog_ai', 'content_compliance'],
+  ceo: ['catchment', 'pricing_promo', 'demand_intel', 'store_obs', 'ai_product_imagery', 'geo_intel'],
+  cdo: ['ai_product_imagery', 'ai_catalog_intel', 'copilot', 'knowledge_agent', 'ar_tryon', 'store_obs'],
+  cmo: ['assortment', 'space_planning', 'pricing_promo', 'demand_intel', 'ai_product_imagery', 'review_sentiment'],
+  ecom: ['ai_product_imagery', 'ai_catalog_intel', 'pdp', 'marketplace_ops', 'ar_tryon', 'shopping_assistant'],
+  marketplace: ['marketplace_ops', 'pdp', 'ai_catalog_intel', 'asset_qa', 'ai_product_imagery', 'content_compliance'],
   ops: ['plm', 'vendor_collab', 'space_planning', 'store_obs', 'store_perf', 'workforce', 'returns_intel'],
   marketing: ['ai_product_imagery', 'ar_tryon', 'immersive_px', 'review_sentiment', 'pricing_promo', 'shopping_assistant'],
 };
 
 export const EXP: Record<string, string> = {
-  catalog_ai: 'Guided Walkthrough',
   pdp: 'Guided Walkthrough',
   marketplace_ops: 'Pilot Ready',
   asset_qa: 'Guided Walkthrough',
@@ -251,7 +319,6 @@ export const EXP: Record<string, string> = {
 };
 
 export const HEAD: Record<string, string> = {
-  catalog_ai: 'Cut product-content cost by up to 90%',
   pdp: 'Product pages that rank and convert',
   marketplace_ops: 'Go live across marketplaces, faster',
   asset_qa: 'Every image on-brand and compliant',
@@ -280,10 +347,9 @@ export const HEAD: Record<string, string> = {
   ai_product_imagery: 'Studio-grade lifestyle imagery from one flat packshot',
 };
 
-export const ILLUS_FORCE = new Set(['catalog_ai', 'ai_product_imagery', 'space_planning', 'ai_catalog_intel']);
+export const ILLUS_FORCE = new Set(['ai_product_imagery', 'space_planning', 'ai_catalog_intel']);
 
 export const PROOF_CASE: Record<string, ProofKey> = {
-  catalog_ai: 'moar',
   plm: 'moar',
   pricing_promo: 'partner',
   store_obs: 'partner',
@@ -296,7 +362,6 @@ export const PROOF_CASE: Record<string, ProofKey> = {
 };
 
 export const CASE_QUAL = new Set([
-  'catalog_ai',
   'pricing_promo',
   'store_obs',
   'catchment',
@@ -365,7 +430,7 @@ export const VISUAL_SCENARIOS: Record<string, BeforeAfterScenario[]> = {
         { label: 'Cost / SKU', value: '$185', status: 'bad' },
         { label: 'Channel Formats', value: '1 (1:1 only)', status: 'warn' },
       ],
-      afterTitle: 'MOAR Catalog AI Studio Output',
+      afterTitle: 'MOAR AI Product Imagery Output',
       afterSubtitle: 'On-model editorial, lifestyle scene, 4 channel crops, and SEO copy from 1 input',
       afterPoints: [
         'Generated & human-QA reviewed in under 48 hours across 4 aspect ratios',
@@ -600,41 +665,6 @@ export const VISUAL_SCENARIOS: Record<string, BeforeAfterScenario[]> = {
 /* Base 23 Capabilities from the attached HTML prototype + 3 Phase 1 PRD Additions = 26 Total */
 const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
   {
-    id: 'catalog_ai',
-    name: 'Catalog AI Studio',
-    domain: 'content',
-    badge: 'available',
-    stages: ['catalog'],
-    outcomes: ['speed', 'cost'],
-    ai: true,
-    source: 'moar',
-    time: 'Weeks',
-    tech: ['Computer Vision', 'GenAI'],
-    demo: 'catalog_ai',
-    related: ['pdp', 'ai_product_imagery', 'asset_qa', 'marketplace_ops', 'store_perf'],
-    challenge: 'Consistent catalogue and partner content at scale.',
-    capability: 'AI imagery, video and listing copy from one studio shot.',
-    outcome: '~90% lower content cost, days not weeks.',
-    caps: ['On-model imagery', 'Product video', 'AI SEO copy', 'Channel formats'],
-    priorityShowcase: true,
-    visualScenarios: VISUAL_SCENARIOS.catalog_ai,
-    cs: {
-      source: 'MOAR delivery',
-      industry: 'Fashion & apparel',
-      problem: 'Studio shoots are slow and costly across thousands of SKUs.',
-      solution: 'One studio photo becomes model-worn imagery, video and listing copy, reviewed before publish.',
-      outcome: 'Content produced in days, at a fraction of studio cost.',
-      timeline: 'Weeks to first output',
-      tech: ['Computer Vision', 'GenAI', 'Auto-retouch'],
-      impact: [
-        ['~90%', 'Lower content cost'],
-        ['70%', 'Faster onboarding'],
-        ['4', 'Channel formats'],
-        ['1', 'Visual standard'],
-      ],
-    },
-  },
-  {
     id: 'pdp',
     name: 'PDP Enrichment',
     domain: 'content',
@@ -646,7 +676,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     time: 'Weeks',
     tech: ['GenAI', 'Taxonomy AI'],
     demo: 'catalog',
-    related: ['catalog_ai', 'ai_catalog_intel', 'asset_qa', 'marketplace_ops'],
+    related: ['ai_product_imagery', 'ai_catalog_intel', 'asset_qa', 'marketplace_ops'],
     challenge: 'Thin product pages that neither rank nor convert.',
     capability: 'Enriches pages with SEO copy, taxonomy and a QA score.',
     outcome: 'Listing-ready content in seconds.',
@@ -655,7 +685,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
   },
   {
     id: 'marketplace_ops',
-    name: 'Marketplace Operations Hub',
+    name: 'Marketplace Operations',
     domain: 'marketplace',
     badge: 'pilot',
     stages: ['marketplace'],
@@ -664,7 +694,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     source: 'moar',
     time: '4–8 weeks',
     tech: ['Marketplace APIs'],
-    related: ['catalog_ai', 'pdp', 'asset_qa'],
+    related: ['ai_product_imagery', 'pdp', 'asset_qa'],
     challenge: 'Manual item setup and listing defects across channels.',
     capability: 'Bulk item creation, publishing and optimisation for Amazon, Shopify and DTC.',
     outcome: 'Faster go-live, fewer defects.',
@@ -681,7 +711,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     source: 'moar',
     time: 'Weeks',
     tech: ['Computer Vision'],
-    related: ['catalog_ai', 'pdp', 'content_compliance'],
+    related: ['ai_product_imagery', 'pdp', 'content_compliance'],
     challenge: 'Off-brand images slipping into live catalogues.',
     capability: 'Automated image and content QA against brand and channel rules.',
     outcome: 'One visual standard, fewer takedowns.',
@@ -883,9 +913,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     tech: ['ML'],
     related: ['review_sentiment', 'ar_tryon'],
     challenge: 'Returns eroding margin with no root cause.',
-    capability: 'Detects return drivers by product, size and channel.',
+    capability: 'Analysis of return reasons by product, size/fit and channel to identify opportunities to improve product information, sizing and operations.',
     outcome: 'Lower returns, protected margin.',
-    caps: ['Driver detection', 'Size & fit signals', 'Channel analysis', 'Prevention'],
+    caps: ['Return-reason analysis', 'Size & fit signals', 'Channel analysis', 'Product information feedback'],
   },
   {
     id: 'ar_tryon',
@@ -1115,7 +1145,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
   /* --- 3 Requested Phase 1 Scope Additions (bringing 23 Prototype -> 26 Total) --- */
   {
     id: 'ai_catalog_intel',
-    name: 'AI Catalog Intelligence',
+    name: 'Catalogue Intelligence',
     domain: 'content',
     badge: 'available',
     stages: ['catalog', 'marketplace'],
@@ -1125,7 +1155,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     time: 'Weeks',
     tech: ['Vision-Language Models', 'Taxonomy AI', 'Automated QA'],
     demo: 'catalog_intel',
-    related: ['pdp', 'catalog_ai', 'asset_qa', 'marketplace_ops'],
+    related: ['pdp', 'ai_product_imagery', 'asset_qa', 'marketplace_ops'],
     challenge: 'Supplier spreadsheets arrive with missing attributes, inconsistent sizing, and unsearchable copy.',
     capability: 'Extracts 20+ structured attributes from product images and raw text, maps taxonomy, and generates channel-ready SEO copy.',
     outcome: 'Illustrative: 95%+ attribute completeness and 10× faster catalog readiness.',
@@ -1138,7 +1168,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
       source: 'MOAR delivery',
       industry: 'Multi-category retail & marketplaces',
       problem: 'Merchants spent weeks manually normalizing supplier spreadsheets and tagging attributes before SKUs could go live.',
-      solution: 'AI Catalog Intelligence inspects product photos and raw vendor rows to populate mandatory attributes, SEO titles, and QA scores.',
+      solution: 'Catalogue Intelligence inspects product photos and raw vendor rows to populate mandatory attributes, SEO titles, and QA scores.',
       outcome: 'Catalog backlogs cleared in days with higher search impressions and fewer marketplace rejections.',
       timeline: '2–4 weeks to pilot on first category',
       tech: ['Vision-Language Models', 'Taxonomy AI', 'Schema validation'],
@@ -1199,11 +1229,11 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     time: 'Weeks',
     tech: ['Generative Diffusion', 'Garment & Geometry Lock', 'Auto-Retouch'],
     demo: 'product_imagery',
-    related: ['catalog_ai', 'asset_qa', 'pdp', 'ar_tryon'],
+    related: ['asset_qa', 'pdp', 'ar_tryon'],
     challenge: 'Physical studio photography cannot keep pace with seasonal drops, regional models, and multi-channel aspect ratios.',
     capability: 'Transforms a single packshot or mannequin photo into on-model, lifestyle, and multi-angle imagery with strict product fidelity.',
     outcome: 'Illustrative: ~90% lower per-SKU shoot cost and 48-hour visual turnaround.',
-    caps: ['Packshot-to-model generation', 'Lifestyle scene placement', 'Multi-ratio channel crops', 'Human-in-the-loop brand QA'],
+    caps: ['Packshot-to-model generation', 'Lifestyle scene placement', 'Product video', 'Multi-ratio channel crops', 'Human-in-the-loop brand QA'],
     prdAddition: true,
     priorityShowcase: true,
     visualScenarios: VISUAL_SCENARIOS.catalog_ai,

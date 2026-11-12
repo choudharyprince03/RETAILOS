@@ -28,37 +28,6 @@ const DEMO_ATTRIBUTES = [
   ['Care', 'Machine wash cold'],
 ] as const;
 
-const STEPS = [
-  {
-    num: '01',
-    title: 'Assess',
-    dur: '1–3 weeks',
-    desc: 'Map the gaps and pick the one workflow worth proving first.',
-    gets: ['A ranked list of opportunities', 'Baseline metrics for the chosen workflow', 'A scoped pilot plan'],
-  },
-  {
-    num: '02',
-    title: 'Pilot',
-    dur: '4–8 weeks',
-    desc: 'Run it on live SKUs against targets we agree up front.',
-    gets: ['Live results on your own data', 'A verified return readout', 'A go or no-go decision'],
-  },
-  {
-    num: '03',
-    title: 'Scale',
-    dur: 'A quarter',
-    desc: 'Roll out across categories, regions and stores.',
-    gets: ['A phased rollout plan', 'Trained teams in each region', 'Reporting your leadership can read'],
-  },
-  {
-    num: '04',
-    title: 'Run',
-    dur: 'Ongoing',
-    desc: 'Operate it together under agreed service levels, or hand it to your team.',
-    gets: ['Agreed service levels', 'Specialists working beside your team', 'A clear path to run it in-house'],
-  },
-] as const;
-
 const SOURCES = [
   { label: 'ERP', icon: Database },
   { label: 'PIM', icon: Layers },
@@ -257,48 +226,6 @@ function HowItWorks() {
             <CatalogueDemo />
           </div>
         </ScrollReveal>
-      </section>
-
-      {/* Engagement steps */}
-      <section aria-label="Engagement steps" className="mt-20 sm:mt-32">
-        <ScrollReveal>
-          <SectionTitle title="How we work with you" />
-        </ScrollReveal>
-        <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((st, i) => (
-            <li key={st.num} className="h-full">
-              <ScrollReveal delayMs={i * 90} variant="up" className="h-full">
-                <div className="card-elevated lift flex h-full flex-col rounded-2xl p-6 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1756d7] font-mono text-xs font-bold text-white shadow-[0_6px_14px_-3px_rgba(23,86,215,0.45)]">
-                      {st.num}
-                    </span>
-                    <span className="pill-elevated rounded-full px-3 py-1 text-[11px] font-semibold text-[var(--mut)]">
-                      {st.dur}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-semibold text-[var(--ink)]">
-                    {st.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--sub)]">{st.desc}</p>
-                  <div className="surface-well mt-auto rounded-2xl p-4 mt-5">
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--mut)]">
-                      You get
-                    </p>
-                    <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--sub)]">
-                      {st.gets.map((g) => (
-                        <li key={g} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                          <span>{g}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* Existing systems */}

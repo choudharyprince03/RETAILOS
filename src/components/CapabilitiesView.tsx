@@ -28,9 +28,11 @@ import {
 function SolutionDrawer({
   solution,
   onClose,
+  fromHome,
 }: {
   solution: Solution;
   onClose: () => void;
+  fromHome?: boolean;
 }) {
   const openRequest = useRequest();
   const group = groupForSolution(solution.id);
@@ -68,6 +70,16 @@ function SolutionDrawer({
               {group?.title}
             </span>
           </div>
+          <div className="flex shrink-0 items-center gap-3">
+          {fromHome && (
+            <Link
+              href="/#lifecycle"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-cyan)] hover:underline"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              Back to home
+            </Link>
+          )}
           <button
             type="button"
             onClick={onClose}
@@ -76,6 +88,7 @@ function SolutionDrawer({
           >
             <X className="h-4 w-4" />
           </button>
+          </div>
         </div>
 
         <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-[var(--ink)]">
@@ -266,6 +279,10 @@ function Capabilities() {
   const [activeGroup, setActiveGroup] = useState<string>(CAPABILITY_GROUPS[0].key);
   const [openId, setOpenId] = useState<string | null>(null);
   const [groupPickerOpen, setGroupPickerOpen] = useState(false);
+  const [fromHome, setFromHome] = useState(false);
+  useEffect(() => {
+    setFromHome(new URLSearchParams(window.location.search).get('from') === 'home');
+  }, []);
 
   const filtered = useMemo(
     () => SOL.filter((s) => !stage || s.stages.includes(stage)),
@@ -435,7 +452,7 @@ function Capabilities() {
               className="hero-in font-display text-4xl font-bold leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl"
               style={{ ['--d' as string]: '0ms' }}
             >
-              26 capabilities across five retail solution areas.
+              25 capabilities across five retail solution areas.
             </h1>
             <p
               className="hero-in mt-4 text-base text-[var(--sub)] sm:text-lg"
@@ -608,7 +625,7 @@ function Capabilities() {
                     Need a tailored workflow or live pilot?
                   </h3>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
-                    Test any of these 26 capabilities on your own SKU data in 4–8 weeks with zero upfront risk.
+                    Test any of these 25 capabilities on your own SKU data in 4–8 weeks with zero upfront risk.
                   </p>
                 </div>
                 <Link
@@ -628,7 +645,7 @@ function Capabilities() {
         </div>
       </div>
 
-      {openSolution && <SolutionDrawer solution={openSolution} onClose={closeDrawer} />}
+      {openSolution && <SolutionDrawer solution={openSolution} onClose={closeDrawer} fromHome={fromHome} />}
     </div>
   );
 }

@@ -15,54 +15,38 @@ const STEPS = [
   {
     num: '01',
     title: 'Assess',
-    dur: '1–3 weeks',
+    dur: 'Indicative: 1–3 weeks',
     desc: 'Map the gaps and pick the one workflow worth proving first.',
-    gets: [
-      'A ranked list of opportunities',
-      'Baseline metrics for the chosen workflow',
-      'A scoped pilot plan',
-    ],
+    gets: ['Agreed problem statement and pilot scope', 'Baseline measures and success criteria', 'Data, access and business-rule readiness'],
   },
   {
     num: '02',
     title: 'Pilot',
-    dur: '4–8 weeks',
+    dur: 'Indicative: 4–8 weeks',
     desc: 'Run it on live SKUs against targets we agree up front.',
-    gets: [
-      'Live results on your own data',
-      'A verified return readout',
-      'A go or no-go decision',
-    ],
+    gets: ['Working output using approved client data', 'Specialist-reviewed results against agreed measures', 'Evidence-based decision on scale-up'],
   },
   {
     num: '03',
     title: 'Scale',
-    dur: 'A quarter',
+    dur: 'Indicative: a quarter',
     desc: 'Roll out across categories, regions and stores.',
-    gets: [
-      'A phased rollout plan',
-      'Trained teams in each region',
-      'Reporting your leadership can read',
-    ],
+    gets: ['Phased rollout across agreed stores, categories or markets', 'Configured rules, quality controls and governance', 'Leadership reporting and handover plan'],
   },
   {
     num: '04',
     title: 'Run',
     dur: 'Ongoing',
     desc: 'Operate it together under agreed service levels, or hand it to your team.',
-    gets: [
-      'Agreed service levels',
-      'Specialists working beside your team',
-      'A clear path to run it in-house',
-    ],
+    gets: ['Agreed operating and support model', 'Ongoing processing, quality control and issue resolution', 'Continued MOAR support or transition to the client team'],
   },
 ] as const;
 
 const PILOT_STEPS = [
-  { wk: 'Weeks 1–2', title: 'Audit', desc: 'Map data gaps and lock the baseline metrics.' },
-  { wk: 'Weeks 3–4', title: 'Calibrate', desc: 'Tune the AI to your brand and category rules.' },
-  { wk: 'Weeks 5–6', title: 'Execute', desc: 'Run live workflows with MOAR specialists.' },
-  { wk: 'Weeks 7–8', title: 'Readout', desc: 'Verify the return and plan the rollout.' },
+  { wk: 'Indicative: weeks 1–2', title: 'Audit', desc: 'Map data gaps and lock the baseline metrics.' },
+  { wk: 'Indicative: weeks 3–4', title: 'Calibrate', desc: 'Tune the AI to your brand and category rules.' },
+  { wk: 'Indicative: weeks 5–6', title: 'Execute', desc: 'Run live workflows with MOAR specialists.' },
+  { wk: 'Indicative: weeks 7–8', title: 'Readout', desc: 'Verify the return and plan the rollout.' },
 ] as const;
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-8';
@@ -136,7 +120,7 @@ function Home() {
                 {[
                   '4–8 week live pilots',
                   'Existing systems staying in place',
-                  '26 capabilities across five retail solution areas',
+                  '25 capabilities across five retail solution areas',
                 ].map((item) => (
                   <li
                     key={item}
