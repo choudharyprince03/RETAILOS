@@ -4,5 +4,6 @@
   "/api/lead/route": "app/api/lead/route.js",
   "/page": "app/page.js",
   "/how-it-works/page": "app/how-it-works/page.js",
-  "/capabilities/page": "app/capabilities/page.js"
+  "/capabilities/page": "app/capabilities/page.js",
+  "/contact/page": "app/contact/page.js"
 }

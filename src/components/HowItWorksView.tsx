@@ -14,6 +14,7 @@ import {
   Sparkles,
   Layers,
 } from 'lucide-react';
+import Image from 'next/image';
 import SiteShell, { useRequest } from './SiteShell';
 import ScrollReveal from './ScrollReveal';
 
@@ -91,17 +92,27 @@ function CatalogueDemo() {
           <div className="text-xs font-semibold text-[var(--mut)]">
             What the supplier sends
           </div>
-          <div className="pill-elevated mt-3 rounded-xl p-4 font-mono text-[12px] leading-relaxed text-[var(--sub)]">
-            SKU-48213
-            <br />
-            Mens shirt lt blue lnn mix
-            <br />
-            L/S rlxd, roll tab
-            <br />
-            wash cold
+          <div className="pill-elevated mt-3 flex items-start gap-4 rounded-xl p-4 font-mono text-[12px] leading-relaxed text-[var(--sub)]">
+            <Image
+              src="/images/shirt-packshot.jpg"
+              alt="Supplier photo of a sky blue shirt"
+              width={72}
+              height={96}
+              sizes="72px"
+              className="h-24 w-[72px] shrink-0 rounded-lg object-cover object-[50%_30%]"
+            />
+            <div>
+              SKU-48213
+              <br />
+              Mens shirt lt blue lnn mix
+              <br />
+              L/S rlxd, roll tab
+              <br />
+              wash cold
+            </div>
           </div>
           <p className="mt-3 text-xs text-[var(--mut)]">
-            One row, four fields, no taxonomy.
+            One photo, one row, no taxonomy.
           </p>
         </div>
 

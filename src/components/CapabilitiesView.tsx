@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { ArrowRight, Check, X, ChevronLeft, ChevronRight, ChevronDown, Layers } from 'lucide-react';
 import SiteShell, { useRequest } from './SiteShell';
-import CapabilityVisual from './CapabilityVisual';
+import CapabilityMedia from './CapabilityMedia';
 import ScrollReveal from './ScrollReveal';
 import {
   CAPABILITY_GROUPS,
@@ -213,8 +213,8 @@ function GroupSection({
 
         <div className="flex flex-col gap-4 lg:col-span-5">
           <ScrollReveal variant="zoom" delayMs={100} parallaxY={-10}>
-            <div className="card-elevated loop-host rounded-3xl p-5">
-              <CapabilityVisual group={group.key} />
+            <div className="card-elevated rounded-3xl p-3 sm:p-4">
+              <CapabilityMedia group={group.key} />
             </div>
           </ScrollReveal>
 

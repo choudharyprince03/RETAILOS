@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 145701,
+      "htmlSize": 80534,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -33,7 +33,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 9118,
+      "htmlSize": 9096,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -62,7 +62,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 8654,
+      "htmlSize": 10166,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -90,7 +90,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 8768,
+      "htmlSize": 103734,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -114,11 +114,39 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/contact": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 9806,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/contact",
+      "dataRoute": "/contact.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/how-it-works": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 53018,
+      "htmlSize": 34734,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -146,8 +174,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "a1e77d83718cea94be9d7f14216979c4",
-    "previewModeSigningKey": "7e3211daa66f08d6ac29b036a33dd8c5e7603c1b6f9eecda78d9a39dab9a5d94",
-    "previewModeEncryptionKey": "2215653b203b146befa5c27aafe6030df05732f9095107725f54d3b6fe96d7c0"
+    "previewModeId": "af072129010dd28656384bab364f67a1",
+    "previewModeSigningKey": "2c003df5a298481b595ee40ebbd3248d739583609e3e9366e7e0c50d7e4dfc62",
+    "previewModeEncryptionKey": "bea4b81aca71c0896982d45c6c3b66f21ab9695c625c2625c27b227cdc2f6281"
   }
 }

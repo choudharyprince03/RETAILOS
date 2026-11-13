@@ -4,5 +4,6 @@
   "/api/lead/route": "/api/lead",
   "/page": "/",
   "/how-it-works/page": "/how-it-works",
-  "/capabilities/page": "/capabilities"
+  "/capabilities/page": "/capabilities",
+  "/contact/page": "/contact"
 }

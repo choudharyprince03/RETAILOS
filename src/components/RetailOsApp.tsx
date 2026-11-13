@@ -9,6 +9,7 @@ import StageExplorer from './StageExplorer';
 import ProofStats from './ProofStats';
 import LiquidHeading from './LiquidHeading';
 import ScrollReveal from './ScrollReveal';
+import { groupByKey, type GroupKey } from '@/data/capability-groups';
 import { HeroDoodles, HowItWorksDoodles, LifecycleDoodles } from './HomeDoodles';
 
 const STEPS = [
@@ -48,6 +49,14 @@ const PILOT_STEPS = [
   { wk: 'Indicative: weeks 5–6', title: 'Execute', desc: 'Run live workflows with MOAR specialists.' },
   { wk: 'Indicative: weeks 7–8', title: 'Readout', desc: 'Verify the return and plan the rollout.' },
 ] as const;
+
+const TILES: { key: GroupKey; src: string; alt: string; pos: string; span: string }[] = [
+  { key: 'store-space-planning', src: '/images/grocery-after.jpg', alt: 'A bright grocery store with full shelves and chilled cabinets', pos: '50% 60%', span: 'lg:col-span-7' },
+  { key: 'location-intelligence', src: '/images/aerial-highway-site.jpg', alt: 'Aerial view of a retail site beside a motorway junction', pos: '60% 70%', span: 'lg:col-span-5' },
+  { key: 'catalogue-intelligence', src: '/images/shirt-packshot.jpg', alt: 'Packshot of a sky blue Oxford shirt', pos: '50% 30%', span: 'lg:col-span-4' },
+  { key: 'ai-product-imagery', src: '/images/shirt-model-outdoor.jpg', alt: 'Model wearing a sky blue Oxford shirt in a sunlit courtyard', pos: '35% 30%', span: 'lg:col-span-4' },
+  { key: 'ai-assisted-selling', src: '/images/live-facebook.jpg', alt: 'An AI avatar presenting an Oxford shirt in a live video', pos: '28% 50%', span: 'lg:col-span-4' },
+];
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-8';
 const h2 =
@@ -228,7 +237,68 @@ function Home() {
         </div>
       </section>
 
-      {/* 4. Proof stats: dimensional navy stage */}
+      {/* 4. Solution areas in pictures */}
+      <section id="solutions" aria-label="Solution areas" className="relative py-6 sm:py-10">
+        <div className={wrap}>
+          <ScrollReveal variant="up">
+            <div className="max-w-2xl">
+              <h2 className={`${h2} text-[var(--ink)]`}>
+                Five solution areas, <span className="mark">one platform.</span>
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-pretty text-[var(--sub)] sm:mt-4 sm:text-lg">
+                Start with the bottleneck that costs you most.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12">
+            {TILES.map((t, i) => {
+              const g = groupByKey(t.key);
+              if (!g) return null;
+              return (
+                <li key={t.key} className={`${t.span} ${i === 0 || i === 1 ? 'sm:col-span-1' : ''} ${i === 4 ? 'sm:col-span-2 lg:col-span-4' : ''}`}>
+                  <ScrollReveal variant="up" delayMs={(i % 3) * 80} className="h-full">
+                    <Link
+                      href={`/capabilities#${g.key}`}
+                      className="card-elevated zoom-frame group relative block h-[280px] overflow-hidden rounded-3xl sm:h-[320px] lg:h-[340px]"
+                    >
+                      <Image
+                        src={t.src}
+                        alt={t.alt}
+                        fill
+                        sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                        style={{ objectPosition: t.pos }}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-[#0B132B]/20 to-transparent"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffc502]">
+                            {g.timeline}
+                          </p>
+                          <h3 className="mt-1.5 font-display text-lg font-semibold leading-snug sm:text-xl">
+                            {g.title}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-white/85">
+                            {g.sentence}
+                          </p>
+                        </div>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#1756d7] transition-transform duration-300 group-hover:translate-x-0.5">
+                          <ArrowRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </Link>
+                  </ScrollReveal>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. Proof stats: dimensional navy stage */}
       <section
         id="proof"
         aria-label="Track record"
@@ -246,7 +316,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 5. Pilot steps + CTA */}
+      {/* 6. Pilot steps + CTA */}
       <section id="pilot" aria-label="Discuss a pilot" className="py-14 sm:py-20 lg:py-24">
         <div className={wrap}>
           <ScrollReveal variant="zoom">
