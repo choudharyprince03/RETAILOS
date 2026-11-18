@@ -15,6 +15,8 @@ export interface CapabilityGroup {
   problem: string;
   approach: string;
   outcome: string;
+  /** Label for `outcome`. Defaults to "The result" on the page and "What it delivers" in the stage popup. */
+  outcomeLabel?: string;
   includes: string[];
   /** Solution ids (from retailos-data) listed under this group. */
   solutionIds: string[];
@@ -117,7 +119,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     key: 'ai-assisted-selling',
     title: 'AI Avatar for Social Selling',
     sentence:
-      'An AI avatar that hosts live social-selling sessions, so your team spends less effort on every stream.',
+      'POC in progress: AI product presentation and supported answers from approved knowledge and scripts, with operator supervision.',
     timeline: 'A quarter',
     stats: [
       { value: '50%', label: 'Expected reduction in staff effort per live-selling session' },
@@ -127,12 +129,12 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     approach:
       'A branded AI avatar presents products from your live catalogue, answers viewer questions on size, fit and stock, and points viewers to the right product during the session.',
     outcome:
-      'More live-selling sessions with less staff effort per session, and answers that match what is actually in stock.',
+      'Expected reduction from four to two combined staff-hours per one-hour live session, with the operator present.',
+    outcomeLabel: 'Expected POC result',
     includes: [
-      'Branded AI avatar presenter',
-      'Product presentation from your catalogue',
-      'Live viewer Q&A on size, fit and stock',
-      'Next-best-offer suggestions',
+      'Product presentation from approved knowledge',
+      'Answers based on approved product information',
+      'Operator controls and human fallback',
     ],
     solutionIds: ['shopping_assistant', 'copilot', 'knowledge_agent', 'review_sentiment', 'returns_intel'],
   },

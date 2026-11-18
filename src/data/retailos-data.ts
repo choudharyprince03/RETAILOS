@@ -76,6 +76,8 @@ export interface Solution {
   challenge: string;
   capability: string;
   outcome: string;
+  /** Label shown above `outcome`. Defaults to "What it delivers". */
+  outcomeLabel?: string;
   caps: string[];
   cs?: CaseStudy;
   // v9 Accuracy Layer computed fields
@@ -246,7 +248,7 @@ export const STAGE_LAYOUT: Record<StageKey, StageLayout> = {
       { id: 'ai_product_imagery', category: 'AI Product Imagery' },
     ],
     capabilities: {
-      ai_catalog_intel: ['Product Data & Page Enrichment & Product Content Checks'],
+      ai_catalog_intel: ['Product data and page enrichment'],
       ai_product_imagery: ['Image Quality & Brand Review'],
     },
   },
@@ -347,7 +349,7 @@ export const HEAD: Record<string, string> = {
   ai_product_imagery: 'Studio-grade lifestyle imagery from one flat packshot',
 };
 
-export const ILLUS_FORCE = new Set(['ai_product_imagery', 'space_planning', 'ai_catalog_intel']);
+export const ILLUS_FORCE = new Set<string>();
 
 export const PROOF_CASE: Record<string, ProofKey> = {
   plm: 'moar',
@@ -696,9 +698,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     tech: ['Marketplace APIs'],
     related: ['ai_product_imagery', 'pdp', 'asset_qa'],
     challenge: 'Manual item setup and listing defects across channels.',
-    capability: 'Bulk item creation, publishing and optimisation for Amazon, Shopify and DTC.',
-    outcome: 'Faster go-live, fewer defects.',
-    caps: ['Item creation', 'Bulk publishing', 'Listing optimisation', 'Order & returns sync'],
+    capability: 'Prepare and check product records and content for review and publication through the retailer’s existing workflow.',
+    outcome: 'Prepared product records and approved content updates.',
+    caps: ['Product record preparation', 'Approved publishing outputs', 'Product content checks', 'Correction and recheck'],
   },
   {
     id: 'asset_qa',
@@ -796,9 +798,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     tech: ['Forecasting'],
     related: ['space_planning', 'pricing_promo', 'demand_intel'],
     challenge: 'Assortment and buy plans built on instinct.',
-    capability: 'AI-driven assortment, line architecture and range planning.',
-    outcome: 'Tighter ranges, less markdown.',
-    caps: ['Line architecture', 'OTB & buy-plan', 'Demand forecasting', 'Range planning'],
+    capability: 'Use store demand, size profiles and display capacity to recommend the product mix, presentation and refill priorities for each store group.',
+    outcome: 'Store-group product mixes, presentation guidance and refill priorities.',
+    caps: ['Store-group product mix', 'Refill priorities', 'Demand and size profiles'],
   },
   {
     id: 'pricing_promo',
@@ -815,7 +817,7 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     poweredBy: 'Propheus',
     challenge: 'Blunt national pricing that leaks margin.',
     capability: 'Store-SKU pricing and promo depth from elasticity and competitor signals.',
-    outcome: 'Illustrative: 40% lower promo budget, same uplift.',
+    outcome: '',
     caps: ['Demand elasticity', 'Localised pricing', 'Promo ROI', 'Competitor pricing'],
     cs: {
       illustrative: true,
@@ -823,13 +825,11 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
       industry: 'Consumer goods (SEA)',
       problem: 'Promo spend rising without matching revenue.',
       solution: 'An AI pricing engine estimates elasticity, simulates scenarios and recommends safe store-SKU prices.',
-      outcome: 'Same revenue uplift on a materially smaller promo budget.',
+      outcome: '',
       timeline: 'A quarter to first rollout',
       tech: ['Elasticity modelling', 'Digital Atlas', 'Scenario simulation'],
       impact: [
         ['$8M', 'Net yearly impact'],
-        ['40%', 'Lower promo budget'],
-        ['Same', 'Revenue uplift'],
       ],
     },
   },
@@ -983,9 +983,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     related: ['catchment', 'competitor_map'],
     poweredBy: 'Propheus',
     challenge: 'Stale, incomplete location data behind expansion.',
-    capability: 'A continuously refreshed knowledge graph of every place.',
-    outcome: 'A compounding real-world data moat.',
-    caps: ['Walk the Earth', 'Validate & score', 'Refresh & monitor', 'Enrich attributes'],
+    capability: 'Combine store performance and location data with permitted local signals to assess markets and identify potential expansion areas.',
+    outcome: 'Comparable market profiles and ranked expansion areas for review.',
+    caps: ['Store performance inputs', 'Local market signals', 'Comparable area assessment', 'Expansion roadmap'],
     priorityShowcase: true,
     visualScenarios: VISUAL_SCENARIOS.geo_intel,
     cs: {
@@ -1019,9 +1019,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     related: ['geo_intel', 'competitor_map', 'store_obs'],
     poweredBy: 'Propheus',
     challenge: 'Expansion needs sharper demand and competitor signal.',
-    capability: 'Scores every micro-market (1.2 × 0.6 km) for demand fit.',
-    outcome: 'Illustrative: 20–30% higher site accuracy.',
-    caps: ['Micro-market scoring', 'Catchment reach', 'Competitor density', 'Similar-site discovery'],
+    capability: 'Assess demand fit and overlap with existing stores to evaluate potential expansion areas.',
+    outcome: 'Catchment assessments and shortlisted areas for investment review.',
+    caps: ['Demand-pattern assessment', 'Catchment assessment', 'Competing retail supply', 'Comparable store profiles'],
     visualScenarios: VISUAL_SCENARIOS.geo_intel,
     cs: {
       illustrative: true,
@@ -1053,9 +1053,9 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     related: ['catchment', 'geo_intel'],
     poweredBy: 'Propheus',
     challenge: 'No line of sight into competitor promos per catchment.',
-    capability: 'Maps competitor locations and live promotions around every store.',
-    outcome: 'Faster, matched competitor response.',
-    caps: ['Location mapping', 'Live promo detection', 'Catchment overlap', 'Impact scoring'],
+    capability: 'Assess competing retail supply around candidate locations alongside customer demand and overlap with existing stores.',
+    outcome: 'A clearer view of competition and market coverage to support site assessment.',
+    caps: ['Competing retail supply', 'Existing store overlap', 'Site assessment'],
   },
   {
     id: 'demand_intel',
@@ -1157,9 +1157,10 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     demo: 'catalog_intel',
     related: ['pdp', 'ai_product_imagery', 'asset_qa', 'marketplace_ops'],
     challenge: 'Supplier spreadsheets arrive with missing attributes, inconsistent sizing, and unsearchable copy.',
-    capability: 'Extracts 20+ structured attributes from product images and raw text, maps taxonomy, and generates channel-ready SEO copy.',
-    outcome: 'Illustrative: 95%+ attribute completeness and 10× faster catalog readiness.',
-    caps: ['Visual attribute extraction', 'Automated taxonomy mapping', 'Catalog health scoring', 'Multi-marketplace syndication'],
+    capability: 'Prepare product records and source-supported corrections from approved brand and supplier information, with automated checks and specialist review before the existing publishing workflow.',
+    outcome: 'Publication lead time: 20 to 5 business days from a complete information pack. Rework: 18% to 6%. One completed workload of 150,000 records over 24 weeks.',
+    outcomeLabel: 'Case study result',
+    caps: ['Source-supported attribute checks', 'Product information matching', 'Automated quality checks', 'Approved publishing outputs'],
     prdAddition: true,
     priorityShowcase: true,
     visualScenarios: VISUAL_SCENARIOS.pdp,
@@ -1194,9 +1195,10 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     demo: 'space_planning',
     related: ['assortment', 'store_perf', 'store_obs', 'demand_intel'],
     challenge: 'Static national planograms ignore local store cluster velocity, fixture dimensions, and shelf stockout risk.',
-    capability: 'Generates cluster-specific bay and shelf planograms optimized for gross margin return on space (GMROS) and verifies store compliance.',
-    outcome: 'Illustrative: +8–12% shelf productivity and fewer eye-level stockouts.',
-    caps: ['Cluster-specific planograms', 'Facing & capacity optimization', 'Fixture & bay rules engine', 'Photo compliance verification'],
+    capability: 'Compare local demand with shelf capacity to prepare product-placement plans, refill priorities and store-reset instructions, with planner review.',
+    outcome: 'Grocery case: 44% fewer shelf gaps and 15% less replenishment effort per store. 20 stores; 8-week baseline and 12-week comparison.',
+    outcomeLabel: 'Case study result',
+    caps: ['Product-placement plans', 'Demand and shelf-capacity checks', 'Placement and operational rules', 'Planner review'],
     prdAddition: true,
     priorityShowcase: true,
     visualScenarios: VISUAL_SCENARIOS.space_planning,
@@ -1231,9 +1233,10 @@ const RAW_SOL: Omit<Solution, 'exp' | 'head'>[] = [
     demo: 'product_imagery',
     related: ['asset_qa', 'pdp', 'ar_tryon'],
     challenge: 'Physical studio photography cannot keep pace with seasonal drops, regional models, and multi-channel aspect ratios.',
-    capability: 'Transforms a single packshot or mannequin photo into on-model, lifestyle, and multi-angle imagery with strict product fidelity.',
-    outcome: 'Illustrative: ~90% lower per-SKU shoot cost and 48-hour visual turnaround.',
-    caps: ['Packshot-to-model generation', 'Lifestyle scene placement', 'Product video', 'Multi-ratio channel crops', 'Human-in-the-loop brand QA'],
+    capability: 'Create product, on-model and lifestyle imagery from authorised references, with product and brand review before approval.',
+    outcome: 'Apparel case: $60 to $24 per accepted image; 20 to 3 business days from complete brief to approval. 200-image comparison; video excluded.',
+    outcomeLabel: 'Case study result',
+    caps: ['On-model imagery from authorised references', 'Short motion where agreed', 'Revisions with product and brand review'],
     prdAddition: true,
     priorityShowcase: true,
     visualScenarios: VISUAL_SCENARIOS.catalog_ai,

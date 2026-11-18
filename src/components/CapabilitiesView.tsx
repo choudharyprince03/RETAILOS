@@ -109,15 +109,17 @@ function SolutionDrawer({
               {solution.capability}
             </p>
           </div>
-          <div className={block}>
-            <span className={label}>Business outcome</span>
-            <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink)]">
-              {solution.outcome}
-            </p>
-            {solution.illus && (
-              <p className="mt-1 text-xs text-[var(--mut)]">Illustrative outcome.</p>
-            )}
-          </div>
+          {solution.outcome && (
+            <div className={block}>
+              <span className={label}>{solution.outcomeLabel ?? 'What it delivers'}</span>
+              <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink)]">
+                {solution.outcome}
+              </p>
+              {solution.illus && (
+                <p className="mt-1 text-xs text-[var(--mut)]">Illustrative outcome.</p>
+              )}
+            </div>
+          )}
         </div>
 
         {solution.caps.length > 0 && (
@@ -197,7 +199,7 @@ function GroupSection({
               {[
                 ['The problem', group.problem],
                 ['What we do', group.approach],
-                ['The result', group.outcome],
+                [group.outcomeLabel ?? 'The result', group.outcome],
               ].map(([t, body]) => (
                 <div
                   key={t}

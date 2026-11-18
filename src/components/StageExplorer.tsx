@@ -14,6 +14,7 @@ type QuickView = {
   category?: string;
   summary: string;
   outcome: string;
+  outcomeLabel?: string;
   covers: string[];
   group: string | null;
   href: string;
@@ -68,10 +69,12 @@ function QuickViewModal({ item, stageLabel, onClose }: { item: QuickView; stageL
 
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--sub)]">{item.summary}</p>
 
-        <div className="surface-well mt-5 rounded-2xl p-4">
-          <span className={label}>Business outcome</span>
-          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink)]">{item.outcome}</p>
-        </div>
+        {item.outcome && (
+          <div className="surface-well mt-5 rounded-2xl p-4">
+            <span className={label}>{item.outcomeLabel ?? 'What it delivers'}</span>
+            <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink)]">{item.outcome}</p>
+          </div>
+        )}
 
         {item.covers.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -131,6 +134,7 @@ export default function StageExplorer() {
         category: undefined,
         summary: g.sentence,
         outcome: g.outcome,
+        outcomeLabel: g.outcomeLabel,
         covers: g.includes,
         group: g.key,
         href: `/capabilities?from=home#${g.key}`,
@@ -144,6 +148,7 @@ export default function StageExplorer() {
       category: e.category,
       summary: sol.capability,
       outcome: sol.outcome,
+      outcomeLabel: sol.outcomeLabel,
       covers: [...(layout.capabilities?.[sol.id] ?? []), ...sol.caps].slice(0, 5),
       group: groupForSolution(sol.id)?.key ?? null,
       href: `/capabilities?from=home#${sol.id}`,
