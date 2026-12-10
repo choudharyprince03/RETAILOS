@@ -12,14 +12,14 @@ type Img = { src: string; alt: string; pos?: string };
 const SIZES = '(min-width: 1024px) 480px, (min-width: 640px) 90vw, 100vw';
 
 const tabBtn = (on: boolean) =>
-  `rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+  `rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
     on
-      ? 'bg-[#1756d7] text-white shadow-[0_6px_14px_-3px_rgba(23,86,215,0.45)]'
-      : 'pill-elevated text-[var(--sub)]'
+      ? 'border-[var(--a-ink)] bg-[var(--a-ink)] text-[var(--a-bg)]'
+      : 'border-[var(--a-rule)] text-[var(--a-sub)] hover:bg-[var(--a-fill)]'
   }`;
 
 const glass =
-  'rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#0B132B] shadow-[0_4px_14px_-4px_rgba(8,18,52,0.35)] backdrop-blur-sm';
+  'rounded-full border border-white/25 bg-black/45 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md';
 
 function Tabs({
   items,
@@ -96,7 +96,7 @@ function Compare({
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
         style={{ touchAction: 'pan-y' }}
-        className={`relative ${aspect} cursor-ew-resize select-none overflow-hidden rounded-2xl bg-[var(--surface-1)]`}
+        className={`relative ${aspect} cursor-ew-resize select-none overflow-hidden rounded-2xl bg-[var(--a-fill)]`}
       >
         {pairs.map((p, i) => (
           <div
@@ -172,7 +172,7 @@ function Gallery({ slides, aspect, label }: { slides: Slide[]; aspect: string; l
   return (
     <div>
       <Tabs items={slides.map((s) => s.tab)} value={idx} onChange={setIdx} label={label} />
-      <div className={`relative ${aspect} overflow-hidden rounded-2xl bg-[var(--surface-1)]`}>
+      <div className={`relative ${aspect} overflow-hidden rounded-2xl bg-[var(--a-fill)]`}>
         {slides.map((s, i) => (
           <div
             key={s.tab}
@@ -228,7 +228,7 @@ const ATTRS = [
 
 function Catalogue() {
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--surface-1)]">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--a-fill)]">
       <Image
         src="/images/shirt-packshot.jpg"
         alt="Sky blue Oxford shirt packshot on a cream background"
