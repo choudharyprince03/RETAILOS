@@ -50,7 +50,24 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-export default function ProofStats({ dark = false }: { dark?: boolean }) {
+export default function ProofStats({ dark = false, flat = false }: { dark?: boolean; flat?: boolean }) {
+  if (flat) {
+    return (
+      <dl className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 lg:grid-cols-5">
+        {STATS.map((s) => (
+          <div
+            key={s.label}
+            className="flex flex-col gap-3 border-b border-white/15 py-8 sm:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
+          >
+            <dd className="order-1 text-[56px] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[64px]">
+              <CountUp value={s.value} suffix={s.suffix} />
+            </dd>
+            <dt className="order-2 text-[15px] leading-snug text-[#a1a1a6]">{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-5">
       {STATS.map((s, i) => (
