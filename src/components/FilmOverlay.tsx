@@ -179,6 +179,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
       aria-modal="true"
       aria-label={`${film.title} film`}
       onKeyDown={onKeyDown}
+      style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif" }}
       className="backdrop-fade fixed inset-0 z-[80] flex items-center justify-center bg-[#04070f]/92 p-0 backdrop-blur-md sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -187,7 +188,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
       <div
         ref={frame}
         onPointerMove={wake}
-        className="modal-pop group relative aspect-video w-full max-w-[1280px] overflow-hidden bg-black shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] sm:rounded-2xl"
+        className="modal-pop group relative aspect-video w-full max-w-[1280px] overflow-hidden bg-black shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] sm:rounded-[28px]"
         style={{ maxHeight: full ? undefined : 'calc(100svh - 3rem)' }}
       >
         <video
@@ -248,21 +249,18 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
 
         {/* top bar */}
         <div
-          className={`absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-gradient-to-b from-black/70 to-transparent p-3 transition-opacity duration-300 sm:p-4 ${
+          className={`absolute inset-x-0 top-0 flex items-start justify-end gap-3 p-3 transition-opacity duration-300 sm:p-4 ${
             showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
-          <p className="min-w-0 truncate px-1 pt-2 font-display text-sm font-semibold text-white sm:text-base">
-            {film.title}
-          </p>
-          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close film" className={ctl}>
+          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close film" className={`${ctl} bg-black/35 backdrop-blur-md`}>
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* bottom controls */}
+        {/* bottom controls: floating glass bar */}
         <div
-          className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 pb-2 pt-10 transition-opacity duration-300 sm:px-4 sm:pb-3 ${
+          className={`absolute inset-x-2.5 bottom-2.5 rounded-[20px] border border-white/15 bg-black/45 px-3 pb-1.5 pt-3 backdrop-blur-xl transition-opacity duration-300 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:pb-2 ${
             showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
