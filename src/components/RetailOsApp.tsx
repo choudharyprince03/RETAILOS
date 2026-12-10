@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SiteShell, { useRequest } from './SiteShell';
 import StageExplorer from './StageExplorer';
 import ProofStats from './ProofStats';
+import SolutionFilms from './SolutionFilms';
 import LiquidHeading from './LiquidHeading';
 import ScrollReveal from './ScrollReveal';
 import { groupByKey, type GroupKey } from '@/data/capability-groups';
@@ -316,7 +317,10 @@ function Home() {
         </div>
       </section>
 
-      {/* 6. Pilot steps + CTA */}
+      {/* 6. Solution films */}
+      <SolutionFilms />
+
+      {/* 7. Pilot steps + CTA */}
       <section id="pilot" aria-label="Discuss a pilot" className="py-14 sm:py-20 lg:py-24">
         <div className={wrap}>
           <ScrollReveal variant="zoom">

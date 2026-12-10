@@ -9,14 +9,23 @@ import React, {
   useState,
 } from 'react';
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import ScrollToTop from './ScrollToTop';
+import { filmByKey, type Film } from '@/data/films';
+
+// The player code is only downloaded when a film is first opened.
+const FilmOverlay = dynamic(() => import('./FilmOverlay'), { ssr: false });
 
 type Theme = 'slate' | 'daylight';
 type OpenRequest = (capId?: string | null, type?: string) => void;
 
 const RequestContext = createContext<OpenRequest>(() => {});
+const FilmContext = createContext<(key: string) => void>(() => {});
+
+/** Open a solution film in the cinematic overlay from anywhere inside <SiteShell>. */
+export const useFilm = () => useContext(FilmContext);
 
 /**
  * Start an enquiry from anywhere inside <SiteShell>. There is one contact
@@ -71,9 +80,12 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
   );
 
   const ctx = useMemo(() => openRequest, [openRequest]);
+  const [film, setFilm] = useState<Film | null>(null);
+  const openFilm = useCallback((key: string) => setFilm(filmByKey(key)), []);
 
   return (
     <RequestContext.Provider value={ctx}>
+      <FilmContext.Provider value={openFilm}>
       <div className="relative min-h-screen bg-[var(--bg-void)] text-[var(--ink)] transition-colors">
         <SiteHeader
           currentPath={currentPath}
@@ -87,7 +99,9 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
         <SiteFooter onOpenConnect={openRequest} />
 
         <ScrollToTop />
+        {film && <FilmOverlay key={film.key} film={film} onClose={() => setFilm(null)} />}
       </div>
+      </FilmContext.Provider>
     </RequestContext.Provider>
   );
 }

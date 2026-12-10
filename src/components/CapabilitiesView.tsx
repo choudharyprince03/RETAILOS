@@ -3,8 +3,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { ArrowRight, Check, X, ChevronLeft, ChevronRight, ChevronDown, Layers } from 'lucide-react';
-import SiteShell, { useRequest } from './SiteShell';
+import { ArrowRight, Check, Play, X, ChevronLeft, ChevronRight, ChevronDown, Layers } from 'lucide-react';
+import SiteShell, { useFilm, useRequest } from './SiteShell';
+import { filmForGroup } from '@/data/films';
 import CapabilityMedia from './CapabilityMedia';
 import ScrollReveal from './ScrollReveal';
 import {
@@ -175,6 +176,8 @@ function GroupSection({
   solutions: Solution[];
   onOpen: (id: string) => void;
 }) {
+  const openFilm = useFilm();
+  const film = filmForGroup(group.key);
   return (
     <section
       id={group.key}
@@ -194,6 +197,18 @@ function GroupSection({
               {group.title}
             </h2>
             <p className="mt-2.5 text-base text-[var(--sub)] sm:text-lg">{group.sentence}</p>
+            {film && (
+              <button
+                type="button"
+                onClick={() => openFilm(film.key)}
+                className="group mt-4 inline-flex items-center gap-2.5 rounded-full py-1 pr-3 text-sm font-semibold text-[#1756d7] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1756d7]"
+              >
+                <span className="pill-elevated flex h-8 w-8 items-center justify-center rounded-full">
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                </span>
+                Watch 60-second film
+              </button>
+            )}
 
             <div className="mt-5 space-y-2.5 text-sm leading-relaxed text-[var(--sub)]">
               {[

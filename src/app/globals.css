@@ -1228,3 +1228,24 @@ a {
     transform: none;
   }
 }
+
+/* Film overlay range inputs: transparent track over our own fill, round thumb */
+.film-range::-webkit-slider-runnable-track { background: transparent; height: 4px; }
+.film-range::-moz-range-track { background: transparent; height: 4px; }
+.film-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+.film-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+}
