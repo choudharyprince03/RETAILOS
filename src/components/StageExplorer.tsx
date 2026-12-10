@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, ChevronDown, X } from 'lucide-react';
 import { useRequest } from './SiteShell';
 import { groupByKey, groupForSolution } from '@/data/capability-groups';
+import { gsap } from '@/lib/gsap';
 import { STAGES, STAGE_LAYOUT, byId, type StageEntry } from '@/data/retailos-data';
 
 type QuickView = {
@@ -124,6 +125,24 @@ export default function StageExplorer() {
   const [quick, setQuick] = useState<QuickView | null>(null);
   const stage = STAGES[active];
   const layout = STAGE_LAYOUT[stage.key];
+  const swapRef = useRef<HTMLDivElement | null>(null);
+  const firstStage = useRef(true);
+  useEffect(() => {
+    if (firstStage.current) {
+      firstStage.current = false;
+      return;
+    }
+    const el = swapRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tween = gsap.fromTo(
+      Array.from(el.children),
+      { y: 18, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out', stagger: 0.07, clearProps: 'transform,opacity,visibility' }
+    );
+    return () => {
+      tween.kill();
+    };
+  }, [stage.key]);
   const resolve = (e: StageEntry): (QuickView & { name: string }) | null => {
     if (e.group) {
       const g = groupByKey(e.id);
@@ -380,7 +399,8 @@ export default function StageExplorer() {
       >
         <div
           key={stage.key}
-          className="swap-stage grid grid-cols-1 gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12"
+          ref={swapRef}
+          className="grid grid-cols-1 gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12"
         >
           <div className="min-w-0 lg:col-span-5">
             <div className="font-mono text-xs font-semibold text-[#1756d7]">

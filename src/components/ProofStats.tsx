@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { gsap, useGSAP } from '@/lib/gsap';
 import ScrollReveal, { prefersReducedMotion } from './ScrollReveal';
 
 const STATS = [
@@ -11,36 +12,27 @@ const STATS = [
   { value: 50, suffix: '%', label: 'Expected reduction in staff effort per live-selling session' },
 ] as const;
 
-/** Counts up once when it first scrolls into view. Server render shows the final value. */
+/** Counts up once when it scrolls into view (GSAP + ScrollTrigger). Server render shows the final value. */
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [shown, setShown] = useState(value);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-    setShown(0);
-    let raf = 0;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / 1400);
-          setShown(Math.round(value * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || prefersReducedMotion()) return;
+      const state = { v: 0 };
+      setShown(0);
+      gsap.to(state, {
+        v: value,
+        duration: 1.6,
+        ease: 'power3.out',
+        onUpdate: () => setShown(Math.round(state.v)),
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    },
+    { scope: ref, dependencies: [value] }
+  );
 
   return (
     <span ref={ref} className="tabular-nums">
@@ -57,6 +49,7 @@ export default function ProofStats({ dark = false, flat = false }: { dark?: bool
         {STATS.map((s) => (
           <div
             key={s.label}
+            data-m="stat"
             className="flex flex-col gap-3 border-b border-white/15 py-8 sm:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
           >
             <dd className="order-1 text-[56px] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[64px]">

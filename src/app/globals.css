@@ -1352,3 +1352,12 @@ a {
 .home .home-flat .pill-elevated { box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08); }
 .home .home-flat .pill-elevated:hover { transform: none; }
 .home .home-flat .surface-well { background: var(--a-fill); box-shadow: none; border: 1px solid var(--a-rule); }
+
+/* GSAP home motion: hidden until the timeline reveals them (only when motion is allowed) */
+.m-on .home [data-m] { opacity: 0; visibility: hidden; }
+.home [data-mx="tile-par"] { will-change: transform; }
+.home .a-glass { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.home .a-tile:hover .a-glass { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .home .a-tile:hover .a-glass { transform: none; }
+}

@@ -2,6 +2,7 @@
 
 import React, {
   createContext,
+  useRef,
   useCallback,
   useContext,
   useEffect,
@@ -17,6 +18,11 @@ import { filmByKey, type Film } from '@/data/films';
 
 // The player code is only downloaded when a film is first opened.
 const FilmOverlay = dynamic(() => import('./FilmOverlay'), { ssr: false });
+
+import { gsap, useGSAP } from '@/lib/gsap';
+
+/** The first page load has no transition; every later route mount fades and rises in. */
+let firstMount = true;
 
 type Theme = 'slate' | 'daylight';
 type OpenRequest = (capId?: string | null, type?: string) => void;
@@ -41,6 +47,26 @@ interface SiteShellProps {
 
 export default function SiteShell({ currentPath, children }: SiteShellProps) {
   const router = useRouter();
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  useGSAP(
+    () => {
+      if (firstMount) {
+        firstMount = false;
+        return;
+      }
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          mainRef.current,
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: mainRef }
+  );
   const [theme, setTheme] = useState<Theme>('daylight');
 
   useEffect(() => {
@@ -94,7 +120,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           onToggleTheme={toggleTheme}
         />
 
-        <main className="page-in relative z-10">{children}</main>
+        <main ref={mainRef} className="relative z-10">{children}</main>
 
         <SiteFooter onOpenConnect={openRequest} />
 
