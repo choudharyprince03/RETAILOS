@@ -44,29 +44,35 @@ export default function SiteHeader({
         aria-label="Primary"
         className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-8"
       >
-        <Link
-          href="/"
-          aria-label="MOAR RetailOS home"
-          className="site-brand group flex shrink-0 items-center gap-2.5 transition-transform duration-200 hover:scale-[1.02]"
+        <div
+          className="site-brand group flex shrink-0 items-center gap-2.5"
         >
-          <img
-            src="/moar-logo-white.png"
-            alt="MOAR."
-            className="moar-logo-white h-5 w-auto object-contain"
-          />
-          <img
-            src="/moar-logo-dark.png"
-            alt="MOAR."
-            className="moar-logo-dark h-5 w-auto object-contain"
-          />
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#ffc502] transition-transform duration-300 group-hover:scale-125"
-            aria-hidden="true"
-          />
-          <span className="rounded-full bg-[#1756d7]/10 px-2.5 py-0.5 font-display text-xs font-semibold tracking-tight text-[var(--accent-cyan)]">
-            RetailOS
-          </span>
-        </Link>
+          <Link
+            href="/"
+            aria-label="MOAR RetailOS home"
+            className="flex items-center transition-transform duration-200 hover:scale-[1.02]"
+          >
+            <img
+              src="/moar-logo-white.png"
+              alt="MOAR."
+              className="moar-logo-white h-5 w-auto object-contain"
+            />
+            <img
+              src="/moar-logo-dark.png"
+              alt="MOAR."
+              className="moar-logo-dark h-5 w-auto object-contain"
+            />
+          </Link>
+          <Link href="/" aria-label="MOAR RetailOS home" className="flex items-center gap-2.5">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#ffc502] transition-transform duration-300 group-hover:scale-125"
+              aria-hidden="true"
+            />
+            <span className="rounded-full bg-[#1756d7]/10 px-2.5 py-0.5 font-display text-xs font-semibold tracking-tight text-[var(--accent-cyan)]">
+              RetailOS
+            </span>
+          </Link>
+        </div>
 
         <div className="surface-well hidden items-center gap-1 rounded-full p-1 md:flex">
           {NAV.map((item) => {

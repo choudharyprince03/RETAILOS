@@ -136,7 +136,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       'Answers based on approved product information',
       'Operator controls and human fallback',
     ],
-    solutionIds: ['shopping_assistant', 'copilot', 'knowledge_agent', 'review_sentiment', 'returns_intel'],
+    solutionIds: ['shopping_assistant', 'review_sentiment', 'returns_intel'],
   },
 ];
 

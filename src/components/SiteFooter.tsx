@@ -19,17 +19,21 @@ export default function SiteFooter({ onOpenConnect }: SiteFooterProps) {
       <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-8 sm:py-14">
         <div className="grid grid-cols-1 gap-8 rounded-3xl bg-white/[0.04] p-6 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.45)] sm:gap-10 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <img
-                src="/moar-logo-white.png"
-                alt="MOAR."
-                className="h-5 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-              />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ffc502]" aria-hidden="true" />
-              <span className="font-display text-base font-semibold text-[#ffc502]">
-                RetailOS
-              </span>
-            </Link>
+            <div className="group inline-flex items-center gap-3">
+              <Link href="/" aria-label="MOAR RetailOS home">
+                <img
+                  src="/moar-logo-white.png"
+                  alt="MOAR."
+                  className="h-5 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                />
+              </Link>
+              <Link href="/" aria-label="MOAR RetailOS home" className="inline-flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ffc502]" aria-hidden="true" />
+                <span className="font-display text-base font-semibold text-[#ffc502]">
+                  RetailOS
+                </span>
+              </Link>
+            </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
               AI software and retail specialists, working on your data.
             </p>

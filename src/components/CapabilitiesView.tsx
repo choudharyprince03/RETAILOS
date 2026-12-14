@@ -123,7 +123,7 @@ function SolutionDrawer({
         )}
 
         <p className="a-sub mt-6 text-[13px]">
-          Timeline: {solution.time} · Delivery: {BUILD_LABEL(solution)}
+          Delivery: {BUILD_LABEL(solution)}
           {solution.poweredBy ? ` (${solution.poweredBy})` : ''}
         </p>
 
@@ -166,10 +166,7 @@ function GroupSection({
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
-          <p data-m="up" className="a-eyebrow">
-            {group.timeline}
-          </p>
-          <h2 data-m="up" id={`${group.key}-h`} className="a-display mt-3 text-[clamp(32px,4.4vw,52px)] text-balance">
+          <h2 data-m="up" id={`${group.key}-h`} className="a-display text-[clamp(32px,4.4vw,52px)] text-balance">
             {group.title}
           </h2>
           <p data-m="up" className="a-sub mt-4 text-[19px] leading-snug tracking-[-0.01em] sm:text-[21px]">
@@ -232,8 +229,7 @@ function GroupSection({
                 onClick={() => onOpen(s.id)}
                 className="group flex h-full w-full flex-col rounded-[24px] border border-[var(--a-rule)] bg-[var(--a-card)] p-6 text-left transition-[border-color,background-color] duration-200 hover:border-[color-mix(in_srgb,var(--a-blue)_45%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a-blue)] sm:p-7"
               >
-                <span className="a-sub text-[13px] font-medium">{s.time}</span>
-                <h3 className="mt-3 text-[21px] font-semibold tracking-[-0.025em]">{s.name}</h3>
+                <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{s.name}</h3>
                 <p className="a-sub mb-6 mt-2 text-[15px] leading-relaxed">{s.head}</p>
                 <div className="mt-auto flex items-center justify-between pt-2">
                   <span className="text-[14px] font-medium text-[var(--a-blue)]">View details</span>
@@ -406,7 +402,7 @@ function Capabilities() {
         <div className="min-w-0">
           <header className="max-w-3xl">
             <h1 data-m="up" className="a-display text-[clamp(36px,6vw,68px)] text-balance">
-              25 capabilities across five retail solution areas.
+              23 capabilities across five retail solution areas.
             </h1>
             <p data-m="up" className="a-sub mt-5 text-[19px] leading-snug tracking-[-0.01em] sm:text-[22px]">
               Each group solves one retail problem end to end. Open any solution for
@@ -554,7 +550,7 @@ function Capabilities() {
               <div>
                 <h3 className="a-display text-[30px] sm:text-[40px]">Need a tailored workflow or live pilot?</h3>
                 <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#a1a1a6]">
-                  Test any of these 25 capabilities on your own SKU data in 4–8 weeks with zero upfront risk.
+                  Test any of these 23 capabilities on your own SKU data in 4–8 weeks with zero upfront risk.
                 </p>
               </div>
               <Link href="/contact" className="a-btn a-btn-primary shrink-0">

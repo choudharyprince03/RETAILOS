@@ -127,7 +127,7 @@ function Home() {
             {[
               '4–8 week live pilots',
               'Existing systems staying in place',
-              '25 capabilities across five retail solution areas',
+              '23 capabilities across five retail solution areas',
             ].map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -159,9 +159,9 @@ function Home() {
           </h2>
 
           <div data-m="draw" aria-hidden="true" className="a-rule mt-14 h-px border-t lg:mt-20" />
-          <ol className="mt-12 grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-y-0">
+          <ol className="mt-12 grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto_auto_auto_1fr] lg:gap-y-0">
             {STEPS.map((st) => (
-              <li key={st.num} data-m="col" className="a-rule lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
+              <li key={st.num} data-m="col" className="a-rule lg:row-span-6 lg:grid lg:grid-rows-subgrid lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
                 <span className="block text-[56px] font-semibold leading-none tracking-[-0.04em] text-[var(--a-blue)]">
                   {st.num}
                 </span>
@@ -237,8 +237,7 @@ function Home() {
                     />
                     <div className="a-glass absolute inset-x-3 bottom-3 flex items-end justify-between gap-4 rounded-[20px] p-4 text-white sm:inset-x-4 sm:bottom-4 sm:p-5">
                       <div className="min-w-0">
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80">{g.timeline}</p>
-                        <h3 className="mt-1 text-[21px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">{g.title}</h3>
+                        <h3 className="text-[21px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">{g.title}</h3>
                         <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug text-white/85">{g.sentence}</p>
                       </div>
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#1d1d1f] transition-transform duration-300 group-hover:translate-x-0.5">
