@@ -10,6 +10,7 @@ import React, {
   useState,
 } from 'react';
 import { useRouter } from 'next/navigation';
+import { flushSync } from 'react-dom';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import ScrollToTop from './ScrollToTop';
@@ -83,16 +84,31 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: Theme = prev === 'slate' ? 'daylight' : 'slate';
-      try {
-        localStorage.setItem('moar_theme', next);
-      } catch {
-        /* ignore */
-      }
+    const next: Theme = document.documentElement.getAttribute('data-theme') === 'slate' ? 'daylight' : 'slate';
+    const apply = () => {
+      flushSync(() => setTheme(next));
       document.documentElement.setAttribute('data-theme', next);
-      return next;
-    });
+    };
+    try {
+      localStorage.setItem('moar_theme', next);
+    } catch {
+      /* ignore */
+    }
+    const root = document.documentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition) {
+      // Whole page crossfades from the old theme to the new one.
+      doc.startViewTransition(apply);
+    } else {
+      // Fallback: colours ease for a moment, then the helper class is removed.
+      root.classList.add('theme-fade');
+      apply();
+      window.setTimeout(() => root.classList.remove('theme-fade'), 450);
+    }
   }, []);
 
   const openRequest = useCallback<OpenRequest>(
