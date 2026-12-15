@@ -3,11 +3,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Play, X, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import SiteShell, { useFilm, useRequest } from './SiteShell';
 import { filmForGroup } from '@/data/films';
 import CapabilityMedia from './CapabilityMedia';
 import { useRevealMotion } from './useRevealMotion';
+import { HOME_RETURN_KEY } from './StageExplorer';
 import {
   CAPABILITY_GROUPS,
   RESULTS_NOTE,
@@ -30,12 +32,15 @@ function SolutionDrawer({
   solution,
   onClose,
   fromHome,
+  homeStage,
 }: {
   solution: Solution;
   onClose: () => void;
   fromHome?: boolean;
+  homeStage?: string | null;
 }) {
   const openRequest = useRequest();
+  const router = useRouter();
   const group = groupForSolution(solution.id);
 
   useEffect(() => {
@@ -69,7 +74,20 @@ function SolutionDrawer({
           <div className="flex shrink-0 items-center gap-3">
             {fromHome && (
               <Link
-                href="/#lifecycle"
+                href={homeStage ? `/?stage=${homeStage}#lifecycle` : '/#lifecycle'}
+                onClick={(e) => {
+                  // Came here from Home in this tab: step back, exactly like the browser's Back button.
+                  let saved = false;
+                  try {
+                    saved = Boolean(sessionStorage.getItem(HOME_RETURN_KEY));
+                  } catch {
+                    /* ignore */
+                  }
+                  if (saved && window.history.length > 1) {
+                    e.preventDefault();
+                    router.back();
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--a-blue)] hover:underline"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
@@ -255,8 +273,11 @@ function Capabilities() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [groupPickerOpen, setGroupPickerOpen] = useState(false);
   const [fromHome, setFromHome] = useState(false);
+  const [homeStage, setHomeStage] = useState<string | null>(null);
   useEffect(() => {
-    setFromHome(new URLSearchParams(window.location.search).get('from') === 'home');
+    const q = new URLSearchParams(window.location.search);
+    setFromHome(q.get('from') === 'home');
+    setHomeStage(q.get('homeStage'));
   }, []);
 
   const filtered = useMemo(
@@ -563,7 +584,7 @@ function Capabilities() {
         </div>
       </div>
 
-      {openSolution && <SolutionDrawer solution={openSolution} onClose={closeDrawer} fromHome={fromHome} />}
+      {openSolution && <SolutionDrawer solution={openSolution} onClose={closeDrawer} fromHome={fromHome} homeStage={homeStage} />}
     </div>
     </div>
   );

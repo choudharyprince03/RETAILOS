@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Captions,
@@ -31,7 +31,7 @@ function pickSource(f: Film) {
 }
 
 const ctl =
-  'flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white';
+  'flex h-10 w-10 [@media(max-height:520px)]:h-8 [@media(max-height:520px)]:w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white';
 
 /**
  * Cinematic film overlay. The video file is only requested when this mounts (after a click), as
@@ -43,6 +43,8 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
   const frame = useRef<HTMLDivElement | null>(null);
   const video = useRef<HTMLVideoElement | null>(null);
   const closeBtn = useRef<HTMLButtonElement | null>(null);
+  const trackEl = useRef<HTMLTrackElement | null>(null);
+  const nativeFull = useRef(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [src] = useState(() => pickSource(film));
@@ -57,6 +59,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
   const [captions, setCaptions] = useState(true);
   const [full, setFull] = useState(false);
   const [chrome, setChrome] = useState(true);
+  const [cue, setCue] = useState('');
 
   /* ---------- controls actions ---------- */
   const toggle = useCallback(() => {
@@ -86,8 +89,8 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
     if (v) v.muted = !v.muted;
   }, []);
 
-  /* ---------- lifecycle: autoplay on open, release on close ---------- */
-  useEffect(() => {
+  /* ---------- lifecycle: autoplay on open (still inside the tap, so sound is allowed), release on close ---------- */
+  useLayoutEffect(() => {
     const v = video.current;
     const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
@@ -107,18 +110,48 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
     };
   }, []);
 
-  /* captions track follows the toggle */
+  /* Captions are drawn in their own strip below the picture, so they never cover text in the film.
+     The browser's own caption rendering stays hidden, except in the iPhone's native full screen player. */
+  const captionsRef = useRef(captions);
+  captionsRef.current = captions;
+  const hideNativeCaptions = useCallback(() => {
+    const t = trackEl.current?.track;
+    if (t && !nativeFull.current) t.mode = 'hidden';
+  }, []);
+
   useEffect(() => {
+    const t = trackEl.current?.track;
     const v = video.current;
-    if (!v) return;
-    const apply = () => {
-      const t = v.textTracks[0];
-      if (t) t.mode = captions ? 'showing' : 'hidden';
+    if (!t || !v) return;
+    hideNativeCaptions();
+    const read = () => {
+      const list = t.activeCues;
+      const text = list && list.length ? Array.from(list, (c) => (c as VTTCue).text).join('\n') : '';
+      setCue(text.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ').trim());
     };
-    apply();
-    v.textTracks.addEventListener('addtrack', apply);
-    return () => v.textTracks.removeEventListener('addtrack', apply);
-  }, [captions]);
+    read();
+    t.addEventListener('cuechange', read);
+    v.textTracks.addEventListener('addtrack', hideNativeCaptions);
+    v.textTracks.addEventListener('change', hideNativeCaptions);
+    // iPhone full screen uses the system player, which can only show captions over the picture.
+    const begin = () => {
+      nativeFull.current = true;
+      t.mode = captionsRef.current ? 'showing' : 'hidden';
+    };
+    const end = () => {
+      nativeFull.current = false;
+      t.mode = 'hidden';
+    };
+    v.addEventListener('webkitbeginfullscreen', begin);
+    v.addEventListener('webkitendfullscreen', end);
+    return () => {
+      t.removeEventListener('cuechange', read);
+      v.textTracks.removeEventListener('addtrack', hideNativeCaptions);
+      v.textTracks.removeEventListener('change', hideNativeCaptions);
+      v.removeEventListener('webkitbeginfullscreen', begin);
+      v.removeEventListener('webkitendfullscreen', end);
+    };
+  }, [hideNativeCaptions]);
 
   useEffect(() => {
     const on = () => setFull(Boolean(document.fullscreenElement));
@@ -180,7 +213,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
       aria-label={`${film.title} film`}
       onKeyDown={onKeyDown}
       style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif" }}
-      className="backdrop-fade fixed inset-0 z-[80] flex items-center justify-center bg-[#04070f]/92 p-0 backdrop-blur-md sm:p-6"
+      className="backdrop-fade fixed inset-0 z-[80] flex items-center justify-center bg-[#04070f]/92 p-0 backdrop-blur-md sm:p-6 [@media(max-height:520px)]:p-0"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -188,9 +221,11 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
       <div
         ref={frame}
         onPointerMove={wake}
-        className="modal-pop group relative aspect-video w-full max-w-[1280px] overflow-hidden bg-black shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] sm:rounded-[28px]"
-        style={{ maxHeight: full ? undefined : 'calc(100svh - 3rem)' }}
+        className={`modal-pop group relative flex flex-col overflow-hidden bg-black shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] ${
+          full ? 'h-full w-full' : 'film-frame sm:rounded-[28px]'
+        }`}
       >
+       <div className={`relative w-full ${full ? 'min-h-0 flex-1' : 'film-pic aspect-video'}`}>
         <video
           ref={video}
           className="h-full w-full bg-black object-contain"
@@ -215,7 +250,10 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
           onWaiting={() => setWaiting(true)}
           onCanPlay={() => setWaiting(false)}
           onPlaying={() => setWaiting(false)}
-          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+          onLoadedMetadata={(e) => {
+            setDuration(e.currentTarget.duration);
+            hideNativeCaptions();
+          }}
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
           onProgress={(e) => {
             const v = e.currentTarget;
@@ -227,7 +265,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
           }}
         >
           <source src={src} type="video/mp4" />
-          <track kind="captions" srcLang="en" label="English" src={urls.vtt} default />
+          <track ref={trackEl} kind="captions" srcLang="en" label="English" src={urls.vtt} />
         </video>
 
         {waiting && !ended && (
@@ -257,13 +295,20 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
             <X className="h-5 w-5" />
           </button>
         </div>
+       </div>
 
-        {/* bottom controls: floating glass bar */}
+        {/* caption strip: its own space below the picture */}
         <div
-          className={`absolute inset-x-2.5 bottom-2.5 rounded-[20px] border border-white/15 bg-black/45 px-3 pb-1.5 pt-3 backdrop-blur-xl transition-opacity duration-300 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:pb-2 ${
-            showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
+          aria-hidden="true"
+          className="flex min-h-[4.75rem] shrink-0 items-center justify-center px-4 py-2 text-center sm:min-h-[6rem] sm:px-10 [@media(max-height:520px)]:min-h-[2.75rem] [@media(max-height:520px)]:py-1"
         >
+          {captions && cue && (
+            <p className="max-w-[56rem] text-balance text-[15px] leading-[1.35] text-white sm:text-[19px] [@media(max-height:520px)]:text-[13px]">{cue}</p>
+          )}
+        </div>
+
+        {/* controls: glass bar below the captions, so it never covers the film or its captions */}
+        <div className="mx-2.5 mb-2.5 shrink-0 rounded-[20px] border border-white/15 bg-white/[0.06] px-3 pb-1.5 pt-3 sm:mx-4 sm:mb-4 sm:px-4 sm:pb-2 [@media(max-height:520px)]:mb-1.5 [@media(max-height:520px)]:pb-1 [@media(max-height:520px)]:pt-1.5">
           <div className="relative flex h-5 items-center">
             <div className="absolute inset-x-0 h-1 rounded-full bg-white/25">
               <div className="h-full rounded-full bg-white/35" style={{ width: duration ? `${(buffered / duration) * 100}%` : 0 }} />

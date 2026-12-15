@@ -10,14 +10,14 @@ import React, {
   useState,
 } from 'react';
 import { useRouter } from 'next/navigation';
-import dynamic from 'next/dynamic';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import ScrollToTop from './ScrollToTop';
 import { filmByKey, type Film } from '@/data/films';
 
-// The player code is only downloaded when a film is first opened.
-const FilmOverlay = dynamic(() => import('./FilmOverlay'), { ssr: false });
+// Loaded with the page (not on demand) so the player mounts inside the visitor's tap and phones
+// allow playback with sound. The video file itself is still only requested when a film opens.
+import FilmOverlay from './FilmOverlay';
 
 import { gsap, useGSAP } from '@/lib/gsap';
 

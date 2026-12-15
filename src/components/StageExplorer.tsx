@@ -7,7 +7,20 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, ChevronDown, X } from 'lu
 import { useRequest } from './SiteShell';
 import { groupByKey, groupForSolution } from '@/data/capability-groups';
 import { gsap } from '@/lib/gsap';
-import { STAGES, STAGE_LAYOUT, byId, type StageEntry } from '@/data/retailos-data';
+import { SOL, STAGES, STAGE_LAYOUT, byId, type StageEntry } from '@/data/retailos-data';
+
+/** Where to put the visitor back when they return from a solution's full details. */
+export const HOME_RETURN_KEY = 'moar-home-return';
+
+/** Remember the selected stage and scroll position, in the session and in this page's address. */
+function rememberStage(stageKey: string) {
+  try {
+    sessionStorage.setItem(HOME_RETURN_KEY, JSON.stringify({ stage: stageKey, y: window.scrollY }));
+  } catch {
+    /* storage unavailable: the address below still carries the stage */
+  }
+  window.history.replaceState(null, '', `/?stage=${stageKey}`);
+}
 
 type QuickView = {
   id: string;
@@ -24,7 +37,17 @@ type QuickView = {
 const caps = 'text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--a-sub)]';
 
 /** Compact summary popup. Deliberately lighter than the capabilities drawer. */
-function QuickViewModal({ item, stageLabel, onClose }: { item: QuickView; stageLabel: string; onClose: () => void }) {
+function QuickViewModal({
+  item,
+  stageLabel,
+  stageKey,
+  onClose,
+}: {
+  item: QuickView;
+  stageLabel: string;
+  stageKey: string;
+  onClose: () => void;
+}) {
   const openRequest = useRequest();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -102,7 +125,11 @@ function QuickViewModal({ item, stageLabel, onClose }: { item: QuickView; stageL
           >
             Contact us <ArrowRight className="h-[18px] w-[18px]" />
           </button>
-          <Link href={item.href} className="text-[15px] font-medium text-[var(--a-blue)] hover:underline">
+          <Link
+            href={item.href}
+            onClick={() => rememberStage(stageKey)}
+            className="text-[15px] font-medium text-[var(--a-blue)] hover:underline"
+          >
             See full details →
           </Link>
         </div>
@@ -121,9 +148,11 @@ export default function StageExplorer() {
   const layout = STAGE_LAYOUT[stage.key];
   const swapRef = useRef<HTMLDivElement | null>(null);
   const firstStage = useRef(true);
+  const skipSwap = useRef(false);
   useEffect(() => {
-    if (firstStage.current) {
+    if (firstStage.current || skipSwap.current) {
       firstStage.current = false;
+      skipSwap.current = false;
       return;
     }
     const el = swapRef.current;
@@ -137,6 +166,49 @@ export default function StageExplorer() {
       tween.kill();
     };
   }, [stage.key]);
+
+  // Coming back from a solution's full details (site link or browser Back): reopen the same
+  // stage and put the page back where the visitor left it.
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get('stage');
+    const idx = STAGES.findIndex((s) => s.key === key);
+    if (idx < 0) return;
+    if (idx !== 0) {
+      skipSwap.current = true;
+      setActive(idx);
+    }
+    let y: number | null = null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(HOME_RETURN_KEY) ?? 'null');
+      if (saved?.stage === key && typeof saved.y === 'number') y = saved.y;
+    } catch {
+      /* ignore */
+    }
+    const restore = () => {
+      if (y !== null) window.scrollTo({ top: y, behavior: 'instant' });
+      else document.getElementById('lifecycle')?.scrollIntoView({ behavior: 'instant' });
+    };
+    let cancelled = false;
+    let userMoved = false;
+    const stop = () => {
+      userMoved = true;
+    };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+    // Restore after this frame and once more after late layout (fonts, images), unless the visitor has moved.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(() => !cancelled && restore()));
+    const late = setTimeout(() => !cancelled && !userMoved && restore(), 350);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      clearTimeout(late);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+    };
+  }, []);
+
   const resolve = (e: StageEntry): (QuickView & { name: string }) | null => {
     if (e.group) {
       const g = groupByKey(e.id);
@@ -150,7 +222,7 @@ export default function StageExplorer() {
         outcomeLabel: g.outcomeLabel,
         covers: g.includes,
         group: g.key,
-        href: `/capabilities?from=home#${g.key}`,
+        href: `/capabilities?from=home&homeStage=${stage.key}#${g.key}`,
       };
     }
     const sol = byId(e.id);
@@ -164,7 +236,7 @@ export default function StageExplorer() {
       outcomeLabel: sol.outcomeLabel,
       covers: [...(layout.capabilities?.[sol.id] ?? []), ...sol.caps].slice(0, 5),
       group: groupForSolution(sol.id)?.key ?? null,
-      href: `/capabilities?from=home#${sol.id}`,
+      href: `/capabilities?from=home&homeStage=${stage.key}#${sol.id}`,
     };
   };
   const mainItems = layout.main.map(resolve).filter((x): x is NonNullable<typeof x> => !!x);
@@ -424,7 +496,7 @@ export default function StageExplorer() {
                 {count} {count === 1 ? 'solution' : 'solutions'} at this stage
               </p>
               <Link href="/capabilities" className="shrink-0 whitespace-nowrap text-[14px] font-medium text-[var(--a-blue)] hover:underline">
-                View all 25 →
+                View all {SOL.length} →
               </Link>
             </div>
             {rows(mainItems)}
@@ -466,7 +538,14 @@ export default function StageExplorer() {
           )}
         </div>
       </div>
-      {quick && <QuickViewModal item={quick} stageLabel={`Stage ${stage.num} · ${stage.label}`} onClose={() => setQuick(null)} />}
+      {quick && (
+        <QuickViewModal
+          item={quick}
+          stageLabel={`Stage ${stage.num} · ${stage.label}`}
+          stageKey={stage.key}
+          onClose={() => setQuick(null)}
+        />
+      )}
     </div>
   );
 }

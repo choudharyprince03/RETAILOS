@@ -233,12 +233,12 @@ function Home() {
                     </div>
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent"
+                      className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/60 via-black/25 to-transparent"
                     />
                     <div className="a-glass absolute inset-x-3 bottom-3 flex items-end justify-between gap-4 rounded-[20px] p-4 text-white sm:inset-x-4 sm:bottom-4 sm:p-5">
                       <div className="min-w-0">
                         <h3 className="text-[21px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">{g.title}</h3>
-                        <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug text-white/85">{g.sentence}</p>
+                        <p className="mt-1.5 text-pretty text-[14px] leading-snug text-white/90">{g.sentence}</p>
                       </div>
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#1d1d1f] transition-transform duration-300 group-hover:translate-x-0.5">
                         <ArrowRight className="h-4 w-4" />

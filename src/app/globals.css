@@ -1324,7 +1324,7 @@ a {
 .home .a-tile img { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .home .a-tile:hover img { transform: scale(1.04); }
 .home .a-glass {
-  background: rgba(14, 18, 30, 0.5);
+  background: rgba(14, 18, 30, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -1360,4 +1360,19 @@ a {
 .home .a-tile:hover .a-glass { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) {
   .home .a-tile:hover .a-glass { transform: none; }
+}
+
+/* Film player: the picture (16:9), its caption strip and the controls all fit the screen. */
+.film-frame {
+  --film-pad: 0rem;
+  --film-chrome: 12.5rem;
+  width: min(100%, 1280px, calc((100svh - var(--film-pad) - var(--film-chrome)) * 16 / 9));
+}
+@media (min-width: 640px) {
+  .film-frame { --film-pad: 3rem; }
+}
+/* Phones held sideways: use the full width, so captions stay short and the picture keeps its height. */
+@media (max-height: 520px) {
+  .film-frame { --film-chrome: 7.75rem; width: 100%; }
+  .film-frame .film-pic { aspect-ratio: auto; height: calc(100svh - var(--film-chrome)); }
 }
