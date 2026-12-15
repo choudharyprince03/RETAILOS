@@ -1,17 +1,36 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { useFilm } from './SiteShell';
-import { FILMS, filmUrls } from '@/data/films';
+import { FILMS, filmUrls, warmFilm } from '@/data/films';
 
-/** "Our solutions in action": four 16:9 posters. No video bytes load until one is opened. Lives inside `.home`. */
+/** "Our solutions in action": four 16:9 posters. Video bytes start loading when a card is hovered/touched, or when the section is on screen and the browser is idle. Lives inside `.home`. */
 export default function SolutionFilms() {
   const openFilm = useFilm();
+  const section = useRef<HTMLElement | null>(null);
+
+  /* Once the section nears the viewport, warm the first film when idle; the others warm on hover/focus/touch. */
+  useEffect(() => {
+    const el = section.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const run = () => warmFilm(FILMS[0]);
+        if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 2000 });
+        else setTimeout(run, 500);
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section id="films" aria-labelledby="films-h" className="bg-[var(--a-fill)] py-20 sm:py-32">
+    <section ref={section} id="films" aria-labelledby="films-h" className="bg-[var(--a-fill)] py-20 sm:py-32">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <h2 id="films-h" data-m="up" className="a-h2 mx-auto max-w-3xl text-center">
           Our solutions <span className="text-[var(--a-blue)]">in action</span>
@@ -23,6 +42,9 @@ export default function SolutionFilms() {
               <button
                   type="button"
                   onClick={() => openFilm(f.key)}
+                  onPointerEnter={() => warmFilm(f)}
+                  onFocus={() => warmFilm(f)}
+                  onTouchStart={() => warmFilm(f)}
                   aria-label={`Play film: ${f.title}`}
                   className="a-tile group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--a-blue)]"
                 >

@@ -14,21 +14,13 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { filmUrls, type Film } from '@/data/films';
+import { filmUrls, pickFilmSource, type Film } from '@/data/films';
 
 const fmt = (s: number) => {
   if (!Number.isFinite(s) || s < 0) s = 0;
   const m = Math.floor(s / 60);
   return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 };
-
-/** The 480p file for small screens, data-saver mode and slow connections; 720p otherwise. */
-function pickSource(f: Film) {
-  const u = filmUrls(f);
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
-  const slow = nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType ?? '');
-  return slow || window.innerWidth < 820 ? u.src480 : u.src720;
-}
 
 const ctl =
   'flex h-10 w-10 [@media(max-height:520px)]:h-8 [@media(max-height:520px)]:w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white';
@@ -47,7 +39,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
   const nativeFull = useRef(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [src] = useState(() => pickSource(film));
+  const [src] = useState(() => pickFilmSource(film));
   const [playing, setPlaying] = useState(false);
   const [ended, setEnded] = useState(false);
   const [waiting, setWaiting] = useState(true);
@@ -230,7 +222,7 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
           ref={video}
           className="h-full w-full bg-black object-contain"
           poster={urls.poster}
-          preload="metadata"
+          preload="auto"
           playsInline
           onClick={toggle}
           onPlay={() => {
@@ -270,7 +262,12 @@ export default function FilmOverlay({ film, onClose }: { film: Film; onClose: ()
 
         {waiting && !ended && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+              <span role="status" className="rounded-full bg-black/45 px-3 py-1 text-[13px] text-white/90 backdrop-blur-md">
+                Loading film…
+              </span>
+            </div>
           </div>
         )}
 
