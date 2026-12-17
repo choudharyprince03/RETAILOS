@@ -67,7 +67,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       'Catalogue health scoring',
       'Multi-marketplace syndication',
     ],
-    solutionIds: ['ai_catalog_intel', 'pdp', 'asset_qa', 'content_compliance', 'marketplace_ops', 'plm', 'vendor_collab'],
+    solutionIds: ['ai_catalog_intel', 'pdp', 'asset_qa', 'content_compliance', 'marketplace_ops', 'plm', 'vendor_collab', 'returns_intel'],
   },
   {
     key: 'location-intelligence',
@@ -136,7 +136,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       'Answers based on approved product information',
       'Operator controls and human fallback',
     ],
-    solutionIds: ['shopping_assistant', 'review_sentiment', 'returns_intel'],
+    solutionIds: ['shopping_assistant', 'review_sentiment'],
   },
 ];
 

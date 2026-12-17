@@ -292,21 +292,48 @@ function Capabilities() {
     [filtered]
   );
 
-  // Deep links: /capabilities#<group-key> or /capabilities#<solution-id>
+  // Deep links: /capabilities#<group-key> or /capabilities#<solution-id>.
+  // The page keeps growing and shrinking while images, fonts and reveal motion settle, so one scroll
+  // lands in the wrong place (and a client-side visit from Home keeps Home's scroll position).
+  // Re-apply the scroll as the layout settles, until the visitor scrolls themselves.
   useEffect(() => {
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    let stop = () => {};
     const sync = () => {
+      stop();
       const hash = window.location.hash.replace('#', '');
       if (!hash) return;
-      if (byId(hash)) {
-        setOpenId(hash);
-        document.getElementById(groupForSolution(hash)?.key ?? '')?.scrollIntoView();
-      } else if (groupByKey(hash)) {
-        document.getElementById(hash)?.scrollIntoView();
-      }
+      const sol = byId(hash);
+      const key = sol ? groupForSolution(hash)?.key : groupByKey(hash)?.key;
+      if (!key) return;
+      if (sol) setOpenId(hash);
+      setActiveGroup(key);
+      let moved = false;
+      const go = () => {
+        if (moved) return;
+        document.getElementById(key)?.scrollIntoView({ behavior: 'instant' });
+        setActiveGroup(key);
+      };
+      const user = () => {
+        moved = true;
+      };
+      const events = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+      events.forEach((e) => window.addEventListener(e, user, { passive: true }));
+      go();
+      const raf = requestAnimationFrame(() => requestAnimationFrame(go));
+      timers = [100, 300, 700, 1400].map((ms) => setTimeout(go, ms));
+      stop = () => {
+        cancelAnimationFrame(raf);
+        timers.forEach(clearTimeout);
+        events.forEach((e) => window.removeEventListener(e, user));
+      };
     };
     sync();
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    return () => {
+      stop();
+      window.removeEventListener('hashchange', sync);
+    };
   }, []);
 
   // Highlight the group currently on screen.
